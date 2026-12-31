@@ -48,6 +48,11 @@ const getStatusStyles = (status: string | undefined) => {
       return "bg-[#DBEAFE] text-[#3B82F6] border-[#3B82F6]";
     case "pending":
       return "bg-[#FEF3C7] text-[#F59E0B] border-[#F59E0B]";
+    case "awb_assigned":
+    case "pickup_scheduled":
+    case "picked_up":
+    case "in_transit":
+    case "out_for_delivery":
     case "shipped":
       return "bg-[#EDE9FE] text-[#8B5CF6] border-[#8B5CF6]";
     case "cancelled":
@@ -141,7 +146,7 @@ export default function ProfilePage() {
       console.error("Error updating profile:", err);
       alert(
         err?.response?.data?.message ||
-          "An error occurred while updating profile.",
+        "An error occurred while updating profile.",
       );
     } finally {
       setIsSavingProfile(false);
@@ -306,7 +311,7 @@ export default function ProfilePage() {
       console.error("Error saving address:", err);
       alert(
         err?.response?.data?.message ||
-          "An error occurred while saving address.",
+        "An error occurred while saving address.",
       );
     }
   };
@@ -329,7 +334,7 @@ export default function ProfilePage() {
       console.error("Error deleting address:", err);
       alert(
         err?.response?.data?.message ||
-          "An error occurred while deleting address.",
+        "An error occurred while deleting address.",
       );
     }
   };
@@ -967,21 +972,19 @@ export default function ProfilePage() {
           <div className="flex bg-stone-100 p-1 rounded-xl w-full sm:w-auto">
             <button
               onClick={() => setOrderHistoryTab("normal")}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-black tracking-widest uppercase transition-all ${
-                orderHistoryTab === "normal"
-                  ? "bg-white text-[var(--olive)] shadow-sm"
-                  : "text-stone-500 hover:text-stone-700"
-              }`}
+              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-black tracking-widest uppercase transition-all ${orderHistoryTab === "normal"
+                ? "bg-white text-[var(--olive)] shadow-sm"
+                : "text-stone-500 hover:text-stone-700"
+                }`}
             >
               Normal Orders
             </button>
             <button
               onClick={() => setOrderHistoryTab("monthly")}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-black tracking-widest uppercase transition-all ${
-                orderHistoryTab === "monthly"
-                  ? "bg-white text-[var(--olive)] shadow-sm"
-                  : "text-stone-500 hover:text-stone-700"
-              }`}
+              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-black tracking-widest uppercase transition-all ${orderHistoryTab === "monthly"
+                ? "bg-white text-[var(--olive)] shadow-sm"
+                : "text-stone-500 hover:text-stone-700"
+                }`}
             >
               Monthly Orders
             </button>
@@ -1031,8 +1034,8 @@ export default function ProfilePage() {
                       const hasItems = order.items && order.items.length > 0;
                       const itemName = hasItems
                         ? order.items![0].productname ||
-                          order.items![0].giftpackname
-                        : `Order #${order.orderid}`;
+                        order.items![0].giftpackname
+                        : `Order TRA-QP${order.orderid}0`;
 
                       return (
                         <>
@@ -1076,11 +1079,11 @@ export default function ProfilePage() {
                                   className="text-[13px] font-bold text-gray-900 truncate group-hover:text-[var(--olive)] transition-colors"
                                   title={itemName}
                                 >
-                                  ORD : {order.orderid}
+                                  ORD : TRA-QP{order.orderid}0
                                 </h4>
 
                                 <p className="text-[13px] font-black text-[var(--olive)] whitespace-nowrap">
-                                  ₹{order.totalamount}
+                                  ₹{Number(order.totalamount) + Number(order?.shippingamount || 0)}
                                 </p>
                               </div>
                               <h4
@@ -1148,7 +1151,7 @@ export default function ProfilePage() {
                       orderAny.items && orderAny.items.length > 0;
                     const itemName = hasItems
                       ? orderAny.items[0].productname
-                      : `Monthly Order #${order.orderid}`;
+                      : `Monthly Order TRA-QP${order.orderid}0`;
 
                     return (
                       <>
@@ -1193,12 +1196,11 @@ export default function ProfilePage() {
                                 {itemName}
                               </h4>
                               <p className="text-[13px] font-black text-[var(--olive)] whitespace-nowrap">
-                                ₹{order.totalamount}
+                                ₹{Number(order.totalamount) + Number(order.shippingamount || 0)}
                               </p>
                             </div>
                             <p className="text-[11px] text-gray-500 font-medium truncate mb-2.5 capitalize">
-                              {order.ordertype || "Monthly"} • Order #
-                              {order.orderid}
+                              {order.ordertype || "Monthly"} • Order TRA-QP{order.orderid}0
                             </p>
                           </div>
                           <div className="flex items-center justify-between">
@@ -1282,7 +1284,7 @@ export default function ProfilePage() {
                         </span>
                       </div>
                       <h4 className="text-base font-black text-stone-900 group-hover:text-[var(--olive)] transition-colors">
-                        Order #{order.orderid}
+                        Order TRA-QP{order.orderid}0
                       </h4>
                     </div>
                     <div
@@ -1304,7 +1306,7 @@ export default function ProfilePage() {
                           Total Amount
                         </p>
                         <p className="text-xl font-black text-stone-900">
-                          ₹{order.totalamount}
+                          ₹{Number(order.totalamount) + Number(order.shippingamount || 0)}
                         </p>
                       </div>
                       <div className="flex flex-col items-end gap-2">
@@ -1323,7 +1325,7 @@ export default function ProfilePage() {
                       <div
                         className={`px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest border ${getStatusStyles(order.orderstatus)}`}
                       >
-                        {order.orderstatus || "Pending"}
+                        {order.orderstatus ? order.orderstatus.replace(/_/g, ' ') : "Pending"}
                       </div>
                     </div>
                   </div>
@@ -1577,11 +1579,10 @@ export default function ProfilePage() {
               <button
                 key={id}
                 onClick={() => setActiveTab(id)}
-                className={`flex items-center justify-between px-4 py-3 rounded-2xl transition-all font-semibold text-sm ${
-                  activeTab === id
-                    ? "bg-[var(--olive)] text-white shadow-[0_8px_20px_rgba(22,163,74,0.25)]"
-                    : "text-stone-500 hover:bg-stone-50 hover:text-stone-900"
-                }`}
+                className={`flex items-center justify-between px-4 py-3 rounded-2xl transition-all font-semibold text-sm ${activeTab === id
+                  ? "bg-[var(--olive)] text-white shadow-[0_8px_20px_rgba(22,163,74,0.25)]"
+                  : "text-stone-500 hover:bg-stone-50 hover:text-stone-900"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon className="w-4 h-4" />
@@ -1597,11 +1598,10 @@ export default function ProfilePage() {
                 setActiveTab("addresses");
                 setAddressView("list");
               }}
-              className={`flex items-center justify-between px-4 py-3 rounded-2xl transition-all font-semibold text-sm ${
-                activeTab === "addresses"
-                  ? "bg-[var(--olive)] text-white shadow-[0_8px_20px_rgba(22,163,74,0.25)]"
-                  : "text-stone-500 hover:bg-stone-50 hover:text-stone-900"
-              }`}
+              className={`flex items-center justify-between px-4 py-3 rounded-2xl transition-all font-semibold text-sm ${activeTab === "addresses"
+                ? "bg-[var(--olive)] text-white shadow-[0_8px_20px_rgba(22,163,74,0.25)]"
+                : "text-stone-500 hover:bg-stone-50 hover:text-stone-900"
+                }`}
             >
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4" />

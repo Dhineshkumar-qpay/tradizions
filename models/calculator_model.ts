@@ -8,6 +8,7 @@ export interface Datum {
   userid?: number;
   addressid?: number;
   totalamount?: number;
+  shippingamount?: number;
   ordertype?: string;
   orderstatus?: string;
   paymentstatus?: string;

@@ -115,7 +115,7 @@ export default function BlogPageClient() {
               {t.blog?.journal || "The Journal"}
             </span>
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--foreground)] leading-[1.15] mb-6 animate-fade-in-up delay-100 tracking-tight font-serif">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--foreground)] leading-[1.15] mb-6 animate-fade-in-up delay-100 tracking-tight">
             Stories of <span className="text-[var(--olive)] italic">Tradition</span> & <span className="text-[var(--orange)] italic">Wellness</span>
           </h1>
           <p className="text-[var(--dark-grey)] text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-200">
@@ -133,7 +133,7 @@ export default function BlogPageClient() {
               <div className="w-12 h-12 rounded-full bg-[var(--olive)]/10 flex items-center justify-center">
                 <Leaf className="w-5 h-5 text-[var(--olive)]" />
               </div>
-              <h2 className="text-3xl font-bold text-[var(--foreground)] font-serif">
+              <h2 className="text-3xl font-bold text-[var(--foreground)]">
                 {t.blog?.latest_articles || "Latest Articles"}
               </h2>
             </div>
@@ -179,7 +179,7 @@ export default function BlogPageClient() {
                     {formatDate(post.createdAt)}
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-bold text-[var(--foreground)] font-serif leading-snug mb-3 group-hover:text-[var(--olive)] transition-colors duration-300 line-clamp-2">
+                  <h3 className="text-xl md:text-2xl font-bold text-[var(--foreground)] leading-snug mb-3 group-hover:text-[var(--olive)] transition-colors duration-300 line-clamp-2">
                     {post.title}
                   </h3>
 
@@ -261,7 +261,7 @@ export default function BlogPageClient() {
             <div className="px-8 sm:px-16 max-w-4xl mx-auto w-full -mt-10 relative z-10">
               
               <div className="bg-white rounded-2xl shadow-xl p-8 sm:p-10 mb-12 border border-[var(--dark-grey)]/10 text-center">
-                <h1 className="text-3xl sm:text-4xl font-bold font-serif text-[var(--foreground)] leading-[1.2] mb-6">
+                <h1 className="text-3xl sm:text-4xl font-bold text-[var(--foreground)] leading-[1.2] mb-6">
                   {selectedPost.title}
                 </h1>
                 <div className="flex items-center justify-center gap-6 text-sm text-[var(--dark-grey)]">
@@ -269,7 +269,7 @@ export default function BlogPageClient() {
                 </div>
               </div>
 
-              <article className={`prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-[var(--foreground)] prose-p:text-[var(--dark-grey)] prose-p:leading-relaxed`}>
+              <article className="prose prose-lg max-w-none prose-headings:text-[var(--foreground)] prose-p:text-[var(--dark-grey)] prose-p:leading-relaxed">
                 <div className="space-y-6 text-lg text-justify">
                   {selectedPost.description && selectedPost.description.split('\n').map((paragraph: string, idx: number) => (
                     <p key={idx}>{paragraph}</p>
@@ -279,12 +279,12 @@ export default function BlogPageClient() {
 
               {/* Author Footer */}
               <div className="mt-16 pt-8 border-t border-[var(--dark-grey)]/10 flex items-center gap-6">
-                <div className="w-16 h-16 rounded-full bg-[var(--olive)]/10 flex items-center justify-center text-[var(--olive)] font-serif font-bold text-2xl">
+                <div className="w-16 h-16 rounded-full bg-[var(--olive)]/10 flex items-center justify-center text-[var(--olive)] font-bold text-2xl">
                   {selectedPost.author ? selectedPost.author.charAt(0) : "T"}
                 </div>
                 <div>
                   <p className="text-sm text-[var(--dark-grey)] uppercase tracking-widest font-bold mb-1">Written By</p>
-                  <p className="text-xl font-serif font-bold text-[var(--foreground)]">{selectedPost.author || "Tradizions Team"}</p>
+                  <p className="text-xl font-bold text-[var(--foreground)]">{selectedPost.author || "Tradizions Team"}</p>
                 </div>
               </div>
             </div>

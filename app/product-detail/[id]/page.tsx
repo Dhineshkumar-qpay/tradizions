@@ -553,22 +553,6 @@ export default function ProductDetailPage() {
               </button>
             </div>
 
-            {/* Key Features */}
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              <div className="flex items-center gap-3 p-4 rounded-sm bg-stone-50 border border-stone-200">
-                <ShieldCheck className="w-5 h-5 text-stone-900" />
-                <span className="text-xs font-bold text-stone-900">
-                  {t.product.organic}
-                </span>
-              </div>
-              <div className="flex items-center gap-3 p-4 rounded-sm bg-stone-50 border border-stone-200">
-                <Truck className="w-5 h-5 text-stone-900" />
-                <span className="text-xs font-bold text-stone-900">
-                  {t.product.free_delivery}
-                </span>
-              </div>
-            </div>
-
             {/* Technical Specifications */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8 py-8 border-t border-b border-gray-100 my-8">
               <div className="flex flex-col gap-1.5">
@@ -605,53 +589,66 @@ export default function ProductDetailPage() {
                     "High fiber, Gluten-free, Low Glycemic Index, Rich in minerals."}
                 </span>
               </div>
-              <div className="flex flex-col gap-3 col-span-1 sm:col-span-2 pt-4">
-                <span className="text-[10px] font-black text-stone-400 uppercase tracking-[0.2em]">
-                  {t.product.nutrition}
-                </span>
-                <div className="bg-stone-50 rounded-sm p-4 border border-stone-200 grid grid-cols-3 sm:grid-cols-5 gap-4">
-                  <div className="text-center">
-                    <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
-                      Energy
-                    </p>
-                    <p className="text-xs font-black text-stone-900">
-                      {product.calories || "342"} kcal
-                    </p>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
-                      Protein
-                    </p>
-                    <p className="text-xs font-black text-stone-900">
-                      {product.protien || "11.2"} g
-                    </p>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
-                      Carbs
-                    </p>
-                    <p className="text-xs font-black text-stone-900">
-                      {product.carbohydrates || "66"} g
-                    </p>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
-                      Fat
-                    </p>
-                    <p className="text-xs font-black text-stone-900">
-                      {product.fat || "3.9"} g
-                    </p>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
-                      Fiber
-                    </p>
-                    <p className="text-xs font-black text-stone-900">
-                      {product.fibre || "10"} g
-                    </p>
+              {[
+                product.calories,
+                product.protien,
+                product.carbohydrates,
+                product.fat,
+                product.fibre,
+              ].some(
+                (value) =>
+                  value != null &&
+                  Number.isFinite(Number(value)) &&
+                  Number(value) !== 0,
+              ) && (
+                <div className="flex flex-col gap-3 col-span-1 sm:col-span-2 pt-4">
+                  <span className="text-[10px] font-black text-stone-400 uppercase tracking-[0.2em]">
+                    {t.product.nutrition}
+                  </span>
+                  <div className="bg-stone-50 rounded-sm p-4 border border-stone-200 grid grid-cols-3 sm:grid-cols-5 gap-4">
+                    <div className="text-center">
+                      <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
+                        Energy
+                      </p>
+                      <p className="text-xs font-black text-stone-900">
+                        {product.calories || "342"} kcal
+                      </p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
+                        Protein
+                      </p>
+                      <p className="text-xs font-black text-stone-900">
+                        {product.protien || "11.2"} g
+                      </p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
+                        Carbs
+                      </p>
+                      <p className="text-xs font-black text-stone-900">
+                        {product.carbohydrates || "66"} g
+                      </p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
+                        Fat
+                      </p>
+                      <p className="text-xs font-black text-stone-900">
+                        {product.fat || "3.9"} g
+                      </p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-[9px] font-bold text-stone-400 uppercase mb-1">
+                        Fiber
+                      </p>
+                      <p className="text-xs font-black text-stone-900">
+                        {product.fibre || "10"} g
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* Description Details */}

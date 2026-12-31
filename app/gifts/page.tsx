@@ -3,17 +3,12 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  ShoppingCart,
-  Heart,
   ChevronLeft,
   ChevronRight,
-  Filter,
   ChevronDown,
+  Filter,
   Search,
   X,
-  Plus,
-  Minus,
-  Star,
 } from "lucide-react";
 import en from "@/languages/en.json";
 import ta from "@/languages/ta.json";
@@ -22,6 +17,11 @@ import { API } from "@/service/api_service";
 import { API_ROUTES, IMAGE_URL } from "@/routes/api_routes";
 import { ShopProductModel, Product } from "@/models/shop_product_model";
 import ProductCard from "@/components/ProductCard";
+import {
+  FilterHeader,
+  FilterAccordion,
+  FilterOptionRow,
+} from "@/components/FilterUI";
 
 const translations: Record<string, any> = {
   EN: en,
@@ -196,6 +196,7 @@ export default function GiftsPage() {
       try {
         const response = await API.post(API_ROUTES.CATEGORIES, {
           type: "gift",
+          status: "active"
         });
         if (response.status === 200) {
           const allCats = response.data["data"] || [];
@@ -311,8 +312,8 @@ export default function GiftsPage() {
     price: p.sellingprice || p.price || 0,
     originalPrice:
       p.price !== undefined &&
-      p.sellingprice !== undefined &&
-      p.price > p.sellingprice
+        p.sellingprice !== undefined &&
+        p.price > p.sellingprice
         ? p.price
         : null,
     category: p.categoryname || "",
@@ -342,173 +343,113 @@ export default function GiftsPage() {
 
   const paginatedProducts = searchedProducts;
 
+  const priceRanges = [
+    { label: "Under 1000", value: "0-1000" },
+    { label: "1000-2500", value: "1000-2500" },
+    { label: "Above 2500", value: "above-2500" },
+  ];
+
+  const activePriceLabel = priceRanges.find(
+    (r) => r.value === activeFilters.pricerange,
+  )?.label;
+
+  const activeSubcatLabel = subcategories.find(
+    (sub: any) => sub.subcategoryid === activeFilters.subcategoryid,
+  )?.subcategoryname;
+
   const FilterContent = () => (
-    <div className="divide-y divide-stone-100">
-      <div className="px-4 py-4">
-        <h4 className="text-[10px] font-black text-stone-400 uppercase tracking-widest mb-3">
-          {t.gifts_filters?.categories || "Categories"}
-        </h4>
-        <div className="space-y-2">
-          <button
+    <div>
+      <FilterHeader
+        title="Filter"
+        resetLabel="RESET"
+        onReset={clearAllFilters}
+      />
+
+      <FilterAccordion
+        title={t.gifts_filters?.categories || "Categories"}
+        activeSummary={
+          selectedCategory !== "All Gifts" ? selectedCategory : undefined
+        }
+        defaultOpen
+      >
+        <FilterOptionRow
+          label={t.gifts_filters?.all_gifts || "All Gifts"}
+          selected={selectedCategory === "All Gifts"}
+          onClick={() => {
+            setSelectedCategory("All Gifts");
+            setActiveFilters((prev: any) => ({
+              ...prev,
+              categoryid: 0,
+              subcategoryid: 0,
+              page: 1,
+            }));
+            if (isMobileFilterOpen) setIsMobileFilterOpen(false);
+          }}
+        />
+        {categories.map((cat) => (
+          <FilterOptionRow
+            key={cat.categoryid}
+            label={cat.categoryname}
+            selected={selectedCategory === cat.categoryname}
             onClick={() => {
-              setSelectedCategory("All Gifts");
+              setSelectedCategory(cat.categoryname);
               setActiveFilters((prev: any) => ({
                 ...prev,
-                categoryid: 0,
+                categoryid: cat.categoryid,
                 subcategoryid: 0,
                 page: 1,
               }));
               if (isMobileFilterOpen) setIsMobileFilterOpen(false);
             }}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${
-              selectedCategory === "All Gifts"
-                ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-            }`}
-          >
-            <span className="text-[11px] font-bold">
-              {t.gifts_filters?.all_gifts || "All Gifts"}
-            </span>
-            <div
-              className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${selectedCategory === "All Gifts" ? "border-[var(--olive)]" : "border-stone-200"}`}
-            >
-              {selectedCategory === "All Gifts" && (
-                <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>
-              )}
-            </div>
-          </button>
-
-          <div className="pl-4 space-y-2 mt-2">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat.categoryname;
-              return (
-                <button
-                  key={cat.categoryid}
-                  onClick={() => {
-                    setSelectedCategory(cat.categoryname);
-                    setActiveFilters((prev: any) => ({
-                      ...prev,
-                      categoryid: cat.categoryid,
-                      subcategoryid: 0,
-                      page: 1,
-                    }));
-                    if (isMobileFilterOpen) setIsMobileFilterOpen(false);
-                  }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                      : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                  }`}
-                >
-                  <span className="text-[11px] font-bold">
-                    {cat.categoryname}
-                  </span>
-                  <div
-                    className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected ? "border-[var(--olive)]" : "border-stone-200"}`}
-                  >
-                    {isSelected && (
-                      <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+          />
+        ))}
+      </FilterAccordion>
 
       {activeFilters.categoryid > 0 && subcategories.length > 0 && (
-        <details className="group" open>
-          <summary className="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-stone-50/50 transition-colors list-none select-none">
-            <span className="text-[11px] font-black text-stone-900 uppercase tracking-wider">
-              {t.gifts_filters?.subcategories || "Subcategories"}
-            </span>
-            <ChevronDown className="w-3 h-3 text-stone-400 transition-transform group-open:rotate-180" />
-          </summary>
-          <div className="px-4 pb-4 space-y-2">
-            {subcategories.map((sub: any) => {
-              const isSelected =
-                activeFilters.subcategoryid === sub.subcategoryid;
-              return (
-                <button
-                  key={sub.subcategoryid}
-                  onClick={() => {
-                    setActiveFilters((prev: any) => ({
-                      ...prev,
-                      subcategoryid:
-                        prev.subcategoryid === sub.subcategoryid
-                          ? 0
-                          : sub.subcategoryid,
-                      page: 1,
-                    }));
-                  }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                      : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                  }`}
-                >
-                  <span className="text-[11px] font-bold">
-                    {sub.subcategoryname}
-                  </span>
-                  <div
-                    className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected ? "border-[var(--olive)]" : "border-stone-200"}`}
-                  >
-                    {isSelected && (
-                      <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </details>
+        <FilterAccordion
+          title={t.gifts_filters?.subcategories || "Subcategories"}
+          activeSummary={activeSubcatLabel}
+          defaultOpen
+        >
+          {subcategories.map((sub: any) => (
+            <FilterOptionRow
+              key={sub.subcategoryid}
+              label={sub.subcategoryname}
+              selected={activeFilters.subcategoryid === sub.subcategoryid}
+              onClick={() => {
+                setActiveFilters((prev: any) => ({
+                  ...prev,
+                  subcategoryid:
+                    prev.subcategoryid === sub.subcategoryid
+                      ? 0
+                      : sub.subcategoryid,
+                  page: 1,
+                }));
+              }}
+            />
+          ))}
+        </FilterAccordion>
       )}
 
-      <details className="group" open>
-        <summary className="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-stone-50/50 transition-colors list-none select-none">
-          <span className="text-[11px] font-black text-stone-900 uppercase tracking-wider">
-            {t.gifts_filters?.price_range || "Price Range"}
-          </span>
-          <ChevronDown className="w-3 h-3 text-stone-400 transition-transform group-open:rotate-180" />
-        </summary>
-        <div className="px-4 pb-4 space-y-2">
-          {[
-            { label: "Under 1000", value: "0-1000" },
-            { label: "1000-2500", value: "1000-2500" },
-            { label: "Above 2500", value: "above-2500" },
-          ].map((range) => {
-            const isSelected = activeFilters.pricerange === range.value;
-            return (
-              <button
-                key={range.value}
-                onClick={() => {
-                  setActiveFilters((prev: any) => ({
-                    ...prev,
-                    pricerange:
-                      prev.pricerange === range.value ? "" : range.value,
-                    page: 1,
-                  }));
-                }}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${
-                  isSelected
-                    ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                    : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                }`}
-              >
-                <span className="text-[11px] font-bold">{range.label}</span>
-                <div
-                  className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected ? "border-[var(--olive)]" : "border-stone-200"}`}
-                >
-                  {isSelected && (
-                    <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </details>
+      <FilterAccordion
+        title={t.gifts_filters?.price_range || "Price Range"}
+        activeSummary={activePriceLabel}
+      >
+        {priceRanges.map((range) => (
+          <FilterOptionRow
+            key={range.value}
+            label={range.label}
+            selected={activeFilters.pricerange === range.value}
+            onClick={() => {
+              setActiveFilters((prev: any) => ({
+                ...prev,
+                pricerange: prev.pricerange === range.value ? "" : range.value,
+                page: 1,
+              }));
+            }}
+          />
+        ))}
+      </FilterAccordion>
     </div>
   );
 
@@ -525,10 +466,11 @@ export default function GiftsPage() {
             <span className="text-gray-400">{t.gifting || "Gifting"}</span>
           </div>
           <h1 className="text-3xl md:text-3xl font-bold text-gray-900 tracking-tight">
-            {t.gifts_headline || "Curated"} Gift Hampers
+            {t.gifts_headline || "Curated Gift Hampers"}
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-gray-600">
-            {t.gifts_desc || "Curated gift hampers crafted with love — perfect for clients, teams, and premium events."}
+            {t.gifts_desc ||
+              "Curated gift hampers crafted with love — perfect for clients, teams, and premium events."}
           </p>
         </div>
       </div>
@@ -538,18 +480,7 @@ export default function GiftsPage() {
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
           {/* DESKTOP SIDEBAR */}
           <aside className="hidden lg:block w-64 shrink-0">
-            <div className="sticky top-28 bg-white border border-stone-200 shadow-sm rounded-sm">
-              <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50 rounded-t-sm">
-                <h3 className="text-xs font-bold text-stone-900 tracking-widest uppercase">
-                  {t.gifts_filters?.title || "Filters"}
-                </h3>
-                <button
-                  onClick={clearAllFilters}
-                  className="text-[11px] font-bold text-stone-400 hover:text-[var(--olive)] transition-colors uppercase tracking-tight cursor-pointer"
-                >
-                  {t.gifts_filters?.clear_all || "Clear All"}
-                </button>
-              </div>
+            <div className="sticky top-36 bg-white border border-stone-200/80 rounded-xl p-5 shadow-xs">
               <FilterContent />
             </div>
           </aside>
@@ -596,9 +527,8 @@ export default function GiftsPage() {
                               setActiveFilters((prev: any) => ({ ...prev, sortby: opt.api, page: 1 }));
                               setIsSortDropdownOpen(false);
                             }}
-                            className={`flex items-center justify-between w-full px-4 py-2.5 text-left font-bold transition-colors cursor-pointer ${
-                              sortBy === opt.val ? "bg-stone-50 text-[var(--olive)]" : "text-stone-600 hover:bg-stone-50/80 hover:text-stone-900"
-                            }`}
+                            className={`flex items-center justify-between w-full px-4 py-2.5 text-left font-bold transition-colors cursor-pointer ${sortBy === opt.val ? "bg-stone-50 text-[var(--olive)]" : "text-stone-600 hover:bg-stone-50/80 hover:text-stone-900"
+                              }`}
                           >
                             {opt.label}
                             {sortBy === opt.val && <span className="w-1.5 h-1.5 rounded-full bg-[var(--olive)]" />}
@@ -628,7 +558,7 @@ export default function GiftsPage() {
             {/* Products Grid */}
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-3 gap-2 gap-y-4 md:gap-6 md:gap-y-12">
               {isLoading ? (
-                Array.from({ length: 4 }).map((_, idx) => (
+                Array.from({ length: 6 }).map((_, idx) => (
                   <ProductSkeleton key={idx} />
                 ))
               ) : paginatedProducts.length > 0 ? (
@@ -693,23 +623,23 @@ export default function GiftsPage() {
             className="absolute inset-0 bg-black/30 backdrop-blur-sm"
             onClick={() => setIsMobileFilterOpen(false)}
           />
-          <div className="relative ml-auto w-full max-w-[300px] bg-white h-full shadow-2xl overflow-y-auto">
-            <div className="p-5 border-b border-stone-100 flex items-center justify-between bg-stone-50">
-              <h3 className="text-xs font-bold text-stone-900 tracking-widest uppercase flex items-center gap-2">
-                <Filter className="w-4 h-4 text-[var(--olive)]" /> Filters
-              </h3>
+          <div className="relative ml-auto w-full max-w-[300px] bg-white h-full shadow-2xl overflow-y-auto flex flex-col">
+            <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-end">
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="p-2 hover:bg-stone-100 rounded-sm transition-colors"
+                className="p-2 hover:bg-stone-50 rounded-full transition-colors"
+                aria-label="Close filters"
               >
-                <X className="w-5 h-5 text-stone-400" />
+                <X className="w-5 h-5 text-stone-500" />
               </button>
             </div>
-            <FilterContent />
-            <div className="p-6">
+            <div className="px-5 py-4 flex-1">
+              <FilterContent />
+            </div>
+            <div className="p-5 border-t border-stone-100">
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="w-full py-4 bg-[var(--olive)] text-white font-bold text-xs tracking-widest rounded-sm shadow-lg hover:bg-[var(--olive-dark)] transition-all"
+                className="w-full py-3.5 bg-[var(--olive)] text-white font-bold text-xs tracking-widest rounded-xl shadow-md hover:bg-[var(--olive-dark)] transition-colors cursor-pointer"
               >
                 APPLY FILTERS
               </button>

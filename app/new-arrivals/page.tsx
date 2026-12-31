@@ -10,6 +10,7 @@ import { API } from "@/service/api_service";
 import { API_ROUTES, IMAGE_URL } from "@/routes/api_routes";
 import { HomeProductModel } from "@/models/home_model";
 import ProductCard from "@/components/ProductCard";
+import { SortPriceFilterPanel } from "@/components/FilterUI";
 
 const translations: Record<string, any> = {
   EN: en,
@@ -191,81 +192,26 @@ export default function NewArrivalsPage() {
       <div className="max-w-7xl mx-auto px-2 md:px-6 py-6 md:py-10 pb-32">
         <div className="flex flex-col lg:flex-row gap-12">
           {/* SIDEBAR FILTERS (Desktop) */}
-          <aside className="hidden lg:block w-56 shrink-0 space-y-6">
-            <div className="bg-white border border-stone-200 shadow-sm rounded-xl overflow-hidden sticky top-32">
-              <div className="px-4 py-3 border-b border-stone-100 flex items-center justify-between bg-white">
-                <h3 className="text-base font-bold text-stone-900 tracking-tight">
-                  Filters
-                </h3>
-                <button
-                  onClick={() => {
-                    setSortBy("");
-                    setPriceRange("");
-                    setSearchQuery("");
-                    setCurrentPage(1);
-                  }}
-                  className="text-[11px] font-bold text-stone-400 hover:text-[var(--olive)] transition-colors uppercase tracking-tight cursor-pointer"
-                >
-                  Clear All
-                </button>
-              </div>
-              <div className="p-6">
-                <div className="mb-8">
-                  <h3 className="text-xs font-black text-stone-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                    <Filter className="w-4 h-4" /> Sort By
-                  </h3>
-                  <div className="flex flex-col gap-2">
-                    {[
-                      { id: "", label: "Default" },
-                      { id: "lowToHigh", label: "Price: Low to High" },
-                      { id: "highToLow", label: "Price: High to Low" },
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        onClick={() => { setSortBy(item.id); setCurrentPage(1); }}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${sortBy === item.id
-                            ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                            : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                          }`}
-                      >
-                        <span className="text-[11px] font-bold">{item.label}</span>
-                        <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${sortBy === item.id ? "border-[var(--olive)]" : "border-stone-200"}`}>
-                          {sortBy === item.id && <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-xs font-black text-stone-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                    <Filter className="w-4 h-4" /> Price Range
-                  </h3>
-                  <div className="flex flex-col gap-2">
-                    {[
-                      { id: "", label: "All Prices" },
-                      { id: "under500", label: "Under ₹500" },
-                      { id: "500to1000", label: "₹500 to ₹1000" },
-                      { id: "1000to1500", label: "₹1000 to ₹1500" },
-                      { id: "above1500", label: "Above ₹1500" },
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        onClick={() => { setPriceRange(item.id); setCurrentPage(1); }}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${priceRange === item.id
-                            ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                            : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                          }`}
-                      >
-                        <span className="text-[11px] font-bold">{item.label}</span>
-                        <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${priceRange === item.id ? "border-[var(--olive)]" : "border-stone-200"}`}>
-                          {priceRange === item.id && <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
+          <aside className="hidden lg:block w-64 shrink-0">
+            <div className="bg-white border border-stone-200/80 shadow-xs rounded-xl p-5 sticky top-36">
+              <SortPriceFilterPanel
+                sortBy={sortBy}
+                priceRange={priceRange}
+                onSortChange={(val) => {
+                  setSortBy(val);
+                  setCurrentPage(1);
+                }}
+                onPriceChange={(val) => {
+                  setPriceRange(val);
+                  setCurrentPage(1);
+                }}
+                onReset={() => {
+                  setSortBy("");
+                  setPriceRange("");
+                  setSearchQuery("");
+                  setCurrentPage(1);
+                }}
+              />
             </div>
           </aside>
 
@@ -349,79 +295,42 @@ export default function NewArrivalsPage() {
             className="absolute inset-0 bg-black/40"
             onClick={() => setIsMobileFilterOpen(false)}
           />
-          <div className="relative ml-auto w-full max-w-[300px] bg-white h-full shadow-2xl overflow-y-auto">
-            <div className="p-6 border-b border-stone-100 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-stone-900">Filters</h3>
+          <div className="relative ml-auto w-full max-w-[300px] bg-white h-full shadow-2xl overflow-y-auto flex flex-col">
+            <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-end">
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
                 className="p-2 hover:bg-stone-50 rounded-full transition-colors"
+                aria-label="Close filters"
               >
-                <X className="w-5 h-5 text-stone-400" />
+                <X className="w-5 h-5 text-stone-500" />
               </button>
             </div>
 
-            <div className="p-6">
-              <div className="mb-8">
-                <h3 className="text-xs font-black text-stone-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <Filter className="w-4 h-4" /> Sort By
-                </h3>
-                <div className="flex flex-col gap-2">
-                  {[
-                    { id: "", label: "Default" },
-                    { id: "lowToHigh", label: "Price: Low to High" },
-                    { id: "highToLow", label: "Price: High to Low" },
-                  ].map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={() => { setSortBy(item.id); setCurrentPage(1); }}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${sortBy === item.id
-                          ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                          : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                        }`}
-                    >
-                      <span className="text-[11px] font-bold">{item.label}</span>
-                      <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${sortBy === item.id ? "border-[var(--olive)]" : "border-stone-200"}`}>
-                        {sortBy === item.id && <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-xs font-black text-stone-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <Filter className="w-4 h-4" /> Price Range
-                </h3>
-                <div className="flex flex-col gap-2">
-                  {[
-                    { id: "", label: "All Prices" },
-                    { id: "under500", label: "Under ₹500" },
-                    { id: "500to1000", label: "₹500 to ₹1000" },
-                    { id: "1000to1500", label: "₹1000 to ₹1500" },
-                    { id: "above1500", label: "Above ₹1500" },
-                  ].map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={() => { setPriceRange(item.id); setCurrentPage(1); }}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${priceRange === item.id
-                          ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                          : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                        }`}
-                    >
-                      <span className="text-[11px] font-bold">{item.label}</span>
-                      <div className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${priceRange === item.id ? "border-[var(--olive)]" : "border-stone-200"}`}>
-                        {priceRange === item.id && <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
+            <div className="px-5 py-4 flex-1">
+              <SortPriceFilterPanel
+                sortBy={sortBy}
+                priceRange={priceRange}
+                onSortChange={(val) => {
+                  setSortBy(val);
+                  setCurrentPage(1);
+                }}
+                onPriceChange={(val) => {
+                  setPriceRange(val);
+                  setCurrentPage(1);
+                }}
+                onReset={() => {
+                  setSortBy("");
+                  setPriceRange("");
+                  setSearchQuery("");
+                  setCurrentPage(1);
+                }}
+              />
             </div>
 
-            <div className="p-6">
+            <div className="p-5 border-t border-stone-100">
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="w-full py-4 bg-[var(--olive)] text-white font-bold text-xs tracking-widest rounded-xl shadow-lg shadow-emerald-900/10"
+                className="w-full py-3.5 bg-[var(--olive)] text-white font-bold text-xs tracking-widest rounded-xl shadow-md hover:bg-[var(--olive-dark)] transition-colors cursor-pointer"
               >
                 APPLY FILTERS
               </button>

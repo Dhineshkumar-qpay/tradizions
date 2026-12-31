@@ -10,6 +10,7 @@ export interface OrdersData {
   addressid?: number;
   bid?: number;
   totalamount?: number;
+  shippingamount?: number;
   ordertype?: string;
   itemtype?: string;
   orderstatus?: string;
@@ -86,6 +87,10 @@ export interface Giftpackproduct {
 
 export interface Address {
   addressid?: number;
+  title?: string;
+  fullname?: string;
+  mobilenumber?: string;
+  email?: string;
   addressline?: string;
   landmark?: string;
   city?: string;
@@ -110,9 +115,13 @@ export interface Order {
   orderstatus?: string;
   paymentstatus?: string;
   ordertype?: string;
-  address?: string;
+  address?: Address;
+  formattedAddress?: string;
+  createdAt?: string;
+  updatedAt?: string;
   coupon_code?: string;
   discount_amount?: number;
+  shippingamount?: number;
 }
 
 export interface Giftcard {

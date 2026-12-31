@@ -6,15 +6,15 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import {
+  FilterHeader,
+  FilterAccordion,
+  FilterOptionRow,
+} from "@/components/FilterUI";
+import {
   Filter,
   ChevronDown,
-  Star,
-  ShoppingCart,
-  Heart,
   ChevronLeft,
   ChevronRight,
-  Plus,
-  Minus,
   Search,
   Loader2,
   X,
@@ -206,7 +206,7 @@ export default function ShopPage() {
 
   const fetchCategories = async () => {
     try {
-      const response = await API.post(API_ROUTES.CATEGORIES, { type: "all" });
+      const response = await API.post(API_ROUTES.CATEGORIES, { type: "all", status: "active" });
       if (response.status === 200) {
         setCategories(response.data["data"] || []);
       } else {
@@ -359,215 +359,162 @@ export default function ShopPage() {
 
   const paginatedProducts = searchedProducts;
 
+  const priceRanges = [
+    {
+      label: t.shop_filters.price_options?.under_500 || "Under 500",
+      value: "0-500",
+    },
+    { label: "500-1000", value: "500-1000" },
+    { label: "1000-1500", value: "1000-1500" },
+    {
+      label: t.shop_filters.price_options?.above_1500 || "Above 1500",
+      value: "above-1500",
+    },
+  ];
+
+  const weightOptions = ["0.25kg", "0.5kg", "1kg", "2kg"];
+
+  const activePriceLabel = priceRanges.find(
+    (r) => r.value === activeFilters.pricerange,
+  )?.label;
+
+  const activeWeightLabel = weightOptions.find(
+    (w) => mapWeightToValue(w) === activeFilters.weight,
+  );
+
+  const resetShopFilters = () => {
+    setSelectedCategory("All Categories");
+    setActiveFilters({
+      categoryid: 0,
+      subcategoryid: 0,
+      pricerange: "",
+      weight: 0,
+      sortby: "",
+      page: 1,
+    });
+    setSortBy("");
+  };
+
   const FilterContent = () => (
-    <div className="divide-y divide-stone-100">
-      <div className="px-4 py-4">
-        <h4 className="text-[10px] font-black text-stone-400 uppercase tracking-widest mb-3">
-          {t.shop_filters.categories}
-        </h4>
-        <div className="space-y-2">
-          <button
+    <div>
+      <FilterHeader
+        title="Filter"
+        resetLabel="RESET"
+        onReset={resetShopFilters}
+      />
+
+      <FilterAccordion
+        title={t.shop_filters.categories || "Categories"}
+        activeSummary={
+          selectedCategory !== "All Categories" ? selectedCategory : undefined
+        }
+        defaultOpen
+      >
+        <FilterOptionRow
+          label={t.shop_filters.all_collections}
+          selected={selectedCategory === "All Categories"}
+          onClick={() => {
+            setSelectedCategory("All Categories");
+            setActiveFilters((prev: any) => ({
+              ...prev,
+              categoryid: 0,
+              subcategoryid: 0,
+              page: 1,
+            }));
+            if (isMobileFilterOpen) setIsMobileFilterOpen(false);
+          }}
+        />
+        {categories.map((cat) => (
+          <FilterOptionRow
+            key={cat.categoryid || cat.categoryname}
+            label={cat.categoryname}
+            selected={selectedCategory === cat.categoryname}
             onClick={() => {
-              setSelectedCategory("All Categories");
+              setSelectedCategory(cat.categoryname);
               setActiveFilters((prev: any) => ({
                 ...prev,
-                categoryid: 0,
+                categoryid: cat.categoryid,
                 subcategoryid: 0,
                 page: 1,
               }));
               if (isMobileFilterOpen) setIsMobileFilterOpen(false);
             }}
-            className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${selectedCategory === "All Categories"
-                ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-              }`}
-          >
-            <span className="text-[11px] font-bold">
-              {t.shop_filters.all_collections}
-            </span>
-            <div
-              className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${selectedCategory === "All Categories" ? "border-[var(--olive)]" : "border-stone-200"}`}
-            >
-              {selectedCategory === "All Categories" && (
-                <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>
-              )}
-            </div>
-          </button>
-
-          <div className="pl-4 space-y-2 mt-2">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat.categoryname;
-              return (
-                <button
-                  key={cat.categoryid || cat.categoryname}
-                  onClick={() => {
-                    setSelectedCategory(cat.categoryname);
-                    setActiveFilters((prev: any) => ({
-                      ...prev,
-                      categoryid: cat.categoryid,
-                      subcategoryid: 0,
-                      page: 1,
-                    }));
-                    if (isMobileFilterOpen) setIsMobileFilterOpen(false);
-                  }}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${isSelected
-                      ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                      : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                    }`}
-                >
-                  <span className="text-[11px] font-bold">
-                    {cat.categoryname}
-                  </span>
-                  <div
-                    className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected ? "border-[var(--olive)]" : "border-stone-200"}`}
-                  >
-                    {isSelected && (
-                      <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+          />
+        ))}
+      </FilterAccordion>
 
       {selectedCategory !== "All Categories" && subcategories.length > 0 && (
-        <details className="group" open>
-          <summary className="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-stone-50/50 transition-colors list-none select-none">
-            <span className="text-[11px] font-black text-stone-900 uppercase tracking-wider">
-              {t.shop_filters.subcategories || "Sub Categories"}
-            </span>
-            <ChevronDown className="w-3 h-3 text-stone-400 transition-transform group-open:rotate-180" />
-          </summary>
-          <div className="px-4 pb-4 space-y-2">
-            {subcategories.map((sub) => {
-              const isSelected =
-                activeFilters.subcategoryid === sub.subcategoryid;
-              return (
-                <button
-                  key={sub.subcategoryid}
-                  onClick={() => {
-                    setActiveFilters((prev: any) => ({
-                      ...prev,
-                      subcategoryid:
-                        prev.subcategoryid === sub.subcategoryid
-                          ? 0
-                          : sub.subcategoryid,
-                      page: 1,
-                    }));
-                  }}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${isSelected
-                      ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                      : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                    }`}
-                >
-                  <span className="text-[11px] font-bold">
-                    {sub.subcategoryname}
-                  </span>
-                  <div
-                    className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected ? "border-[var(--olive)]" : "border-stone-200"}`}
-                  >
-                    {isSelected && (
-                      <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </details>
+        <FilterAccordion
+          title={t.shop_filters.subcategories || "Sub Categories"}
+          activeSummary={
+            subcategories.find(
+              (s) => s.subcategoryid === activeFilters.subcategoryid,
+            )?.subcategoryname
+          }
+          defaultOpen
+        >
+          {subcategories.map((sub) => (
+            <FilterOptionRow
+              key={sub.subcategoryid}
+              label={sub.subcategoryname}
+              selected={activeFilters.subcategoryid === sub.subcategoryid}
+              onClick={() => {
+                setActiveFilters((prev: any) => ({
+                  ...prev,
+                  subcategoryid:
+                    prev.subcategoryid === sub.subcategoryid
+                      ? 0
+                      : sub.subcategoryid,
+                  page: 1,
+                }));
+              }}
+            />
+          ))}
+        </FilterAccordion>
       )}
 
-      <details className="group" open>
-        <summary className="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-stone-50/50 transition-colors list-none select-none">
-          <span className="text-[11px] font-black text-stone-900 uppercase tracking-wider">
-            {t.shop_filters.price}
-          </span>
-          <ChevronDown className="w-3 h-3 text-stone-400 transition-transform group-open:rotate-180" />
-        </summary>
-        <div className="px-4 pb-4 space-y-2">
-          {[
-            {
-              label: t.shop_filters.price_options?.under_500 || "Under 500",
-              value: "0-500",
-            },
-            {
-              label: "500-1000",
-              value: "500-1000",
-            },
-            {
-              label: "1000-1500",
-              value: "1000-1500",
-            },
-            {
-              label: t.shop_filters.price_options?.above_1500 || "Above 1500",
-              value: "above-1500",
-            },
-          ].map((range) => {
-            const isSelected = activeFilters.pricerange === range.value;
-            return (
-              <button
-                key={range.value}
-                onClick={() => {
-                  setActiveFilters((prev: any) => ({
-                    ...prev,
-                    pricerange:
-                      prev.pricerange === range.value ? "" : range.value,
-                    page: 1,
-                  }));
-                }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${isSelected
-                    ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                    : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                  }`}
-              >
-                <span className="text-[11px] font-bold">{range.label}</span>
-                <div
-                  className={`w-3 h-3 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected ? "border-[var(--olive)]" : "border-stone-200"}`}
-                >
-                  {isSelected && (
-                    <div className="w-1.5 h-1.5 bg-[var(--olive)] rounded-full"></div>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </details>
+      <FilterAccordion
+        title={t.shop_filters.price || "Price Range"}
+        activeSummary={activePriceLabel}
+      >
+        {priceRanges.map((range) => (
+          <FilterOptionRow
+            key={range.value}
+            label={range.label}
+            selected={activeFilters.pricerange === range.value}
+            onClick={() => {
+              setActiveFilters((prev: any) => ({
+                ...prev,
+                pricerange: prev.pricerange === range.value ? "" : range.value,
+                page: 1,
+              }));
+            }}
+          />
+        ))}
+      </FilterAccordion>
 
-      <details className="group" open>
-        <summary className="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-stone-50/50 transition-colors list-none select-none">
-          <span className="text-[11px] font-black text-stone-900 uppercase tracking-wider">
-            {t.shop_filters.weight}
-          </span>
-          <ChevronDown className="w-3 h-3 text-stone-400 transition-transform group-open:rotate-180" />
-        </summary>
-        <div className="px-4 pb-4 grid grid-cols-2 gap-2 animate-in fade-in duration-300">
-          {["0.25kg", "0.5kg", "1kg", "2kg"].map((w) => {
-            const numericWeight = mapWeightToValue(w);
-            const isSelected = activeFilters.weight === numericWeight;
-            return (
-              <button
-                key={w}
-                onClick={() => {
-                  setActiveFilters((prev: any) => ({
-                    ...prev,
-                    weight: prev.weight === numericWeight ? 0 : numericWeight,
-                    page: 1,
-                  }));
-                }}
-                className={`w-full flex items-center justify-center px-3 py-2 rounded-lg border transition-all duration-300 cursor-pointer ${isSelected
-                    ? "bg-[var(--olive)]/5 border-[var(--olive)] text-[var(--olive)] shadow-sm scale-[1.02]"
-                    : "bg-white border-stone-100 text-stone-600 hover:border-stone-200 hover:bg-stone-50/50 hover:shadow-sm"
-                  }`}
-              >
-                <span className="text-[11px] font-bold">{w}</span>
-              </button>
-            );
-          })}
-        </div>
-      </details>
+      <FilterAccordion
+        title={t.shop_filters.weight || "Weight"}
+        activeSummary={activeWeightLabel}
+      >
+        {weightOptions.map((w) => {
+          const numericWeight = mapWeightToValue(w);
+          return (
+            <FilterOptionRow
+              key={w}
+              label={w}
+              selected={activeFilters.weight === numericWeight}
+              onClick={() => {
+                setActiveFilters((prev: any) => ({
+                  ...prev,
+                  weight: prev.weight === numericWeight ? 0 : numericWeight,
+                  page: 1,
+                }));
+              }}
+            />
+          );
+        })}
+      </FilterAccordion>
     </div>
   );
 
@@ -604,29 +551,7 @@ export default function ShopPage() {
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
           {/* DESKTOP SIDEBAR */}
           <aside className="hidden lg:block w-64 shrink-0">
-            <div className="sticky top-28 bg-white border border-stone-200 shadow-sm rounded-sm">
-              <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50 rounded-t-sm">
-                <h3 className="text-xs font-bold text-stone-900 tracking-widest uppercase">
-                  {t.shop_filters.title}
-                </h3>
-                <button
-                  onClick={() => {
-                    setSelectedCategory("All Categories");
-                    setActiveFilters({
-                      categoryid: 0,
-                      subcategoryid: 0,
-                      pricerange: "",
-                      weight: 0,
-                      sortby: "",
-                      page: 1,
-                    });
-                    setSortBy("");
-                  }}
-                  className="text-[11px] font-bold text-stone-400 hover:text-[var(--olive)] transition-colors uppercase tracking-tight cursor-pointer"
-                >
-                  {t.shop_filters.clear_all}
-                </button>
-              </div>
+            <div className="sticky top-36 bg-white border border-stone-200/80 rounded-xl p-5 shadow-xs">
               <FilterContent />
             </div>
           </aside>
@@ -677,8 +602,8 @@ export default function ShopPage() {
                             setIsSortDropdownOpen(false);
                           }}
                           className={`flex items-center justify-between w-full px-4 py-2.5 text-left font-bold transition-colors cursor-pointer ${sortBy === ""
-                              ? "bg-stone-50 text-[var(--olive)]"
-                              : "text-stone-600 hover:bg-stone-50/80 hover:text-stone-900"
+                            ? "bg-stone-50 text-[var(--olive)]"
+                            : "text-stone-600 hover:bg-stone-50/80 hover:text-stone-900"
                             }`}
                         >
                           Sort: Default
@@ -697,8 +622,8 @@ export default function ShopPage() {
                             setIsSortDropdownOpen(false);
                           }}
                           className={`flex items-center justify-between w-full px-4 py-2.5 text-left font-bold transition-colors cursor-pointer ${sortBy === "lowToHigh"
-                              ? "bg-stone-50 text-[var(--olive)]"
-                              : "text-stone-600 hover:bg-stone-50/80 hover:text-stone-900"
+                            ? "bg-stone-50 text-[var(--olive)]"
+                            : "text-stone-600 hover:bg-stone-50/80 hover:text-stone-900"
                             }`}
                         >
                           Price: Low to High
@@ -717,8 +642,8 @@ export default function ShopPage() {
                             setIsSortDropdownOpen(false);
                           }}
                           className={`flex items-center justify-between w-full px-4 py-2.5 text-left font-bold transition-colors cursor-pointer ${sortBy === "highToLow"
-                              ? "bg-stone-50 text-[var(--olive)]"
-                              : "text-stone-600 hover:bg-stone-50/80 hover:text-stone-900"
+                            ? "bg-stone-50 text-[var(--olive)]"
+                            : "text-stone-600 hover:bg-stone-50/80 hover:text-stone-900"
                             }`}
                         >
                           Price: High to Low
@@ -837,21 +762,23 @@ export default function ShopPage() {
             className="absolute inset-0 bg-black/40"
             onClick={() => setIsMobileFilterOpen(false)}
           />
-          <div className="relative ml-auto w-full max-w-[300px] bg-white h-full shadow-2xl overflow-y-auto">
-            <div className="p-6 border-b border-stone-100 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-stone-900">Filters</h3>
+          <div className="relative ml-auto w-full max-w-[300px] bg-white h-full shadow-2xl overflow-y-auto flex flex-col">
+            <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-end">
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
                 className="p-2 hover:bg-stone-50 rounded-full transition-colors"
+                aria-label="Close filters"
               >
-                <X className="w-5 h-5 text-stone-400" />
+                <X className="w-5 h-5 text-stone-500" />
               </button>
             </div>
-            <FilterContent />
-            <div className="p-6">
+            <div className="px-5 py-4 flex-1">
+              <FilterContent />
+            </div>
+            <div className="p-5 border-t border-stone-100">
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="w-full py-4 bg-[var(--olive)] text-white font-bold text-xs tracking-widest rounded-xl shadow-lg shadow-emerald-900/10"
+                className="w-full py-3.5 bg-[var(--olive)] text-white font-bold text-xs tracking-widest rounded-xl shadow-md hover:bg-[var(--olive-dark)] transition-colors cursor-pointer"
               >
                 APPLY FILTERS
               </button>

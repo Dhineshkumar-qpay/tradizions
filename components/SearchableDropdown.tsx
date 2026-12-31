@@ -44,9 +44,8 @@ export default function SearchableDropdown({
     getLabel(opt).toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const selectedLabel = options.find((opt) => getValue(opt) === value) 
-    ? getLabel(options.find((opt) => getValue(opt) === value)!)
-    : value; // Fallback to value itself
+  const selectedOption = options.find((opt) => value != null && String(getValue(opt)) === String(value));
+  const selectedLabel = selectedOption ? getLabel(selectedOption) : "";
 
   return (
     <div className="relative w-full" ref={wrapperRef}>
@@ -65,14 +64,12 @@ export default function SearchableDropdown({
       >
         <span
           className={
-            value && !disabled
+            (selectedLabel || (value !== 0 && value)) && !disabled
               ? "text-stone-800 text-sm font-bold truncate"
-              : disabled
-              ? "text-stone-400 text-sm font-medium truncate"
               : "text-stone-400 text-sm font-medium truncate"
           }
         >
-          {selectedLabel || placeholder}
+          {selectedLabel || (value !== 0 && value) || placeholder}
         </span>
         <ChevronDown className="w-4 h-4 text-stone-400 shrink-0" />
       </div>
@@ -102,7 +99,7 @@ export default function SearchableDropdown({
                 <div
                   key={i}
                   className={`px-4 py-3 text-sm cursor-pointer transition-colors font-medium ${
-                    value === getValue(opt)
+                    value != null && String(getValue(opt)) === String(value)
                       ? "bg-[var(--olive)]/10 text-[var(--olive)] font-bold"
                       : "text-stone-700 hover:bg-stone-50 hover:text-stone-900"
                   }`}

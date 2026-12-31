@@ -7,6 +7,7 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import {
   ArrowRight,
+  ArrowUpRight,
   Star,
   ChevronRight,
   Leaf,
@@ -30,6 +31,9 @@ import {
   Wheat,
   Flame,
   Circle,
+  ShieldCheck,
+  PackageCheck,
+  Truck,
 } from "lucide-react";
 import en from "@/languages/en.json";
 import ta from "@/languages/ta.json";
@@ -179,7 +183,7 @@ export default function Home() {
   // Fetch categories on mount
 
   const fetchCategories = async () => {
-    const response = await API.post(API_ROUTES.CATEGORIES, { type: "all" });
+    const response = await API.post(API_ROUTES.CATEGORIES, { type: "all", status: "active" });
     if (response.status === 200) {
       console.log("Fetched categories:", response.data);
       setCategories(response.data["data"] || []);
@@ -281,128 +285,79 @@ export default function Home() {
     <div className="min-h-screen bg-[var(--site-bg)] overflow-x-hidden">
       <HeroSection t={t} />
 
-      {/* Trust Strip Section */}
-      <section className="relative overflow-hidden border-b border-stone-200 bg-gradient-to-r from-amber-50 via-white to-emerald-50">
-        <div className="pointer-events-none absolute -left-20 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-amber-200/30 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-emerald-200/30 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4">
+      {/* Corporate Trust Strip Section */}
+      <section className="relative border-b border-stone-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 divide-y divide-stone-200/80 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             {[
               {
+                index: "01",
                 key: "trust_point_1",
+                subKey: "trust_sub_1",
                 label: "Carefully Sourced",
-                color: "amber",
-                iconBg: "bg-amber-100",
-                iconText: "text-amber-700",
-                hoverBg: "group-hover:bg-amber-500",
-                line: "bg-amber-400",
-                glow: "group-hover:shadow-amber-200",
+                subLabel: "Direct Farm Origin",
+                icon: Wheat,
               },
               {
+                index: "02",
                 key: "trust_point_2",
+                subKey: "trust_sub_2",
                 label: "Quality Checked",
-                color: "blue",
-                iconBg: "bg-blue-100",
-                iconText: "text-blue-700",
-                hoverBg: "group-hover:bg-blue-500",
-                line: "bg-blue-400",
-                glow: "group-hover:shadow-blue-200",
+                subLabel: "FSSAI & Lab Tested",
+                icon: ShieldCheck,
               },
               {
+                index: "03",
                 key: "trust_point_3",
+                subKey: "trust_sub_3",
                 label: "Hygienically Packed",
-                color: "rose",
-                iconBg: "bg-rose-100",
-                iconText: "text-rose-700",
-                hoverBg: "group-hover:bg-rose-500",
-                line: "bg-rose-400",
-                glow: "group-hover:shadow-rose-200",
+                subLabel: "Sealed Freshness",
+                icon: PackageCheck,
               },
               {
+                index: "04",
                 key: "trust_point_4",
+                subKey: "trust_sub_4",
                 label: "Delivered to Your Door",
-                color: "emerald",
-                iconBg: "bg-emerald-100",
-                iconText: "text-emerald-700",
-                hoverBg: "group-hover:bg-emerald-500",
-                line: "bg-emerald-400",
-                glow: "group-hover:shadow-emerald-200",
+                subLabel: "Pan-India Dispatch",
+                icon: Truck,
               },
-            ].map((item, index) => (
-              <div
-                key={item.key}
-                className={`
-            group relative flex items-center justify-center
-            overflow-hidden px-4 py-6 sm:px-6 md:py-8
-            transition-all duration-300
-            hover:-translate-y-0.5 hover:bg-white/80
-            ${index < 2 ? "border-b md:border-b-0" : ""}
-            ${index % 2 === 0 ? "border-r" : ""}
-            ${index < 3 ? "md:border-r md:border-stone-200" : ""}
-            border-stone-200
-          `}
-              >
-                <div className="flex items-center gap-3.5 sm:gap-4">
-                  <span
-                    className={`
-                relative flex h-10 w-10 shrink-0 items-center justify-center
-                rounded-2xl border border-white
-                ${item.iconBg} ${item.iconText}
-                shadow-md transition-all duration-300
-                group-hover:scale-110 ${item.hoverBg}
-                group-hover:text-white ${item.glow}
-                group-hover:shadow-lg
-              `}
-                  >
-                    <Check className="relative h-4 w-4 stroke-[3]" />
-                  </span>
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.key}
+                  className={`group relative flex items-center gap-4 px-5 py-6 transition-colors duration-300 hover:bg-[#FAF8F5] sm:px-6 lg:py-7 ${idx % 2 === 0 ? "sm:border-r sm:border-stone-200/80 lg:border-r-0" : ""
+                    } ${idx < 2 ? "sm:border-b sm:border-stone-200/80 lg:border-b-0" : ""}`}
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-[#FAF8F5] text-[var(--olive)] transition-all duration-300 group-hover:border-[var(--olive)] group-hover:bg-[var(--olive)] group-hover:text-white">
+                    <Icon className="h-5 w-5 stroke-[1.8]" />
+                  </div>
 
-                  <div className="min-w-0">
-                    <p
-                      className="
-                  whitespace-nowrap text-[10px] font-bold uppercase
-                  tracking-[0.08em] text-[var(--dark-grey)]
-                  transition-colors duration-300
-                  sm:text-xs md:text-[13px]
-                  group-hover:text-[var(--olive-dark)]
-                "
-                    >
-                      {t[item.key] || item.label}
-                    </p>
-
-                    <div className="mt-2 flex items-center gap-1.5">
-                      <span
-                        className={`
-                    h-1 w-6 rounded-full ${item.line}
-                    transition-all duration-300
-                    group-hover:w-10
-                  `}
-                      />
-
-                      <span className="text-[8px] font-semibold uppercase tracking-[0.14em] text-stone-400 sm:text-[9px]">
-                        Trusted Standard
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1 flex items-center gap-2">
+                      <span className="text-[10px] font-bold tracking-[0.18em] text-[var(--orange)] tabular-nums">
+                        {item.index}
+                      </span>
+                      <span className="h-px w-3 bg-stone-300" />
+                      <span className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-stone-400">
+                        {t[item.subKey] || item.subLabel}
                       </span>
                     </div>
+                    <p className="truncate text-xs font-bold uppercase tracking-[0.07em] text-[var(--foreground)] transition-colors duration-300 group-hover:text-[var(--olive-dark)] sm:text-[13px]">
+                      {t[item.key] || item.label}
+                    </p>
                   </div>
-                </div>
 
-                <span
-                  className={`
-              absolute bottom-0 left-1/2 h-1 w-0
-              -translate-x-1/2 rounded-full
-              ${item.line}
-              transition-all duration-300
-              group-hover:w-20
-            `}
-                />
-              </div>
-            ))}
+                  <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--olive)] transition-all duration-300 group-hover:w-full" />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
       <CategoriesSection t={t} categories={categories} />
-      <KuralTrustRow t={t} kuraldata={dailyKural} />
+      <KuralTrustRow t={t} kuraldata={dailyKural} kuralList={kuralList} />
       <FeaturedSection t={t} products={featuredProducts} />
       <GiftingSection
         t={t}
@@ -412,49 +367,42 @@ export default function Home() {
       <WhyChooseUsSection t={t} />
       <HealthGoalsSection t={t} goals={healthGoalsData} />
       <HealthBenefitsSection t={t} />
-      {/* ──── Full Size Banner with Shop Button ──── */}
-      <section className="group relative isolate w-full min-h-[560px] overflow-hidden bg-[#f5f1e8] md:min-h-[680px]">
-        {/* Background Image */}
+      {/* ──── Full Size Sticky Background Banner Section ──── */}
+      <section className="relative isolate w-full min-h-[560px] md:min-h-[680px] overflow-hidden bg-[#0B171D] flex items-center">
+        {/* Sticky / Fixed Background Image */}
         <div
-          className="absolute inset-0 scale-105 bg-cover bg-[58%_center] bg-no-repeat transition-transform duration-[1600ms] ease-out group-hover:scale-110 md:bg-center"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-fixed"
           style={{
-            backgroundImage: "url('home_bg.jpeg')",
+            backgroundImage: "url('https://nilanuts.com/cdn/shop/files/corporate_gifting_bannr.png?v=1709028937&width=1400')",
           }}
         />
 
-        {/* Overlay layers */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#102d2a]/95 via-[#102d2a]/65 to-[#102d2a]/15" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
-        <div className="absolute inset-y-0 left-0 w-full bg-[radial-gradient(circle_at_18%_45%,rgba(255,255,255,0.14),transparent_34%)]" />
-
-        {/* Top accent bar */}
-        <div className="absolute left-0 top-0 z-20 h-1.5 w-full bg-gradient-to-r from-[var(--orange)] via-[#f0c477] to-transparent" />
-
         {/* Content */}
-        <div className="relative z-30 mx-auto flex min-h-[560px] max-w-7xl items-center px-6 py-20 sm:px-10 md:min-h-[680px] md:px-12 lg:px-20">
-          <div className="max-w-2xl border-l-2 border-[var(--orange)]/80 pl-6 text-left text-white sm:pl-8 md:pl-10">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.25em] text-white/90 backdrop-blur-md sm:text-[10px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--orange)]" />
-              Natural Wellness Collection
-            </div>
-
-            <h2 className="max-w-xl text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl md:text-6xl">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 sm:px-10 md:px-12 lg:px-16">
+          <div className="max-w-xl text-left text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-white">
               {t.banner_title || "Pure Nutrition, Rooted in Tradition"}
             </h2>
 
-            <p className="mt-6 max-w-lg text-sm font-medium leading-7 text-white/80 sm:text-base md:text-lg">
+            <p className="mt-4 max-w-lg text-sm font-normal leading-7 text-white/85 sm:text-[15px]">
               {t.banner_subtitle ||
                 "Discover premium natural ingredients carefully sourced to support a healthier lifestyle for you and your family."}
             </p>
 
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <a
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="/about-us"
+                className="inline-flex items-center justify-center border border-white/85 px-7 py-3 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-white hover:text-[#0B171D] sm:text-[13px]"
+              >
+                {t.view_more || "View More"}
+              </Link>
+
+              <Link
                 href="/shop"
-                className="group/cta inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[var(--orange)] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-[0_10px_30px_rgba(217,119,54,0.3)] transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--orange-dark)] hover:shadow-[0_14px_35px_rgba(217,119,54,0.4)] sm:px-8"
+                className="inline-flex items-center justify-center border border-white/85 px-7 py-3 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-white hover:text-[#0B171D] sm:text-[13px]"
               >
                 {t.shop_now || "Shop Now"}
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -477,146 +425,47 @@ function HealthBenefitsSection({ t }: { t: any }) {
     "nuts" | "millets" | "spices"
   >("nuts");
 
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const sliderRef = useRef<HTMLDivElement>(null);
-
   const benefitsMap: Record<string, any[]> = {
     nuts: t.health_benefits_data?.nuts || [],
     millets: t.health_benefits_data?.millets || [],
     spices: t.health_benefits_data?.spices || [],
   };
 
-  const categoryMeta: Record<
-    string,
-    {
-      emoji: string;
-      active: string;
-      inactive: string;
-      accent: string;
-      softBg: string;
-      border: string;
-      text: string;
-      iconBg: string;
-      progress: string;
-    }
-  > = {
-    nuts: {
-      emoji: "https://cdn-icons-png.flaticon.com/128/7451/7451659.png",
-      active: "bg-amber-400 border-amber-400 text-white shadow-amber-200/80",
-      inactive:
-        "bg-amber-50/70 border-amber-200 text-amber-700 hover:bg-amber-100",
-      accent: "bg-amber-400",
-      softBg: "bg-amber-50",
-      border: "border-amber-200",
-      text: "text-amber-700",
-      iconBg: "bg-amber-100",
-      progress: "bg-amber-400",
-    },
-    millets: {
-      emoji: "https://cdn-icons-png.flaticon.com/128/616/616428.png",
-      active:
-        "bg-emerald-400 border-emerald-400 text-white shadow-emerald-200/80",
-      inactive:
-        "bg-emerald-50/70 border-emerald-200 text-emerald-700 hover:bg-emerald-100",
-      accent: "bg-emerald-400",
-      softBg: "bg-emerald-50",
-      border: "border-emerald-200",
-      text: "text-emerald-700",
-      iconBg: "bg-emerald-100",
-      progress: "bg-emerald-400",
-    },
-    spices: {
-      emoji: "https://cdn-icons-png.flaticon.com/128/9273/9273863.png",
-      active: "bg-rose-400 border-rose-400 text-white shadow-rose-200/80",
-      inactive: "bg-rose-50/70 border-rose-200 text-rose-700 hover:bg-rose-100",
-      accent: "bg-rose-400",
-      softBg: "bg-rose-50",
-      border: "border-rose-200",
-      text: "text-rose-700",
-      iconBg: "bg-rose-100",
-      progress: "bg-rose-400",
-    },
-  };
-
-  const activeBenefits = benefitsMap[activeCategory];
-  const meta = categoryMeta[activeCategory];
-
+  const activeBenefits = benefitsMap[activeCategory] || [];
   const categories: Array<"nuts" | "millets" | "spices"> = [
     "nuts",
     "millets",
     "spices",
   ];
 
-  useEffect(() => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollLeft = 0;
-      setScrollProgress(0);
-    }
-  }, [activeCategory]);
-
-  const handleScroll = () => {
-    if (sliderRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
-      const maxScroll = scrollWidth - clientWidth;
-      const progress = maxScroll > 0 ? (scrollLeft / maxScroll) * 100 : 0;
-
-      setScrollProgress(progress);
-    }
-  };
-
-  const slide = (direction: "left" | "right") => {
-    if (sliderRef.current) {
-      const { clientWidth } = sliderRef.current;
-      const scrollAmount =
-        direction === "left" ? -clientWidth * 0.8 : clientWidth * 0.8;
-
-      sliderRef.current.scrollBy({
-        left: scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
-
   return (
-    <section className="relative overflow-hidden border-t border-stone-100 bg-gradient-to-br from-white via-orange-50/30 to-emerald-50/40 py-24">
-      {/* Soft decorative background */}
-      <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-amber-200/25 blur-3xl" />
-      <div className="pointer-events-none absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-emerald-200/25 blur-3xl" />
-      <div className="pointer-events-none absolute left-1/2 top-20 h-64 w-64 -translate-x-1/2 rounded-full bg-rose-100/30 blur-3xl" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        {/* Header */}
-        <div className="mb-16 flex flex-col items-center gap-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            {t.health_advantage || "HEALTH BENEFITS"}
-          </div>
-
-          <h2 className="max-w-3xl text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
-            {t.health_advantage_headline_1}{" "}
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              {t.health_advantage_headline_2} {t.health_advantage_headline_3}
-            </span>
+    <section className="bg-[#EDFCEB] py-16 md:py-20 border-t border-stone-200/70">
+      <div className="mx-auto max-w-6xl px-6">
+        {/* Centered Header (Reference Image 2 Style) */}
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+            {t.health_advantage_headline_1} {t.health_advantage_headline_2}{" "}
+            {t.health_advantage_headline_3}
           </h2>
 
-          <div className="mt-4 flex flex-wrap justify-center gap-3">
-            {categories.map((cat) => {
-              const catMeta = categoryMeta[cat];
-              const isActive = activeCategory === cat;
+          <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-[#1F2937] sm:text-base">
+            {t.health_advantage_desc ||
+              "Every ingredient is hand-selected from certified farms and packed fresh to preserve maximum nutritional value."}
+          </p>
 
+          {/* Category Switcher */}
+          <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
               return (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`
-                    rounded-full border px-7 py-3.5
-                    text-[11px] font-bold uppercase tracking-[0.18em]
-                    transition-all duration-300
-                    ${isActive
-                      ? `${catMeta.active} shadow-lg`
-                      : `${catMeta.inactive} shadow-sm`
-                    }
-                  `}
+                  className={`px-5 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${isActive
+                    ? "bg-[var(--olive)] text-white border-[var(--olive)]"
+                    : "bg-white text-[#111827] border-stone-300 hover:border-[var(--olive)] hover:text-[var(--olive)]"
+                    }`}
                 >
                   {t.sections?.[cat] || cat}
                 </button>
@@ -625,177 +474,22 @@ function HealthBenefitsSection({ t }: { t: any }) {
           </div>
         </div>
 
-        {/* Slider */}
-        <div className="group relative mx-auto max-w-6xl">
-          <button
-            onClick={() => slide("left")}
-            aria-label="Previous benefits"
-            className={`
-              absolute -left-6 top-1/2 z-20 hidden h-12 w-12
-              -translate-y-1/2 items-center justify-center
-              rounded-full border border-amber-100 bg-white
-              text-amber-600 shadow-lg
-              transition-all duration-300
-              hover:scale-110 hover:bg-amber-400 hover:text-white
-              group-hover:opacity-100 sm:flex
-              opacity-0
-            `}
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          <button
-            onClick={() => slide("right")}
-            aria-label="Next benefits"
-            className={`
-              absolute -right-6 top-1/2 z-20 hidden h-12 w-12
-              -translate-y-1/2 items-center justify-center
-              rounded-full border border-emerald-100 bg-white
-              text-emerald-600 shadow-lg
-              transition-all duration-300
-              hover:scale-110 hover:bg-emerald-400 hover:text-white
-              group-hover:opacity-100 sm:flex
-              opacity-0
-            `}
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-
-          <div
-            ref={sliderRef}
-            onScroll={handleScroll}
-            className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-4 pb-10 pt-4"
-          >
-            <style jsx>{`
-              div::-webkit-scrollbar {
-                display: none;
-              }
-            `}</style>
-
-            {activeBenefits.map((benefit: any, idx: number) => {
-              const cardColors = [
-                {
-                  bg: "bg-gradient-to-br from-amber-50/90 to-white/40",
-                  border: "border-amber-200/50",
-                  iconBg: "bg-amber-100/80",
-                  iconText: "text-amber-600",
-                  accent: "bg-amber-400",
-                },
-                {
-                  bg: "bg-gradient-to-br from-sky-50/90 to-white/40",
-                  border: "border-sky-200/50",
-                  iconBg: "bg-sky-100/80",
-                  iconText: "text-sky-600",
-                  accent: "bg-sky-400",
-                },
-                {
-                  bg: "bg-gradient-to-br from-rose-50/90 to-white/40",
-                  border: "border-rose-200/50",
-                  iconBg: "bg-rose-100/80",
-                  iconText: "text-rose-600",
-                  accent: "bg-rose-400",
-                },
-                {
-                  bg: "bg-gradient-to-br from-emerald-50/90 to-white/40",
-                  border: "border-emerald-200/50",
-                  iconBg: "bg-emerald-100/80",
-                  iconText: "text-emerald-600",
-                  accent: "bg-emerald-400",
-                },
-              ][idx % 4];
-
-              return (
-                <div
-                  key={benefit.name + idx}
-                  className={`
-                    group/card relative flex w-[280px] shrink-0
-                    snap-start flex-col overflow-hidden rounded-[32px]
-                    border p-8 backdrop-blur-xl
-                    ${cardColors.bg} ${cardColors.border}
-                    shadow-[0_8px_20px_rgba(0,0,0,0.03)] transition-all duration-500
-                    hover:-translate-y-2 hover:bg-white
-                    hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:border-white
-                    md:w-[340px] z-10
-                  `}
-                >
-                  {/* Premium subtle inner glow */}
-                  <div className="absolute inset-0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-700 bg-gradient-to-b from-white/80 to-transparent pointer-events-none" />
-
-                  {/* Card decorative circle */}
-                  <div
-                    className={`
-                      pointer-events-none absolute -right-12 -top-12
-                      h-32 w-32 rounded-full blur-2xl
-                      ${cardColors.accent} opacity-20
-                      transition-transform duration-700
-                      group-hover/card:scale-150 group-hover/card:opacity-30
-                    `}
-                  />
-
-                  <div
-                    className={`
-                      relative mb-8 flex h-16 w-16 items-center justify-center
-                      rounded-2xl border border-white/60 backdrop-blur-sm
-                      ${cardColors.iconBg} ${cardColors.iconText}
-                      shadow-[0_4px_15px_rgba(0,0,0,0.05)] transition-all duration-500
-                      group-hover/card:scale-110 group-hover/card:-translate-y-1
-                      group-hover/card:shadow-[0_10px_25px_rgba(0,0,0,0.1)]
-                    `}
-                  >
-                    <img
-                      src={meta.emoji}
-                      alt={`${activeCategory} icon`}
-                      className="h-8 w-8 object-contain transition-all duration-500 group-hover/card:rotate-12 group-hover/card:scale-110"
-                    />
-                  </div>
-
-                  <h3 className="relative mb-4 text-[22px] font-extrabold tracking-tight text-[var(--foreground)] transition-colors duration-300 group-hover/card:text-[var(--olive-dark)]">
-                    {benefit.name}
-                  </h3>
-
-                  <p className="relative mb-8 flex-grow text-[15px] font-medium leading-relaxed text-[var(--dark-grey)]">
-                    {benefit.desc}
-                  </p>
-
-                  <div className="relative mt-auto flex items-center gap-2 transition-all duration-300 group-hover/card:gap-3">
-                    <span
-                      className={`text-[11px] font-bold uppercase tracking-[0.2em] ${meta.text}`}
-                    >
-                      Learn More
-                    </span>
-
-                    <ArrowRight
-                      className={`h-4 w-4 ${meta.text} transition-all duration-300 group-hover/card:translate-x-1`}
-                    />
-                  </div>
-
-                  {/* Bottom animated border */}
-                  <span
-                    className={`
-                      absolute bottom-0 left-0 h-1.5 w-0 rounded-r-full
-                      ${cardColors.accent} opacity-80
-                      transition-all duration-500 ease-out
-                      group-hover/card:w-full
-                    `}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Progress indicator */}
-        <div className="mx-auto mt-2 flex w-full max-w-md items-center gap-3">
-          <span className="h-2 w-2 rounded-full bg-amber-300" />
-
-          <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-stone-100">
+        {/* Clean White Cards Grid */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {activeBenefits.slice(0, 3).map((benefit: any, idx: number) => (
             <div
-              className={`absolute inset-y-0 left-0 rounded-full ${meta.progress} transition-all duration-300 ease-out`}
-              style={{ width: `${Math.max(10, scrollProgress)}%` }}
-            />
-          </div>
+              key={(benefit.name || "benefit") + idx}
+              className="flex flex-col justify-between bg-white p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)] text-left transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.1)]"
+            >
+              <p className="mb-6 text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
+                {benefit.desc}
+              </p>
 
-          <span className="h-2 w-2 rounded-full bg-emerald-300" />
+              <h3 className="text-sm font-bold text-[#111827] sm:text-[15px]">
+                {benefit.name}
+              </h3>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -812,102 +506,84 @@ function HeroSection({ t }: { t: any }) {
   }, []);
 
   return (
-    <section className="relative isolate mt-0 min-h-[760px] w-full overflow-hidden border-b border-stone-200 bg-[#FAF8F5] selection:bg-[var(--olive)] selection:text-white sm:min-h-[820px] md:-mt-12 md:h-[95vh] md:min-h-[750px]">
-      {/* Background image */}
+    <section className="relative isolate w-full min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden border-b border-stone-200 bg-[#F4EBDC] selection:bg-[var(--olive)] selection:text-white flex items-center">
+      {/* Background Banner Image */}
       <Image
         src="/bg_banner.png"
-        alt=""
+        alt="Tradizions Millets, Nuts and Gift Hampers"
         fill
         priority
         sizes="100vw"
-        className={`object-cover object-[68%_center] transition-all duration-1000 ease-out md:object-contain md:object-center ${loaded ? "scale-100 opacity-100" : "scale-105 opacity-0"
+        className={`object-cover object-[72%_center] md:object-right transition-all duration-1000 ease-out ${loaded ? "scale-100 opacity-100" : "scale-105 opacity-0"
           }`}
       />
 
-      {/* Soft overlays for better text contrast */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/95 via-[#FAF8F5]/75 to-transparent md:from-[#FAF8F5]/90 md:via-[#FAF8F5]/45 md:to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAF8F5]/80 via-transparent to-transparent md:hidden" />
+      {/* Warm Cream Left Editorial Scrim (Reference Banner Style) */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F4EBDC] via-[#F4EBDC]/85 to-transparent sm:via-[#F4EBDC]/70 md:w-[68%]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F4EBDC]/75 via-transparent to-transparent md:hidden" />
 
-      {/* Background accents */}
-      <div className="pointer-events-none absolute -right-32 -top-20 h-[420px] w-[420px] rounded-full bg-[var(--olive)]/10 blur-[100px]" />
-      <div className="pointer-events-none absolute -bottom-40 -left-24 h-[500px] w-[500px] rounded-full bg-[var(--orange)]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute right-[8%] top-[18%] hidden h-3 w-3 animate-pulse rounded-full bg-[var(--orange)]/70 md:block" />
-      <div className="pointer-events-none absolute right-[18%] top-[30%] hidden h-2 w-2 animate-pulse rounded-full bg-[var(--olive)]/60 [animation-delay:700ms] md:block" />
-
-      {/* Content area */}
-      <div className="relative z-20 mx-auto grid min-h-[760px] w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 py-24 mt-20 sm:min-h-[820px] md:min-h-0 md:grid-cols-2 md:px-12 md:py-0 lg:gap-20">
-        {/* Left: Text content */}
-        <div className="flex h-full max-w-2xl flex-col justify-center text-left md:translate-y-16">
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-            className="mb-6 inline-flex items-center gap-4"
+      {/* Content Area */}
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 md:px-12 lg:py-20">
+        <div className="max-w-xl text-left">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05, ease: "easeOut" }}
+            className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--olive-dark)]"
           >
-            <span className="h-[2px] w-8 bg-[var(--orange)] sm:w-12" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--olive-dark)] sm:text-[11px] sm:tracking-[0.3em]">
-              {t.hero_subheadline_new ||
-                "Wholesome Millets. Premium Nuts. Thoughtful Gifts."}
-            </span>
-          </motion.div>
+            {t.hero_subheadline_new ||
+              "TRADIZIONS - Millets, Traditional Rice, Millet Gifts & Natural Products"}
+          </motion.p>
 
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="max-w-xl text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] text-[var(--foreground)] sm:text-3xl md:text-4xl lg:text-4xl"
+            transition={{ duration: 0.55, delay: 0.15, ease: "easeOut" }}
+            className="text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] tracking-[-0.02em] text-[#1B1917]"
           >
-            {t.hero_headline_new || "Traditional Goodness, Made for Today"}
+            {t.hero_headline_new || "Traditional Goodness. Natural Living."}
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            className="mt-6 max-w-lg text-sm font-medium leading-7 text-[var(--dark-grey)] sm:text-base md:text-lg"
+            transition={{ duration: 0.55, delay: 0.25, ease: "easeOut" }}
+            className="mt-4 max-w-md text-sm sm:text-base font-normal leading-relaxed text-[#3F3A34]"
           >
             {t.hero_supporting_text_new ||
-              "Carefully selected everyday essentials for your family, and beautifully curated gifts for every occasion."}
+              "Pure heritage millets crafted for wholesome, everyday family nutrition."}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
+            transition={{ duration: 0.55, delay: 0.35, ease: "easeOut" }}
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
             <Link
               href="/shop"
-              className="group inline-flex min-h-14 items-center justify-center rounded-full bg-[var(--olive)] px-7 py-4 font-bold text-white shadow-lg shadow-[var(--olive)]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--olive-dark)] hover:shadow-xl hover:shadow-[var(--olive)]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--olive)] focus-visible:ring-offset-2 sm:px-8"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--olive)] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--olive-dark)]"
             >
-              <span className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] sm:text-[12px]">
-                {t.hero_btn_shop_home_new || "SHOP FOR HOME"}
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </span>
+              <span>{t.hero_btn_shop_home_new || "SHOP FOR HOME"}</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
 
             <Link
               href="/gifts"
-              className="group inline-flex min-h-14 items-center justify-center rounded-full border-2 border-[var(--olive)]/25 bg-white/30 px-7 py-4 font-bold text-[var(--olive-dark)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--olive)] hover:bg-[var(--olive)]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--olive)] focus-visible:ring-offset-2 sm:px-8"
+              className="inline-flex items-center rounded-full border border-[#1B1917]/25 bg-white/75 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1B1917] backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--olive)] hover:bg-white"
             >
-              <span className="text-[11px] uppercase tracking-[0.18em] sm:text-[12px]">
-                {t.hero_btn_explore_gifts_new || "EXPLORE GIFTS"}
-              </span>
+              {t.hero_btn_explore_gifts_new || "EXPLORE GIFTS"}
             </Link>
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-        className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-2 text-[9px] font-bold uppercase tracking-[0.25em] text-[var(--olive-dark)]/60 md:flex"
-      >
-        <span>Scroll to explore</span>
-        <span className="h-8 w-px bg-[var(--olive)]/40" />
-      </motion.div>
+      {/* Bottom Indicator Bars */}
+      <div className="pointer-events-none absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+        <span className="h-[3px] w-6 rounded-full bg-white" />
+        <span className="h-[3px] w-6 rounded-full bg-white/45" />
+        <span className="h-[3px] w-6 rounded-full bg-white/45" />
+      </div>
     </section>
   );
 }
@@ -940,30 +616,14 @@ function CategoriesSection({ t, categories }: { t: any; categories: any[] }) {
 
   return (
     <section ref={ref} className="py-16 bg-white relative overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-50/60 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div
-          className={`text-center mb-20 space-y-5 transition-all duration-500 opacity-100 translate-y-0`}
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            Collections
-          </div>
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
-            {t.categories_title?.split(" ").slice(0, 2).join(" ") ||
-              "Our Collections"}{" "}
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              {t.categories_title?.split(" ").slice(2).join(" ") || ""}
-            </span>
+        <div className="text-center mb-12 transition-all duration-500 opacity-100 translate-y-0">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+            {t.categories_title || "Our Categories"}
           </h2>
-          <p className="text-sm font-medium text-[var(--dark-grey)] max-w-lg mx-auto">
-            {t.categories_desc}
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
           {displayCategories.map((cat, idx) => {
             const imageUrl = getCategoryImageUrl(cat.categoryimage);
 
@@ -971,39 +631,25 @@ function CategoriesSection({ t, categories }: { t: any; categories: any[] }) {
               <Link
                 href={`/shop?category=${encodeURIComponent(cat.categoryname || "")}`}
                 key={idx}
-                className="group flex flex-col bg-white border border-stone-100 hover:border-[var(--olive)] shadow-sm hover:shadow-xl transition-all duration-500 rounded-[24px] overflow-hidden p-3"
+                className="group relative block aspect-[4/3.6] overflow-hidden rounded-2xl bg-[#FAF8F5] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 style={{
                   transitionDelay: isVisible ? `${idx * 100}ms` : "0ms",
                 }}
               >
-                <div className="relative w-full aspect-[4/3.5] overflow-hidden rounded-[16px] bg-[#FAF8F5]">
-                  <img
-                    src={imageUrl}
-                    alt={cat.categoryname || ""}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                  />
-                  {/* Decorative Item Count Badge */}
-                  <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[9px] font-bold tracking-[0.2em] text-[var(--olive-dark)] uppercase shadow-sm">
-                    {cat.products || 0} Items
-                  </div>
+                <img
+                  src={imageUrl}
+                  alt={cat.categoryname || ""}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
-                  {/* Subtle Image Overlay */}
-                  <div className="absolute inset-0 bg-[var(--olive)]/0 group-hover:bg-[var(--olive)]/10 transition-colors duration-500 z-10 pointer-events-none" />
-                </div>
-
-                <div className="pt-5 pb-3 px-3 flex flex-col items-center text-center">
-                  <h3 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--olive-dark)] transition-colors duration-300">
+                <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 p-4 sm:p-5">
+                  <h3 className="text-base sm:text-lg font-bold leading-snug tracking-tight text-white line-clamp-2">
                     {cat.categoryname || ""}
                   </h3>
-
-                  <div className="mt-4 flex items-center justify-between w-full px-2">
-                    <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--orange)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      Explore
-                    </span>
-                    <div className="w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center text-[var(--orange)] group-hover:bg-[var(--orange)] group-hover:text-white group-hover:border-transparent transition-all duration-300 shadow-sm">
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
-                  </div>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--foreground)] shadow-sm transition-transform duration-300 group-hover:scale-110">
+                    <ArrowUpRight className="h-4 w-4 stroke-[2.2]" />
+                  </span>
                 </div>
               </Link>
             );
@@ -1032,18 +678,11 @@ function FeaturedSection({ t, products }: { t: any; products?: any[] }) {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div
-          className={`flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6 transition-all duration-500 opacity-100 translate-y-0`}
+          className={`flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6 transition-all duration-500 opacity-100 translate-y-0`}
         >
-          <div className="space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4">
-              <span className="h-2 w-2 rounded-full bg-amber-500" />
-              Highlights
-            </div>
-            <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px]">
-              {t.featured_products.split(" ")[0]}{" "}
-              <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-                {t.featured_products.split(" ")[1]}
-              </span>
+          <div className="space-y-3 text-left">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+              {t.featured_products}
             </h2>
             <p className="text-sm font-medium text-[var(--dark-grey)] max-w-md">
               {t.featured_desc}
@@ -1141,17 +780,10 @@ function GiftingSection({
           <div
             className={`space-y-10 transition-all duration-500 opacity-100 translate-x-0`}
           >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-100 pb-8">
-              <div className="space-y-4 text-left">
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4">
-                  <span className="h-2 w-2 rounded-full bg-amber-500" />
-                  Curated Presents
-                </div>
-                <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px]">
-                  {t.gift.split(" ")[0]}{" "}
-                  <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-                    {t.gift.split(" ").slice(1).join(" ")}
-                  </span>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-100 pb-6">
+              <div className="text-left">
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+                  {t.gift}
                 </h2>
               </div>
               <Link
@@ -1199,7 +831,7 @@ function GiftingSection({
                   return (
                     <div
                       key={id}
-                      className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] snap-start flex-shrink-0"
+                      className="w-[78vw] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] snap-start flex-shrink-0"
                     >
                       <Link
                         href={
@@ -1207,41 +839,43 @@ function GiftingSection({
                             ? `/gift-detail/${id}?productid=${id}&bid=${item.bid || 1}`
                             : "/gifts"
                         }
-                        className="group relative block bg-[#faf9f6] rounded-[2rem] p-4 border border-transparent hover:border-stone-100 hover:bg-white transition-all duration-500 hover:shadow-xl h-full"
+                        className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-stone-200 shadow-sm hover:shadow-xl transition-all duration-500"
                       >
-                        <div className="relative aspect-video rounded-[1.5rem] overflow-hidden mb-6">
-                          <img
-                            src={image}
-                            alt={name}
-                            className={`h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-110 ${(item.availablestock ?? 0) <= 0 ? "grayscale opacity-60" : ""}`}
-                          />
-                          {(item.availablestock ?? 0) <= 0 && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/10 backdrop-blur-[2px] z-10">
-                              <span className="bg-red-500/90 text-white text-[9px] font-black px-3 py-1 rounded-full tracking-[0.2em] shadow-xl">
-                                OUT OF STOCK
-                              </span>
-                            </div>
-                          )}
-                          <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-[var(--dark-grey)] group-hover:text-[var(--orange)] transition-colors shadow-sm">
-                            <ArrowRight className="w-4 h-4" />
+                        <img
+                          src={image}
+                          alt={name}
+                          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${(item.availablestock ?? 0) <= 0
+                            ? "grayscale opacity-60"
+                            : ""
+                            }`}
+                        />
+
+                        {/* Dark Bottom Gradient Overlay */}
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+
+                        {(item.availablestock ?? 0) <= 0 && (
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-[2px] z-10">
+                            <span className="bg-red-500/90 text-white text-[9px] font-black px-3 py-1 rounded-full tracking-[0.2em] shadow-xl">
+                              OUT OF STOCK
+                            </span>
                           </div>
-                        </div>
-                        <div className="space-y-3 px-2 pb-2">
-                          <div className="flex justify-between items-start gap-4">
-                            <h4 className="text-lg font-bold text-[var(--foreground)] leading-tight group-hover:text-[var(--olive)] transition-colors line-clamp-1">
-                              {name}
-                            </h4>
-                          </div>
-                          <p className="text-xs text-[var(--dark-grey)] leading-relaxed font-medium line-clamp-2">
+                        )}
+
+                        {/* Bottom Left Text Overlay */}
+                        <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-left text-white">
+                          <h4 className="text-lg sm:text-xl font-bold leading-snug tracking-tight line-clamp-1">
+                            {name}
+                          </h4>
+                          <p className="mt-1 text-xs text-white/85 font-medium line-clamp-1">
                             {desc}
                           </p>
-                          <div className="flex items-center gap-2 pt-2">
-                            <span className="text-lg font-black text-[var(--foreground)]">
-                              ₹{price.toLocaleString()}
+                          <div className="mt-2 flex items-baseline gap-2">
+                            <span className="text-sm font-extrabold text-white tabular-nums">
+                              ₹{Number(price).toLocaleString("en-IN")}
                             </span>
                             {originalPrice && originalPrice > price && (
-                              <span className="text-[10px] font-bold text-stone-300 line-through">
-                                ₹{originalPrice.toLocaleString()}
+                              <span className="text-[11px] text-white/60 line-through tabular-nums">
+                                ₹{Number(originalPrice).toLocaleString("en-IN")}
                               </span>
                             )}
                           </div>
@@ -1252,10 +886,10 @@ function GiftingSection({
                 })}
                 {/* View All Card */}
                 {displayHampers.length > 10 && (
-                  <div className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] snap-start flex-shrink-0 flex">
+                  <div className="w-[78vw] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] snap-start flex-shrink-0 flex">
                     <Link
                       href="/gifts"
-                      className="flex-1 group relative bg-[#faf9f6] rounded-[2rem] p-4 border border-transparent hover:border-stone-100 hover:bg-white transition-all duration-500 hover:shadow-xl flex flex-col items-center justify-center min-h-[300px]"
+                      className="flex-1 group relative aspect-[3/4] bg-[#FAF8F5] rounded-2xl p-6 border border-stone-200 hover:border-[var(--olive)] hover:bg-white transition-all duration-500 hover:shadow-xl flex flex-col items-center justify-center"
                     >
                       <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm group-hover:bg-[var(--olive)] transition-colors duration-300">
                         <ArrowRight className="w-6 h-6 text-[var(--dark-grey)] group-hover:text-white transition-colors duration-300" />
@@ -1279,200 +913,44 @@ function GiftingSection({
 }
 
 function WhyChooseUsSection({ t }: { t: any }) {
-  const { ref, isVisible } = useInView();
-
-  const featureStyles = [
-    {
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
-      hoverBg: "group-hover:bg-amber-500",
-      border: "border-amber-200",
-      glow: "group-hover:shadow-amber-200/70",
-      accent: "bg-amber-400",
-    },
-    {
-      iconBg: "bg-sky-100",
-      iconColor: "text-sky-600",
-      hoverBg: "group-hover:bg-sky-500",
-      border: "border-sky-200",
-      glow: "group-hover:shadow-sky-200/70",
-      accent: "bg-sky-400",
-    },
-    {
-      iconBg: "bg-rose-100",
-      iconColor: "text-rose-600",
-      hoverBg: "group-hover:bg-rose-500",
-      border: "border-rose-200",
-      glow: "group-hover:shadow-rose-200/70",
-      accent: "bg-rose-400",
-    },
-    {
-      iconBg: "bg-emerald-100",
-      iconColor: "text-emerald-600",
-      hoverBg: "group-hover:bg-emerald-500",
-      border: "border-emerald-200",
-      glow: "group-hover:shadow-emerald-200/70",
-      accent: "bg-emerald-400",
-    },
-  ];
+  const { ref } = useInView();
 
   return (
-    <section
-      ref={ref}
-      className="
-        relative overflow-hidden bg-gradient-to-br
-        from-amber-50 via-white to-emerald-50
-        py-20 md:py-24
-      "
-    >
-      {/* Decorative background shapes */}
-      <div className="pointer-events-none absolute -left-28 top-20 h-72 w-72 rounded-full bg-amber-200/30 blur-3xl" />
-      <div className="pointer-events-none absolute -right-28 bottom-10 h-80 w-80 rounded-full bg-emerald-200/30 blur-3xl" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-52 w-52 -translate-x-1/2 rounded-full bg-rose-100/30 blur-3xl" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="flex flex-col items-center gap-16 lg:flex-row lg:gap-24">
-          {/* Left Side: Colorful Image Card */}
-          <div
-            className={`
-              w-full max-w-sm lg:w-5/12
-              transition-all duration-700
-              ${isVisible
-                ? "translate-x-0 opacity-100"
-                : "-translate-x-10 opacity-0"
-              }
-            `}
-          >
-            <div className="relative mx-auto">
-              {/* Colorful frame */}
-              <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-gradient-to-br from-amber-300 via-rose-300 to-emerald-300 opacity-70 blur-[1px]" />
-              <div className="absolute -inset-1 -rotate-1 rounded-[1.6rem] bg-white shadow-xl" />
-
-              <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-2xl">
-                <img
-                  src="why_us.jpeg"
-                  alt="Quality organic products"
-                  className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/60 via-transparent to-amber-900/10" />
-
-                {/* Decorative corner label */}
-                <div className="absolute left-5 top-5 rounded-full bg-white/90 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--olive-dark)] shadow-lg backdrop-blur-sm">
-                  Naturally Better
-                </div>
-
-                {/* Floating stat card */}
-                <div className="absolute bottom-5 left-1/2 flex w-[88%] -translate-x-1/2 items-center gap-4 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-xl backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-2">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--olive-dark)] to-emerald-600 text-white shadow-lg">
-                    <BadgeCheck className="h-6 w-6" />
-                  </div>
-
-                  <div>
-                    <h4 className="mb-1 text-[15px] font-bold leading-none text-[var(--foreground)]">
-                      Taste. Health. Tradition.
-                    </h4>
-
-                  </div>
-                </div>
-              </div>
-            </div>
+    <section ref={ref} className="py-12 md:py-16 bg-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden">
+          {/* Left Side: Full-Bleed Image */}
+          <div className="relative min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] w-full overflow-hidden">
+            <img
+              src="/why_us.jpeg"
+              alt="Quality organic products"
+              className="h-full w-full object-cover"
+            />
           </div>
 
-          {/* Right Side: Content and Features */}
-          <div
-            className={`
-              w-full lg:w-7/12
-              transition-all delay-200 duration-700
-              ${isVisible
-                ? "translate-x-0 opacity-100"
-                : "translate-x-10 opacity-0"
-              }
-            `}
-          >
-            <div className="mb-12 space-y-5 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700">
-                <span className="h-2 w-2 rounded-full bg-amber-500" />
-                Why choose us
-              </div>
+          {/* Right Side: Soft Green Panel with Bold Title & Features */}
+          <div className="flex flex-col justify-center items-start bg-[#EDFCEB] px-8 py-12 text-left sm:px-12 sm:py-16 lg:px-16">
+            <h2 className="mb-7 text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+              {t.why_choose || "Why Choose Us"}
+            </h2>
 
-              <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px]">
-                {t.why_choose.split(" ").slice(0, 1).join(" ")}
-                <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-                  {" "}
-                  {t.why_choose.split(" ").slice(1).join(" ")}
-                </span>
-              </h2>
-
-              <p className="mx-auto max-w-xl text-sm font-medium leading-relaxed text-[var(--dark-grey)] md:text-[15px] lg:mx-0">
-                {t.why_desc}
-              </p>
+            <div className="mb-9 space-y-4 text-sm leading-relaxed text-[#374151] sm:text-[15px]">
+              {whyChooseUs.map((item, idx) => (
+                <p key={idx}>
+                  <strong className="font-bold text-[#111827]">
+                    {t.features?.[idx * 2] || item.title}:
+                  </strong>{" "}
+                  {t.features?.[idx * 2 + 1] || item.desc}
+                </p>
+              ))}
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              {whyChooseUs.map((item, idx) => {
-                const style = featureStyles[idx % featureStyles.length];
-
-                return (
-                  <div
-                    key={idx}
-                    className={`
-                      group relative overflow-hidden rounded-2xl
-                      border bg-white/80 p-5
-                      ${style.border}
-                      shadow-sm backdrop-blur-sm
-                      transition-all duration-300
-                      hover:-translate-y-1 hover:bg-white
-                      hover:shadow-xl ${style.glow}
-                    `}
-                  >
-                    <div
-                      className={`
-                        absolute right-0 top-0 h-20 w-20
-                        -translate-y-8 translate-x-8 rounded-full
-                        ${style.accent} opacity-10
-                        transition-transform duration-500
-                        group-hover:scale-150
-                      `}
-                    />
-
-                    <div className="relative flex items-start gap-4">
-                      <div
-                        className={`
-                          flex h-14 w-14 shrink-0 items-center justify-center
-                          rounded-2xl border
-                          ${style.iconBg} ${style.iconColor} ${style.border}
-                          transition-all duration-300
-                          ${style.hoverBg}
-                          group-hover:scale-105 group-hover:text-white
-                        `}
-                      >
-                        <item.icon className="h-6 w-6" />
-                      </div>
-
-                      <div className="space-y-1.5 pt-1">
-                        <h4 className="text-[16px] font-bold text-[var(--foreground)] transition-colors group-hover:text-[var(--olive-dark)]">
-                          {t.features[idx * 2]}
-                        </h4>
-
-                        <p className="text-[13px] font-medium leading-snug text-[var(--dark-grey)]">
-                          {t.features[idx * 2 + 1]}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div
-                      className={`
-                        absolute bottom-0 left-5 h-1 w-8 rounded-full
-                        ${style.accent}
-                        transition-all duration-300
-                        group-hover:w-16
-                      `}
-                    />
-                  </div>
-                );
-              })}
-            </div>
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center justify-center bg-[#111312] px-7 py-3.5 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[var(--olive-dark)] sm:text-sm"
+            >
+              {t.contactUs || "Contact us"}
+            </Link>
           </div>
         </div>
       </div>
@@ -1521,17 +999,10 @@ function TestimonialsSection({ t, reviews }: { t: any; reviews?: Review[] }) {
     >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div
-          className={`max-w-2xl mx-auto text-center space-y-4 transition-all duration-500 opacity-100 translate-y-0`}
+          className={`max-w-2xl mx-auto text-center space-y-3 transition-all duration-500 opacity-100 translate-y-0`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            Testimonials
-          </div>
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
-            {t.loved.split(" ").slice(0, 2).join(" ")}{" "}
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              {t.loved.split(" ").slice(2).join(" ")}
-            </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] text-center">
+            {t.loved}
           </h2>
           <p className="text-[var(--dark-grey)] text-sm max-w-lg mx-auto font-medium">
             {t.community_desc}
@@ -1688,16 +1159,33 @@ function TestimonialsSection({ t, reviews }: { t: any; reviews?: Review[] }) {
 function KuralTrustRow({
   t,
   kuraldata,
+  kuralList = [],
 }: {
   t: any;
   kuraldata: KuralData | null;
+  kuralList?: KuralData[];
 }) {
-  if (!kuraldata || !kuraldata.kural) return null;
+  const slides = kuralList.length > 0 ? kuralList : kuraldata ? [kuraldata] : [];
+  const initialIdx = kuraldata
+    ? Math.max(
+      0,
+      slides.findIndex((item) => item.kuralid === kuraldata.kuralid),
+    )
+    : 0;
+  const [activeIdx, setActiveIdx] = useState(initialIdx);
+
+  const activeKural = slides[activeIdx] || kuraldata;
+  if (!activeKural || !activeKural.kural) return null;
+
+  const slideImages = [
+    "https://images.unsplash.com/photo-1710149468014-3d0eb40caaeb?q=80&w=700&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=600&auto=format&fit=crop",
+    "/bg_banner.png",
+  ];
 
   const formatKural = (kuralText: string | undefined | null) => {
     if (!kuralText) return "";
 
-    // Ignore any existing breaks and force a strict 4-word and 3-word split
     const cleanText = kuralText
       .replace(/<br\s*\/?>/gi, " ")
       .replace(/\r?\n/g, " ")
@@ -1708,72 +1196,133 @@ function KuralTrustRow({
 
     return (
       <>
-        <p className="whitespace-nowrap leading-relaxed">
-          {words.slice(0, 4).join(" ")}
-        </p>
-        <p className="whitespace-nowrap leading-relaxed">
-          {words.slice(4, 7).join(" ")}
-        </p>
+        <span className="block">{words.slice(0, 4).join(" ")}</span>
+        <span className="block">{words.slice(4, 7).join(" ")}</span>
       </>
     );
   };
 
+  const handlePrev = () => {
+    if (slides.length <= 1) return;
+    setActiveIdx((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNext = () => {
+    if (slides.length <= 1) return;
+    setActiveIdx((prev) => (prev + 1) % slides.length);
+  };
+
+  const dotCount = Math.min(3, Math.max(1, slides.length));
+
   return (
-    <section className="relative w-full bg-[#344b2b] overflow-hidden py-16 md:py-24">
-      <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-4 items-center">
-        {/* Left Image */}
-        <div className="hidden lg:flex justify-center lg:justify-end">
-          <div className="relative w-[220px] aspect-[4/4.5] lg:aspect-[4/5] max-w-[220px]">
-            <div className="absolute inset-0 -translate-x-3 translate-y-3 border-[1.5px] border-[#59784b] rounded-t-[200px] rounded-b-[20px] pointer-events-none" />
-            <div className="relative w-full h-full rounded-t-[200px] rounded-b-[20px] overflow-hidden z-10">
-              <img
-                src="https://images.unsplash.com/photo-1710149468014-3d0eb40caaeb?q=80&w=700&auto=format&fit=crop"
-                alt="Hands holding grains"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Center Text */}
-        <div className="max-w-2xl">
-          <div className="flex items-center gap-2 mb-8">
-            <span className="w-[5px] h-[5px] rounded-full bg-[#e09133]" />
-            <span className="w-[5px] h-[5px] rounded-full bg-[#e09133]" />
-            <span className="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase text-[#e09133] ml-2">
-              {t.kural_title || "THE VERSE WE LIVE BY"}
-            </span>
+    <section className="py-12 md:py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-2xl border border-stone-200/80 bg-[#F6F5F2] shadow-sm">
+          {/* Right Warm Tan Split Panel (Reference Image Style) */}
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[50%] bg-[#CFA072] lg:block">
+            {/* Organic Torn-Edge Divider */}
+            <svg
+              viewBox="0 0 40 400"
+              preserveAspectRatio="none"
+              className="absolute -left-7 top-0 h-full w-8 text-[#CFA072]"
+              fill="currentColor"
+            >
+              <path d="M40,0 L40,400 L14,400 C24,375 8,350 20,320 C30,295 10,270 22,240 C32,215 12,185 24,155 C34,128 10,95 22,65 C30,42 14,20 22,0 Z" />
+            </svg>
           </div>
 
-          <div className="text-sm sm:text-base md:text-[12px] lg:text-[13px] font-bold text-white leading-[1.8] mb-8 space-y-2">
-            {formatKural(kuraldata.kural)}
+          {/* Decorative Corner Arcs & Dot Grids */}
+          <div className="pointer-events-none absolute -left-8 -top-8 h-24 w-24 rounded-full border-2 border-[#CFA072]/60" />
+          <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full border-2 border-white/40 z-10" />
+          <div className="pointer-events-none absolute left-10 bottom-6 hidden grid-cols-6 gap-1.5 sm:grid opacity-35">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span key={i} className="h-1 w-1 rounded-full bg-stone-500" />
+            ))}
+          </div>
+          <div className="pointer-events-none absolute right-14 top-6 hidden grid-cols-6 gap-1.5 lg:grid opacity-35 z-10">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span key={i} className="h-1 w-1 rounded-full bg-stone-800" />
+            ))}
           </div>
 
-          {kuraldata.meaning && (
-            <div className="text-[12px] md:text-[12px] text-[#a9bca1] leading-[1.8] mb-10 max-w-lg font-medium">
-              {kuraldata.meaning}
-            </div>
+          {/* Left / Right Navigation Arrows */}
+          {slides.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous Kural"
+                onClick={handlePrev}
+                className="absolute left-2 sm:left-3 top-1/2 z-30 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-stone-700 shadow-xs hover:bg-white hover:text-[var(--olive-dark)] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next Kural"
+                onClick={handleNext}
+                className="absolute right-2 sm:right-3 top-1/2 z-30 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-stone-700 shadow-xs hover:bg-white hover:text-[var(--olive-dark)] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
           )}
 
-          <div className="flex items-center gap-4">
-            <span className="w-8 h-[2px] bg-[#e09133]" />
-            <span className="text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase text-[#e09133]">
-              THIRUKKURAL • KURAL {kuraldata.kuralid || ""}
-            </span>
-          </div>
-        </div>
+          {/* Main Split Content */}
+          <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 px-8 py-12 sm:px-14 lg:py-14">
+            {/* Left Side: Kural Verse & CTA */}
+            <div className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
+              <span className="italic text-lg sm:text-xl font-semibold text-[var(--olive)] mb-1">
+                {t.kural_title || "Thinam Oru Kural"}
+              </span>
 
-        {/* Right Image */}
-        <div className="hidden lg:flex justify-center lg:justify-start">
-          <div className="relative w-[220px] aspect-[4/4.5] lg:aspect-[4/5] max-w-[220px]">
-            <div className="absolute inset-0 -translate-x-3 translate-y-3 border-[1.5px] border-[#59784b] rounded-t-[200px] rounded-b-[20px] pointer-events-none" />
-            <div className="relative w-full h-full rounded-t-[200px] rounded-b-[20px] overflow-hidden z-10">
-              <img
-                src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=600&auto=format&fit=crop"
-                alt="Hand touching wheat field"
-                className="w-full h-full object-cover"
-              />
+              <h3 className="text-lg sm:text-2xl md:text-[26px] font-black leading-snug tracking-tight text-[#A67546] mb-3">
+                {formatKural(activeKural.kural)}
+              </h3>
+
+              {activeKural.meaning && (
+                <p className="text-xs sm:text-sm font-medium text-stone-600 leading-relaxed max-w-md mb-6">
+                  {activeKural.meaning}
+                </p>
+              )}
+
+              <div className="flex items-center gap-3">
+                <Link
+                  href="/shop"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--olive-dark)] px-6 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-sm transition-all duration-200 hover:bg-[var(--olive)] hover:-translate-y-0.5"
+                >
+                  <span>THIRUKKURAL • {activeKural.kuralid || ""}</span>
+                </Link>
+                <ArrowRight className="hidden sm:block h-5 w-5 text-[#A67546]" />
+              </div>
             </div>
+
+            {/* Right Side: Showcase Image */}
+            <div className="lg:col-span-6 flex justify-center">
+              <div className="relative w-full max-w-md aspect-[16/10] overflow-hidden rounded-2xl border-4 border-white/85 shadow-xl bg-white">
+                <img
+                  src={slideImages[activeIdx % slideImages.length]}
+                  alt="Tradizions heritage grains"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Indicator Dots */}
+          <div className="relative z-20 pb-4 flex items-center justify-center gap-2">
+            {Array.from({ length: dotCount }).map((_, idx) => {
+              const isCurrent = activeIdx % dotCount === idx;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Kural slide ${idx + 1}`}
+                  onClick={() => setActiveIdx(idx % slides.length)}
+                  className={`h-2.5 w-2.5 rounded-full transition-colors cursor-pointer ${isCurrent ? "bg-stone-900" : "bg-stone-400/70 hover:bg-stone-600"
+                    }`}
+                />
+              );
+            })}
           </div>
         </div>
       </div>
@@ -1784,80 +1333,56 @@ function KuralTrustRow({
 // -----------------------------------  HEALTH GOALS SECTION
 
 function HealthGoalsSection({ t, goals }: { t: any; goals: any[] }) {
-  const { ref, isVisible } = useInView();
+  const { ref } = useInView();
 
   const displayGoals = goals && goals.length > 0 ? goals : [];
-  const defaultIcons = [Activity, Scale, Baby];
 
   return (
     <section
       ref={ref}
-      className="py-24 bg-white relative border-t border-stone-200"
+      className="py-16 md:py-20 bg-[#F3FAF3] relative border-t border-stone-200/70"
     >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Minimalist Professional Header */}
-        <div className="flex flex-col items-center text-center mb-16 gap-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            Targeted Nutrition
-          </div>
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              {t.health_goals_title || "Shop by Health Goals"}
-            </span>
+        {/* Clean Left-Aligned Header (Reference Image 1 Style) */}
+        <div className="mb-10 text-left">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+            {t.health_goals_title || "Shop by Health Goals"}
           </h2>
-          <p className="text-[14px] text-stone-500 max-w-xl leading-relaxed mt-2">
-            {t.health_goals_desc ||
-              "Discover precisely formulated nutrition tailored for your specific wellness objectives."}
-          </p>
+          {t.health_goals_desc && (
+            <p className="mt-2 text-sm text-stone-600 max-w-xl">
+              {t.health_goals_desc}
+            </p>
+          )}
         </div>
 
         {displayGoals.length === 0 ? (
-          <div className="py-16 flex flex-col items-center justify-center bg-stone-50 border border-stone-200">
+          <div className="py-16 flex flex-col items-center justify-center bg-white border border-stone-200">
             <p className="text-stone-500 font-medium text-sm">
               No health goals found.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayGoals.map((goal, idx) => {
-              const Icon = defaultIcons[idx % defaultIcons.length];
               const image = getImageUrl(goal.goalimage);
 
               return (
                 <Link
                   href={`/health-goal-products?goalid=${goal.goalid}`}
                   key={goal.goalid || idx}
-                  className="group relative flex min-h-[360px] overflow-hidden rounded-[24px] border border-stone-200 bg-stone-900 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-[var(--olive)] hover:shadow-[0_20px_45px_rgba(18,48,45,0.18)]"
+                  className="group block"
                 >
-                  <div className="absolute inset-0 overflow-hidden bg-stone-100">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
                     <img
                       src={image}
                       alt={goal.goalname || ""}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--olive-dark)] via-[var(--olive-dark)]/45 to-black/5" />
                   </div>
 
-                  <span className="absolute right-5 top-5 flex h-8 min-w-8 items-center justify-center rounded-full border border-white/40 bg-black/15 px-2 text-[10px] font-bold tracking-[0.18em] text-white backdrop-blur-md">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-
-                  <div className="relative z-10 mt-auto p-6 text-white md:p-7">
-                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md transition-all duration-500 group-hover:border-[var(--orange)] group-hover:bg-[var(--orange)]">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <h3 className="mb-2 text-xl font-bold tracking-tight text-white md:text-2xl">
-                      {goal.goalname}
-                    </h3>
-                    <p className="line-clamp-2 text-[13px] leading-relaxed text-white/75">
-                      {goal.description}
-                    </p>
-
-                    <div className="mt-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--orange)]">
-                      Explore Range
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                    </div>
+                  <div className="mt-3 flex items-center gap-2 text-sm sm:text-[15px] font-medium text-[#111827] transition-colors group-hover:text-[var(--olive)]">
+                    <span>{goal.goalname}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </Link>
               );
@@ -1895,7 +1420,7 @@ function NutritionPlanner({ t }: { t: any }) {
       try {
         const [resNuts, resMillets, resSpices] = await Promise.all([
           API.post(API_ROUTES.CALCULATORPRODUCTS, {
-            categoryid: 3,
+            categoryid: 1,
             bid: 2,
           }).catch(() => ({ data: { data: [] } })),
           API.post(API_ROUTES.CALCULATORPRODUCTS, {
@@ -1990,6 +1515,27 @@ function NutritionPlanner({ t }: { t: any }) {
     0,
   );
 
+  const totalKg = selectedProducts.reduce(
+    (acc, row) => acc + Number(calculateRow(row).qty),
+    0,
+  );
+
+  const [defaultGrams, setDefaultGrams] = useState(20);
+  const [defaultDays, setDefaultDays] = useState(30);
+  const [defaultMembers, setDefaultMembers] = useState(4);
+
+  const applyDefaultsToAll = (grams: number, days: number, members: number) => {
+    setPlannerData((prev) => {
+      const next: Record<number, { grams: number; days: number; members: number }> = {};
+      selectedProducts.forEach((p) => {
+        if (p.productid) {
+          next[p.productid] = { grams, days, members };
+        }
+      });
+      return { ...prev, ...next };
+    });
+  };
+
   const displayedProducts = allProducts.filter((p) => {
     if (selectedCategory !== 0 && p.categoryid !== selectedCategory)
       return false;
@@ -2000,11 +1546,6 @@ function NutritionPlanner({ t }: { t: any }) {
       return false;
     return true;
   });
-
-  const scrollToCalculator = () => {
-    const el = document.getElementById("calculator-section");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
 
   const handleActionWithLogin = (action: () => void) => {
     if (localStorage.getItem("isLoggedIn") !== "true") {
@@ -2022,509 +1563,425 @@ function NutritionPlanner({ t }: { t: any }) {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden border-t border-stone-200 bg-gradient-to-br from-[#FAF8F5] via-white to-emerald-50/40 px-0 pb-16 pt-12 md:pt-16"
+      id="calculator-section"
+      className="relative overflow-hidden border-t border-stone-200 bg-[#FAF8F5] py-16 md:py-20"
     >
-      {/* Subtle Corporate Grid Background */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#204E4A_1px,transparent_1px),linear-gradient(to_bottom,#204E4A_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.035]" />
-      <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-amber-200/20 blur-3xl" />
-      <div className="pointer-events-none absolute -left-40 bottom-20 h-96 w-96 rounded-full bg-emerald-200/20 blur-3xl" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-12">
-        {/* Main Calculator Header & Description */}
-        <div className="mb-12 space-y-6 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            {t.budget_planning || "Budget & Planning"}
-          </div>
-
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        {/* Section Title */}
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
             {t.monthly_product || "Monthly Product"}{" "}
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              {t.calculator || "Calculator"}
-            </span>
+            {t.calculator || "Calculator"}
           </h2>
-
-          <div className="group relative mx-auto max-w-4xl overflow-hidden rounded-[28px] border border-[var(--olive)]/15 bg-white/90 p-7 text-left shadow-[0_20px_55px_rgba(18,48,45,0.08)] backdrop-blur-sm md:p-10">
-            <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-[var(--olive)]/5 blur-[80px] transition-colors duration-700 group-hover:bg-[var(--olive)]/10" />
-            <div className="relative z-10 mb-8 flex items-center gap-3 border-b border-stone-100 pb-5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--olive-dark)] text-white shadow-md">
-                <Leaf className="h-4 w-4" />
-              </span>
-              <div>
-                <h3 className="text-xl font-black tracking-tight text-[var(--foreground)] md:text-2xl">
-                  {t.strategic_nutrition || "Strategic Nutrition Planning"}
-                </h3>
-                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--orange)]">
-                  {t.estimate_requirements ||
-                    "Estimate Requirements & Costs Instantly"}
-                </p>
-              </div>
-            </div>
-
-            <div className="relative z-10 mb-8 grid grid-cols-1 gap-3 md:grid-cols-2">
-              {[
-                t.calc_req_1 ||
-                "Calculate precise quantities based on headcount",
-                t.calc_req_2 || "Estimate daily & monthly consumption in grams",
-                t.calc_req_3 ||
-                "Forecast budget based on selected premium products",
-                t.calc_req_4 || "Maintain a balanced inventory effortlessly",
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="group/item flex items-start gap-3 rounded-2xl border border-stone-100 bg-[#FAF8F5] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--olive)]/30 hover:bg-white hover:shadow-sm"
-                >
-                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-stone-100 bg-white shadow-sm transition-colors group-hover/item:bg-emerald-50">
-                    <Check
-                      className="w-4 h-4 text-[var(--olive-dark)]"
-                      strokeWidth={2.5}
-                    />
-                  </div>
-                  <span className="pt-1 text-[12px] font-medium leading-relaxed text-[var(--dark-grey)]">
-                    {item}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="relative z-10 rounded-2xl border border-[var(--olive)]/10 bg-[var(--olive)]/5 p-5 text-center">
-              <p className="text-[13px] font-bold leading-relaxed text-[var(--olive-dark)]">
-                {t.choose_required_products ||
-                  "Choose your required products, input the number of members, and generate an instant procurement estimate."}
-              </p>
-            </div>
-          </div>
+          <p className="mt-2 text-sm text-[var(--dark-grey)] max-w-xl mx-auto">
+            {t.choose_required_products ||
+              "Choose your required products, input the number of members, and generate an instant procurement estimate."}
+          </p>
         </div>
 
-        {/* Step 1: Select Products */}
-        <div className="relative overflow-hidden rounded-[28px] border border-stone-200 bg-white/95 p-6 shadow-[0_20px_55px_rgba(18,48,45,0.07)] backdrop-blur-sm md:p-10">
-          <div className="relative z-10 mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div>
-              <div className="flex items-center gap-4 mb-2">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--orange)] text-sm font-black text-white shadow-lg shadow-orange-200/50">
-                  01
-                </span>
-                <h2 className="text-2xl md:text-3xl font-black text-[var(--foreground)] tracking-tight">
-                  {t.select_products || "Select Products"}
-                </h2>
-              </div>
-              <p className="text-[var(--dark-grey)] font-medium ml-16 text-sm">
-                {t.curate_selection ||
-                  "Curate the selection for your monthly estimate."}
-              </p>
+        {/* Browser-Window Split Calculator (Reference Image 2 Style) */}
+        <div className="overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_24px_60px_rgba(18,48,45,0.12)]">
+          {/* Window Chrome Bar */}
+          <div className="flex items-center gap-4 border-b border-stone-200 bg-[#F3F4F6] px-4 py-2.5">
+            <div className="flex items-center gap-1.5">
+              <span className="h-3 w-3 rounded-full bg-[#FF5F56]" />
+              <span className="h-3 w-3 rounded-full bg-[#FFBD2E]" />
+              <span className="h-3 w-3 rounded-full bg-[#27C93F]" />
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
-              <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-[var(--dark-grey)] absolute left-5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder={t.search_inventory || "Search inventory..."}
-                  className="w-full pl-12 pr-5 py-3.5 rounded-full border border-stone-200 text-sm focus:outline-none focus:border-[var(--olive)] focus:ring-2 focus:ring-[var(--olive)]/20 font-medium text-[var(--foreground)] transition-all bg-[#FAF8F5] focus:bg-white placeholder-stone-400"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
-              <button
-                onClick={scrollToCalculator}
-                className="w-full sm:w-auto group flex items-center justify-center gap-2 whitespace-nowrap bg-[var(--olive-dark)] text-white px-8 py-3.5 rounded-full font-bold text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--orange)] shadow-[0_8px_20px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 transition-all duration-300"
-              >
-                {t.view_estimate || "View Estimate"}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+            <div className="rounded-full border border-stone-200 bg-white px-4 py-1 text-[11px] font-medium text-stone-500">
+              tradizions.in/monthly-planner
             </div>
           </div>
 
-          <div className="relative z-10 flex flex-col gap-6 lg:flex-row">
-            {/* Sidebar Categories */}
-            <div className="flex w-full flex-col gap-2 lg:w-64">
-              {[
-                {
-                  id: 0,
-                  icon: LayoutGrid,
-                  label: t.all_catalog || "All Catalog",
-                  count: allProducts.length,
-                },
-                {
-                  id: 1,
-                  icon: Circle,
-                  label: t.nuts || "Nuts",
-                  count: nutsProducts.length,
-                },
-                {
-                  id: 2,
-                  icon: Wheat,
-                  label: t.millets || "Millets",
-                  count: milletsProducts.length,
-                },
-                {
-                  id: 3,
-                  icon: Flame,
-                  label: t.spices || "Spices",
-                  count: spicesProducts.length,
-                },
-              ].map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex items-center justify-between rounded-2xl border p-3.5 transition-all duration-300 ${selectedCategory === cat.id
-                      ? "bg-[var(--olive-dark)] border-[var(--olive-dark)] text-white shadow-md -translate-y-0.5"
-                      : "bg-[#FAF8F5] border-stone-100 hover:border-[var(--olive)]/50 hover:bg-white text-[var(--dark-grey)]"
-                    }`}
-                >
-                  <div className="flex items-center gap-3 font-bold text-xs uppercase tracking-widest">
-                    <cat.icon
-                      className={`w-4 h-4 ${selectedCategory === cat.id ? "text-[var(--orange)]" : "text-[var(--olive-dark)]"}`}
-                    />
-                    {cat.label}
-                  </div>
-                  <span
-                    className={`text-[10px] font-black px-2.5 py-1 rounded-lg ${selectedCategory === cat.id ? "bg-white/20 text-white" : "bg-white text-[var(--dark-grey)] border border-stone-200"}`}
-                  >
-                    {cat.count}
-                  </span>
-                </button>
-              ))}
-            </div>
+          {/* 2-Column Split Workspace */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-[#F8FAFC] p-4 sm:p-6">
+            {/* LEFT PANEL: Form & Product Checklist */}
+            <div className="lg:col-span-7 flex flex-col rounded-xl border border-stone-200/80 bg-white p-6 sm:p-8">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111827] mb-6">
+                {t.select_products || "Your monthly nutrition plan"}
+              </h3>
 
-            {/* Products Grid */}
-            <div className="flex-1 rounded-[24px] border border-stone-100 bg-[#FAF8F5]/70 p-5 md:p-7">
-              <div className="mb-7 flex items-center justify-between">
-                <h3 className="font-bold text-[var(--foreground)] uppercase tracking-widest text-[11px]">
-                  {selectedCategory === 0
-                    ? t.complete_catalog || "Complete Catalog"
-                    : selectedCategory === 1
-                      ? t.nuts_category || "Nuts Category"
-                      : selectedCategory === 2
-                        ? t.millets_category || "Millets Category"
-                        : t.spices_category || "Spices Category"}
-                  <span className="text-[var(--orange)] ml-2 bg-white px-2 py-1 rounded-full shadow-sm">
-                    {displayedProducts.length} items
-                  </span>
-                </h3>
+              {/* Category Select & Search */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                <div>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    {t.categories || "Category"}
+                  </label>
+                  <select
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(Number(e.target.value))}
+                    className="w-full rounded-lg border border-stone-200 bg-white px-3.5 py-2.5 text-sm font-medium text-[#111827] focus:border-[var(--olive)] focus:outline-none"
+                  >
+                    <option value={0}>
+                      {t.all_catalog || "All Catalog"} ({allProducts.length})
+                    </option>
+                    <option value={1}>
+                      {t.nuts || "Nuts"} ({nutsProducts.length})
+                    </option>
+                    <option value={2}>
+                      {t.millets || "Millets"} ({milletsProducts.length})
+                    </option>
+                    <option value={3}>
+                      {t.spices || "Spices"} ({spicesProducts.length})
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    {t.search_inventory || "Search inventory"}
+                  </label>
+                  <div className="relative">
+                    <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder={t.search_inventory || "Search products..."}
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full rounded-lg border border-stone-200 bg-white pl-10 pr-3.5 py-2.5 text-sm font-medium text-[#111827] placeholder:text-stone-400 focus:border-[var(--olive)] focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Family / Grams / Days Inputs */}
+              <div className="grid grid-cols-3 gap-3 mb-6">
+                <div>
+                  <label className="block text-[11px] font-semibold text-stone-600 mb-1">
+                    {t.grams_per_day || "Grams / Day"}
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={defaultGrams}
+                    onChange={(e) => {
+                      const val = Math.max(1, Number(e.target.value) || 1);
+                      setDefaultGrams(val);
+                      applyDefaultsToAll(val, defaultDays, defaultMembers);
+                    }}
+                    className="w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-[#111827] focus:border-[var(--olive)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-stone-600 mb-1">
+                    {t.days || "Days / Month"}
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={defaultDays}
+                    onChange={(e) => {
+                      const val = Math.max(1, Number(e.target.value) || 1);
+                      setDefaultDays(val);
+                      applyDefaultsToAll(defaultGrams, val, defaultMembers);
+                    }}
+                    className="w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-[#111827] focus:border-[var(--olive)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-stone-600 mb-1">
+                    {t.headcount || "Family Members"}
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={defaultMembers}
+                    onChange={(e) => {
+                      const val = Math.max(1, Number(e.target.value) || 1);
+                      setDefaultMembers(val);
+                      applyDefaultsToAll(defaultGrams, defaultDays, val);
+                    }}
+                    className="w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-[#111827] focus:border-[var(--olive)] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Product Checklist */}
+              <div className="flex items-center justify-between mb-2.5">
+                <span className="text-xs font-semibold text-stone-700">
+                  {t.curate_selection || "Select products to include"}
+                </span>
+                <span className="text-xs font-medium text-stone-400">
+                  {displayedProducts.length} items
+                </span>
               </div>
 
               {displayedProducts.length === 0 ? (
-                <div className="py-16 flex flex-col items-center justify-center bg-white border border-dashed border-stone-200 rounded-[20px]">
-                  <Leaf className="w-10 h-10 text-stone-300 mb-4" />
-                  <p className="text-[var(--dark-grey)] font-medium text-sm">
-                    {t.no_products_inventory ||
-                      "No products found in inventory."}
+                <div className="py-12 flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-200 bg-stone-50">
+                  <Leaf className="w-8 h-8 text-stone-300 mb-2" />
+                  <p className="text-xs font-medium text-stone-500">
+                    {t.no_products_inventory || "No products found in inventory."}
                   </p>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4">
+                <div className="max-h-[300px] overflow-y-auto space-y-2 pr-1">
                   {displayedProducts.map((product) => {
                     const isSelected = !!selectedProducts.find(
                       (p) => p.productid === product.productid,
                     );
                     const price = product.sellingprice || product.price || 0;
+                    const rowData = plannerData[product.productid!];
+
                     return (
                       <div
                         key={product.productid}
-                        onClick={() => handleToggleProduct(product)}
-                        className={`group relative rounded-[20px] border bg-white p-4 cursor-pointer transition-all duration-300 ${isSelected
-                            ? "border-[var(--olive-dark)] shadow-[0_8px_25px_rgba(0,0,0,0.08)] ring-1 ring-[var(--olive-dark)] -translate-y-1"
-                            : "border-stone-100 hover:border-[var(--orange)] hover:shadow-lg hover:-translate-y-1"
+                        className={`rounded-lg border p-3 transition-colors ${isSelected
+                          ? "border-[var(--olive)] bg-[#F4FAF6]"
+                          : "border-stone-200/80 bg-white hover:border-stone-300"
                           }`}
                       >
                         <div
-                          className={`absolute top-4 left-4 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 border-2 z-10 ${isSelected
-                              ? "bg-[var(--olive-dark)] border-[var(--olive-dark)] text-white"
-                              : "bg-white border-stone-200 group-hover:border-[var(--orange)]"
-                            }`}
+                          onClick={() => {
+                            if (isSelected) {
+                              handleRemoveItem(product.productid!);
+                            } else {
+                              setSelectedProducts((prev) => [...prev, product]);
+                              setPlannerData((prev) => ({
+                                ...prev,
+                                [product.productid!]: {
+                                  grams: defaultGrams,
+                                  days: defaultDays,
+                                  members: defaultMembers,
+                                },
+                              }));
+                            }
+                          }}
+                          className="flex items-center justify-between gap-3 cursor-pointer"
                         >
-                          <Check
-                            className={`w-3.5 h-3.5 ${isSelected ? "opacity-100 scale-100" : "opacity-0 scale-50"} transition-all duration-300`}
-                            strokeWidth={3}
-                          />
-                        </div>
-
-                        <div className="relative mb-4 mt-4 flex h-[92px] w-full items-center justify-center overflow-hidden rounded-[16px] bg-[#FAF8F5] transition-colors group-hover:bg-[var(--orange)]/5">
-                          <img
-                            src={`${IMAGE_URL ?? ""}${product.productimage ?? ""}`}
-                            alt={product.productname ?? "product image"}
-                            className="object-contain mix-blend-multiply opacity-90 group-hover:scale-110 transition-transform duration-700 w-full h-full absolute inset-0 p-3"
-                          />
-                        </div>
-
-                        <div className="text-center space-y-3">
-                          <p className="h-8 line-clamp-2 text-[10px] font-bold uppercase leading-snug tracking-wider text-[var(--foreground)] transition-colors group-hover:text-[var(--olive-dark)]">
-                            {product.productname}
-                          </p>
-                          <div className="inline-block px-3 py-1.5 bg-white border border-stone-100 rounded-full shadow-sm">
-                            <span className="text-[11px] font-black text-[var(--olive-dark)]">
-                              ₹{price}
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${isSelected
+                                ? "border-[var(--olive-dark)] bg-[var(--olive-dark)] text-white"
+                                : "border-stone-300 bg-white"
+                                }`}
+                            >
+                              {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
                             </span>
-                            <span className="text-[9px] font-bold text-[var(--dark-grey)] ml-1 uppercase">
-                              / Kg
+                            <img
+                              src={`${IMAGE_URL ?? ""}${product.productimage ?? ""}`}
+                              alt={product.productname ?? "product"}
+                              className="h-9 w-9 shrink-0 rounded-md bg-stone-50 object-contain p-1 border border-stone-100"
+                            />
+                            <span className="truncate text-sm font-medium text-[#111827]">
+                              {product.productname}
                             </span>
                           </div>
+                          <span className="shrink-0 text-xs font-bold text-[var(--olive-dark)] tabular-nums">
+                            ₹{price}/kg
+                          </span>
                         </div>
+
+                        {isSelected && rowData && (
+                          <div className="mt-3 pt-2.5 border-t border-stone-200/70 grid grid-cols-3 gap-2">
+                            <label className="flex items-center gap-1.5 text-[11px] text-stone-600">
+                              <span>g:</span>
+                              <input
+                                type="number"
+                                min={1}
+                                value={rowData.grams}
+                                onChange={(e) =>
+                                  setPlannerData((prev) => ({
+                                    ...prev,
+                                    [product.productid!]: {
+                                      ...rowData,
+                                      grams: Math.max(1, Number(e.target.value) || 1),
+                                    },
+                                  }))
+                                }
+                                className="w-full rounded border border-stone-200 bg-white px-2 py-1 text-xs font-semibold text-[#111827]"
+                              />
+                            </label>
+                            <label className="flex items-center gap-1.5 text-[11px] text-stone-600">
+                              <span>days:</span>
+                              <input
+                                type="number"
+                                min={1}
+                                value={rowData.days}
+                                onChange={(e) =>
+                                  setPlannerData((prev) => ({
+                                    ...prev,
+                                    [product.productid!]: {
+                                      ...rowData,
+                                      days: Math.max(1, Number(e.target.value) || 1),
+                                    },
+                                  }))
+                                }
+                                className="w-full rounded border border-stone-200 bg-white px-2 py-1 text-xs font-semibold text-[#111827]"
+                              />
+                            </label>
+                            <label className="flex items-center gap-1.5 text-[11px] text-stone-600">
+                              <span>ppl:</span>
+                              <input
+                                type="number"
+                                min={1}
+                                value={rowData.members}
+                                onChange={(e) =>
+                                  setPlannerData((prev) => ({
+                                    ...prev,
+                                    [product.productid!]: {
+                                      ...rowData,
+                                      members: Math.max(1, Number(e.target.value) || 1),
+                                    },
+                                  }))
+                                }
+                                className="w-full rounded border border-stone-200 bg-white px-2 py-1 text-xs font-semibold text-[#111827]"
+                              />
+                            </label>
+                          </div>
+                        )}
                       </div>
                     );
                   })}
                 </div>
               )}
+            </div>
 
-              {/* Selection Summary */}
-              <div className="mt-8 bg-[var(--olive-dark)] text-white rounded-[20px] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-                <div className="flex items-center gap-3 font-bold text-[11px] tracking-widest uppercase">
-                  <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
-                    <Check className="w-4 h-4 text-[var(--orange)]" />
+            {/* RIGHT PANEL: Dark Olive Estimate Summary (Reference Image 2 Style) */}
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-xl bg-[var(--olive-dark)] p-6 sm:p-8 text-white">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-white">
+                  {t.estimate_generation || "Your monthly estimate"}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-white/75">
+                  {selectedProducts.length} {t.items_selected || "products selected"}
+                </p>
+
+                <div className="mt-6 space-y-5">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-400">
+                      {t.estimated_total || "MONTHLY ESTIMATE"}
+                    </p>
+                    <p className="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">
+                      ₹{grandTotal.toLocaleString("en-IN")}
+                    </p>
                   </div>
-                  <span>
-                    {selectedProducts.length}{" "}
-                    {t.items_selected || "Items Selected"}
-                  </span>
+
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-400">
+                      {t.total_kg || "TOTAL MONTHLY QUANTITY"}
+                    </p>
+                    <p className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums">
+                      {totalKg.toFixed(2)} Kg
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-400">
+                      ESTIMATED ANNUAL (12 MONTHS)
+                    </p>
+                    <p className="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-white/95 tabular-nums">
+                      ₹{(grandTotal * 12).toLocaleString("en-IN")}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Selected Items Breakdown */}
+                <div className="mt-6 border-t border-white/15 pt-5">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-white/85">
+                      Selected Breakdown
+                    </span>
+                    {selectedProducts.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleClearAll}
+                        className="text-[11px] font-semibold text-emerald-300 hover:text-white transition-colors cursor-pointer"
+                      >
+                        {t.clear_estimate || "Clear all"}
+                      </button>
+                    )}
+                  </div>
+
+                  {selectedProducts.length === 0 ? (
+                    <p className="text-xs text-white/65 leading-relaxed">
+                      {t.inventory_empty ||
+                        "Select products on the left to calculate quantities and cost."}
+                    </p>
+                  ) : (
+                    <div className="max-h-36 overflow-y-auto space-y-2 pr-1">
+                      {selectedProducts.map((p) => {
+                        const { qty, price } = calculateRow(p);
+                        return (
+                          <div
+                            key={p.productid}
+                            className="flex items-center justify-between gap-2 text-xs text-white/90"
+                          >
+                            <span className="truncate flex-1">{p.productname}</span>
+                            <span className="text-white/65 shrink-0 tabular-nums">
+                              {qty} Kg
+                            </span>
+                            <span className="font-bold shrink-0 tabular-nums">
+                              ₹{price.toLocaleString("en-IN")}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label="Remove item"
+                              onClick={() => handleRemoveItem(p.productid!)}
+                              className="text-white/50 hover:text-red-300 transition-colors cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
 
-        {/* Separator */}
-        <div className="flex justify-center my-6 relative z-10">
-          <div className="w-12 h-12 bg-white rounded-full shadow-sm border border-stone-100 flex items-center justify-center">
-            <ArrowDown className="w-5 h-5 text-[var(--olive-dark)] animate-bounce" />
-          </div>
-        </div>
-
-        {/* Step 2: Calculator */}
-        <div
-          id="calculator-section"
-          className="bg-white rounded-[32px] border border-stone-100 shadow-[0_15px_40px_rgba(0,0,0,0.03)] p-8 md:p-12 relative overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--orange)]/5 rounded-full blur-[80px] pointer-events-none" />
-
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4 relative z-10">
-            <div>
-              <div className="flex items-center gap-4 mb-2">
-                <span className="w-12 h-12 rounded-2xl bg-[#FAF8F5] text-[var(--olive-dark)] border border-stone-100 flex items-center justify-center font-black text-sm shadow-sm">
-                  02
-                </span>
-                <h2 className="text-2xl md:text-3xl font-black text-[var(--foreground)] tracking-tight">
-                  {t.estimate_generation || "Estimate Generation"}
-                </h2>
-              </div>
-              <p className="text-[var(--dark-grey)] font-medium ml-16 text-sm">
-                {t.adjust_parameters ||
-                  "Adjust parameters to forecast your monthly procurement budget."}
-              </p>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto border border-stone-100 rounded-[24px] bg-white relative z-10 shadow-sm">
-            <table className="w-full text-left border-collapse min-w-[800px]">
-              <thead>
-                <tr className="bg-[#FAF8F5] text-[10px] font-black text-[var(--olive-dark)] uppercase tracking-[0.15em] border-b border-stone-100">
-                  <th className="px-6 py-5 rounded-tl-[24px]">
-                    {t.product_name || "Product Name"}
-                  </th>
-                  <th className="px-4 py-5 text-center">
-                    {t.grams_per_day || "Grams / Day"}
-                  </th>
-                  <th className="px-4 py-5 text-center">{t.days || "Days"}</th>
-                  <th className="px-4 py-5 text-center">
-                    {t.headcount || "Headcount"}
-                  </th>
-                  <th className="px-4 py-5 text-center">
-                    {t.total_kg || "Total (KG)"}
-                  </th>
-                  <th className="px-4 py-5 text-center">
-                    {t.unit_price || "Unit Price"}
-                  </th>
-                  <th className="px-6 py-5 text-right">
-                    {t.subtotal || "Subtotal"}
-                  </th>
-                  <th className="px-6 py-5 text-center rounded-tr-[24px]">
-                    {t.action || "Action"}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-stone-50">
-                {selectedProducts.length === 0 ? (
-                  <tr>
-                    <td
-                      colSpan={8}
-                      className="px-6 py-20 text-center text-[var(--dark-grey)] font-bold uppercase tracking-widest text-xs bg-white"
-                    >
-                      {t.inventory_empty ||
-                        "Inventory empty. Select items to generate estimate."}
-                    </td>
-                  </tr>
-                ) : (
-                  selectedProducts.map((product) => {
-                    const data = plannerData[product.productid!];
-                    const { qty, price } = calculateRow(product);
-                    const displayPrice =
-                      product.sellingprice || product.price || 0;
-
-                    return (
-                      <tr
-                        key={product.productid}
-                        className="hover:bg-stone-50/50 transition-colors bg-white"
-                      >
-                        <td className="px-6 py-5">
-                          <div className="flex items-center gap-4">
-                            <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] border border-stone-100 flex-shrink-0 p-2 shadow-sm">
-                              <img
-                                src={`${IMAGE_URL ?? ""}${product.productimage ?? ""}`}
-                                alt={product.productname || ""}
-                                className="object-contain w-full h-full mix-blend-multiply"
-                              />
-                            </div>
-                            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
-                              {product.productname}
-                            </p>
-                          </div>
-                        </td>
-                        <td className="px-4 py-5 text-center">
-                          <input
-                            type="number"
-                            className="w-20 px-3 py-2.5 rounded-xl border border-stone-200 bg-[#FAF8F5] text-sm font-black text-[var(--foreground)] text-center focus:border-[var(--olive)] focus:ring-2 focus:ring-[var(--olive)]/20 outline-none transition-all shadow-inner"
-                            value={data.grams}
-                            onChange={(e) =>
-                              setPlannerData((prev) => ({
-                                ...prev,
-                                [product.productid!]: {
-                                  ...data,
-                                  grams: Number(e.target.value),
-                                },
-                              }))
-                            }
-                          />
-                        </td>
-                        <td className="px-4 py-5 text-center">
-                          <input
-                            type="number"
-                            className="w-20 px-3 py-2.5 rounded-xl border border-stone-200 bg-[#FAF8F5] text-sm font-black text-[var(--foreground)] text-center focus:border-[var(--olive)] focus:ring-2 focus:ring-[var(--olive)]/20 outline-none transition-all shadow-inner"
-                            value={data.days}
-                            onChange={(e) =>
-                              setPlannerData((prev) => ({
-                                ...prev,
-                                [product.productid!]: {
-                                  ...data,
-                                  days: Number(e.target.value),
-                                },
-                              }))
-                            }
-                          />
-                        </td>
-                        <td className="px-4 py-5 text-center">
-                          <input
-                            type="number"
-                            className="w-20 px-3 py-2.5 rounded-xl border border-stone-200 bg-[#FAF8F5] text-sm font-black text-[var(--foreground)] text-center focus:border-[var(--olive)] focus:ring-2 focus:ring-[var(--olive)]/20 outline-none transition-all shadow-inner"
-                            value={data.members}
-                            onChange={(e) =>
-                              setPlannerData((prev) => ({
-                                ...prev,
-                                [product.productid!]: {
-                                  ...data,
-                                  members: Number(e.target.value),
-                                },
-                              }))
-                            }
-                          />
-                        </td>
-                        <td className="px-4 py-5 text-center font-black text-[var(--olive-dark)] text-sm">
-                          {qty}{" "}
-                          <span className="text-[10px] uppercase font-bold text-[var(--dark-grey)]">
-                            Kg
-                          </span>
-                        </td>
-                        <td className="px-4 py-5 text-center font-bold text-[var(--dark-grey)] text-xs">
-                          <span className="bg-[#FAF8F5] px-3 py-1.5 rounded-full border border-stone-100">
-                            ₹{displayPrice}
-                          </span>
-                        </td>
-                        <td className="px-6 py-5 text-right font-black text-[var(--foreground)] text-[15px]">
-                          ₹{price}
-                        </td>
-                        <td className="px-6 py-5 text-center">
-                          <button
-                            onClick={() => handleRemoveItem(product.productid!)}
-                            className="w-9 h-9 mx-auto rounded-full bg-white border border-stone-200 text-stone-400 flex items-center justify-center hover:bg-red-50 hover:text-red-500 hover:border-red-200 transition-all shadow-sm"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-6 pt-8 relative border-t border-stone-100 z-10">
-            <button
-              onClick={handleClearAll}
-              className="px-6 py-3 rounded-full border border-stone-200 text-[var(--dark-grey)] font-bold text-[10px] tracking-[0.2em] uppercase flex items-center gap-2 hover:bg-red-50 hover:text-red-500 hover:border-red-200 transition-all bg-white shadow-sm"
-            >
-              {t.clear_estimate || "Clear Estimate"}{" "}
-              <Trash2 className="w-3.5 h-3.5" />
-            </button>
-            <div className="flex flex-col sm:flex-row items-center gap-8 sm:gap-12 w-full md:w-auto">
-              <div className="text-center sm:text-right">
-                <p className="text-[10px] font-black text-[var(--orange)] tracking-[0.2em] uppercase mb-1">
-                  {t.estimated_total || "Estimated Total"}
-                </p>
-                <p className="text-3xl sm:text-4xl font-black text-[var(--olive-dark)] tracking-tight">
-                  ₹{grandTotal.toLocaleString()}
-                </p>
-              </div>
-              <button
-                onClick={() =>
-                  handleActionWithLogin(async () => {
-                    setIsBuying(true);
-                    try {
-                      const payload = {
-                        products: selectedProducts.map((p) => {
-                          const d = plannerData[p.productid!];
-                          return {
-                            bid: p.bid || 2,
-                            productid: p.productid,
-                            gramsperday: d.grams,
-                            dayspermonth: d.days,
-                            familymembers: d.members,
-                          };
-                        }),
-                      };
-                      const response = await API.post(
-                        API_ROUTES.ADDCALCULATORCART,
-                        payload,
-                      );
-                      if (response.status === 200) {
-                        router.push("/monthly-cart");
-                      } else {
-                        alert("Failed to add to monthly cart.");
+              {/* Action CTA */}
+              <div className="mt-7">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleActionWithLogin(async () => {
+                      setIsBuying(true);
+                      try {
+                        const payload = {
+                          products: selectedProducts.map((p) => {
+                            const d = plannerData[p.productid!];
+                            return {
+                              bid: p.bid || 2,
+                              productid: p.productid,
+                              gramsperday: d.grams,
+                              dayspermonth: d.days,
+                              familymembers: d.members,
+                            };
+                          }),
+                        };
+                        const response = await API.post(
+                          API_ROUTES.ADDCALCULATORCART,
+                          payload,
+                        );
+                        if (response.status === 200) {
+                          router.push("/monthly-cart");
+                        } else {
+                          alert("Failed to add to monthly cart.");
+                        }
+                      } catch (err: any) {
+                        console.error("Error adding to monthly cart", err);
+                        alert(
+                          err?.response?.data?.message ||
+                          "An error occurred while adding to monthly cart.",
+                        );
+                      } finally {
+                        setIsBuying(false);
                       }
-                    } catch (err: any) {
-                      console.error("Error adding to monthly cart", err);
-                      alert(
-                        err?.response?.data?.message ||
-                        "An error occurred while adding to monthly cart.",
-                      );
-                    } finally {
-                      setIsBuying(false);
-                    }
-                  })
-                }
-                disabled={selectedProducts.length === 0 || isBuying}
-                className={`flex items-center justify-center gap-3 px-8 sm:px-12 py-4 rounded-full font-bold text-[11px] tracking-[0.2em] uppercase transition-all shadow-[0_8px_25px_rgba(0,0,0,0.12)] ${selectedProducts.length > 0
-                    ? "bg-[var(--olive-dark)] text-white hover:bg-[var(--orange)] hover:-translate-y-1"
-                    : "bg-stone-200 text-stone-400 cursor-not-allowed shadow-none"
-                  } w-full sm:w-auto min-w-[220px]`}
-              >
-                {isBuying ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <>
-                    {t.proceed_to_cart || "Proceed to Cart"}{" "}
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
+                    })
+                  }
+                  disabled={selectedProducts.length === 0 || isBuying}
+                  className="w-full rounded-lg bg-white px-6 py-3.5 text-sm font-bold text-[var(--olive-dark)] shadow-sm transition-colors hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {isBuying ? (
+                    <div className="w-4 h-4 border-2 border-[var(--olive-dark)] border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    <>
+                      <span>{t.proceed_to_cart || "Proceed to Cart"}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -2598,17 +2055,10 @@ function SubscriptionPlans({ t }: { t: any }) {
     >
       <div className="max-w-5xl mx-auto px-6 relative z-10">
         <div
-          className={`text-center mb-16 space-y-4 transition-all duration-500 opacity-100 translate-y-0`}
+          className={`text-center mb-12 space-y-3 transition-all duration-500 opacity-100 translate-y-0`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            Membership
-          </div>
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
-            {t.subscription.split(" ").slice(0, 2).join(" ")}{" "}
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              {t.subscription.split(" ").slice(2).join(" ")}
-            </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] text-center">
+            {t.subscription}
           </h2>
           <p className="text-[var(--dark-grey)] text-sm max-w-md mx-auto font-medium">
             {t.subscription_desc}
@@ -2741,18 +2191,11 @@ function NewArrivalsSection({ t, products }: { t: any; products?: any[] }) {
     <section ref={ref} className="py-16 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div
-          className={`flex flex-col md:flex-row items-end justify-between mb-16 gap-6 transition-all duration-500 opacity-100 translate-y-0`}
+          className={`flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6 transition-all duration-500 opacity-100 translate-y-0`}
         >
-          <div className="space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4">
-              <span className="h-2 w-2 rounded-full bg-amber-500" />
-              Latest Additions
-            </div>
-            <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px]">
-              {t.new_arrivals.split(" ")[0]}{" "}
-              <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-                {t.new_arrivals.split(" ")[1]}
-              </span>
+          <div className="space-y-3 text-left">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+              {t.new_arrivals}
             </h2>
             <p className="text-[var(--dark-grey)] text-sm max-w-md font-medium">
               {t.new_arrivals_desc}
@@ -2907,16 +2350,9 @@ function CertificationsSection({ t }: { t: any }) {
       <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--olive)]/10 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center space-y-4 mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            {t.accreditations || "Accreditations"}
-          </div>
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
-            {t.trusted || "Trusted"}{" "}
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              {t.certifications || "Certifications"}
-            </span>
+        <div className="text-center space-y-3 mb-12">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] text-center">
+            {t.trusted || "Trusted"} {t.certifications || "Certifications"}
           </h2>
           <p className="text-sm text-[var(--dark-grey)] font-medium max-w-xl mx-auto leading-relaxed">
             {t.certifications_desc ||
@@ -2997,18 +2433,11 @@ function VideoTestimonialsSection() {
       <div className="absolute top-0 right-0 w-1/3 h-full bg-[#FAF8F5] rounded-l-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            Real Stories
-          </div>
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
-            Video{" "}
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              Testimonials
-            </span>
+        <div className="text-center space-y-3 mb-12">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] text-center">
+            Video Testimonials
           </h2>
-          <p className="text-sm text-[var(--dark-grey)] font-medium max-w-xl mx-auto leading-relaxed mt-4">
+          <p className="text-sm text-[var(--dark-grey)] font-medium max-w-xl mx-auto leading-relaxed">
             Hear directly from our community about their experiences and
             journeys with our products.
           </p>
@@ -3066,169 +2495,78 @@ function VideoTestimonialsSection() {
 }
 
 function SustainabilityAndPackagingSection({ t }: { t: any }) {
-  return (
-    <section className="pt-12 pb-24 bg-[#FAF8F5] relative overflow-hidden border-t border-stone-100">
-      <div className="absolute top-0 right-0 w-80 h-80 bg-[var(--olive)]/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-[var(--orange)]/5 rounded-full blur-[100px] pointer-events-none" />
+  const pillars = [
+    {
+      title: t.secure_payments || "Secure Payments",
+      subtitle: t.trust_shield || "Trust Shield",
+      desc:
+        t.secure_payments_desc ||
+        "Shop with complete peace of mind. We encrypt and safeguard every transaction with industry-standard 256-bit SSL technology.",
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7dF5Nw5vpBW8gqDSjtXyCr3vMzWn5slCTlg&s",
+      imageClass: "object-contain p-1.5 bg-white",
+    },
+    {
+      title: t.sustainability || "Sustainability",
+      subtitle: t.eco_stewardship || "Eco Stewardship",
+      desc:
+        t.sustainability_desc ||
+        "Caring for the planet and future generations is embedded in our DNA. We focus on low carbon outputs and support organic farming loops.",
+      image: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBEQACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABAYCAwUBB//EADkQAAEDAwEFBQYFAwUBAAAAAAEAAgMEBREhBhIxQVETImFxoRQjMoGRsRVSwdHhQkNTM2JjcnMk/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAEDAgUGBAf/xAAzEQACAQMDAgIJAwQDAAAAAAAAAQIDBBEFITESQRNRFCJhcZGxwdHhgaHwBiNCUjIzYv/aAAwDAQACEQMRAD8A+4oAgCAIAgCAIAgNFVVQ0rGumduhzwweJJVVWtCkk5Pl4+JDeDeFaSEAQBAEAQBAEAQBAEAQBAEAQBAEBDuNxp7fFv1D9T8LBxcvLdXdK2j1VH9yHJIpF0uU1yn7SQ7rG/AwHRo6+a469vql1U6nslwiiTyXm2z+00FPNzfGCfPn6rs7Wr4tGM/NF6eUSl6CQgCAIAgCAIAgCAIAgCAIAgMXvaxpc4gAcSTjChySWWCt3XaZjMxW8B7ucp+H5dVoL3WowzChu/PsVyn5FYnmkqJHSTPc955niuaqVZ1ZdU3llRgRjHisMYBdNkZTJat0/wBuRzflof1XYaJU67Xp8m19S6D2O4twZhAEAQBAEAQBAEAQBAEAQEetq4aOAzTv3Wj6nwCpr14UIOc3hENpbspN3vNRcnlpzHT57sYPHxPVcdfalVum1xHy+5TKTZzFrDEyijdLI1jBlzjgfurKcHOSigezFpeezOWDRueimq11YjwC07FH/wCepHIPH2XS6A/7U/f9C2n3LKugLAgCAIAgCAIAgCAIAgCAwkkbGxz3nDWjJPQLGUlFNvsCg3m5SXKqL+ELNI2eHXzK4fUL6V1Uz/iuEUSllnPWvMQpSyCYWeyUoLtJ6hvdHNsfXzP2817en0ejl/8AKXHsX5+RPBDXhILbsU0+zVLuRkA9P5XVf0+v7U37foW0yyLoCwIAgCAIAgCAIAgCAIAgOBtdVGGhbA04MzsHH5R/OFptbrunb9C5kYVHtgpq44pCA6NDSxxQ+3VrfctPuo+crunkOa2dtbxpw9Irf8ey/wBn9iUtsshVEz6iZ80rsveckrw1qsqtRzlyyDWqgXrZinMFpiJGDITJ9eHoAu30ij4drH27/EugtjrrZmYQBAEAQBAEAQBAEAQBAVHbVx9rpm8hGT9SuX/qB/3IL2FNTkri50wOpbbcx0Lq+vJZRx6gc5T0C21nZRcHXr7QX7mSXdka5Vr66ffcA1jdI4xwY3ovJd3UrmfU9l2XkQ3kiLyEEq20bq6tjp28HHLj0bzK9dlbO4rKC/X3EpZeD6LG1rI2saMNaMAdAu+ilFJI9BkpAQBAEAQBAEAQBAEAQBAVTbWP3tNKPyuafRc1/UEN4T96KqhAstrbUNdWVh3KKPUk/wBWOXkvDp9jGonXrbQX7kRj3Zou1ydcJQGDcp49Io+GB181Tf30rmeFtFcIhvJz1rjEyijfLI2ONhc9xwGgalWU6cqklGKy2C30dPFYKAySe8q5dA1vFzuTR4Lq7ejDTaHVLeb/AHfZIuS6UbYobw5vaVFcImbu8WsjaS3w1HJXRp3z9adTCxwktglLuzmTX25UUoZJJT1AIBBAxp8uC1tXU7u2liTUkYdbRPodp6abDaljoHdTq36r22+tUam1RdPyMlUXc7rHte0Oa4Fp1BB4rcpprKLDJSAgCAIAgCAIAgCA594tzblDHE443ZA7PPHP0XivbON1BQl2eSJLJWtpK5rntt9L3aeDQhvAn+Puue1a6WfRqW0Y/P8ABVJ9kcNaTkwJlvtlTcH7sDO7zkdo0fNey1sa1y/UW3n2JSb4LnabPBbWZZ35iO9IePy6LrrLT6Vqtt5eZdGKRMNOwyiRwDnt+En+nyXr8OLl1PkyNp+EqwFNmio5Zqqa4ysiqHylkccb94DGmTjhr5LlalO3nOc7hpSbwknn2ZKdu5nX218FO14ko3RRszguw6T+cdFZcWkqdLOYtJfEOLRDtNyqrcQ9jXyUhOrDqPkeR1Xjsryvbesk3TIi2i7UlTFVQMmgdvMcNCuto1oVoKcHlMvTysm5WgIAgCAIAgCAICDeKv2KgmnGN4Nwz/seC8l7X8ChKp/MkSeEfPSS4kk5J1JK4Jtt5Z5ywWawdqwVVwyyHG8IycEjqegW+0/SVJeLX48vuWRh3ZYu2hpo4OyY1tO/RpaMBvTyBXQ+JClGKisR/mCzgmjgvSSeoCBe6x1DbppmHD8brPMrx39x6PbymuTGTwj58STqTk9eq4OUm92UHnFRnIOp2/tELpKV5gqsDtYmaNlA5gdeoW08bxYOdJ9M+6XEval5+aMs+R2LL2lJNC6NuaWqA32D+zJj0B/Zbiy66M4tL1Jrdf6v6JmcMosmRzK3mSw9UgIAgCAIAgCArO2s5EdPADxcXn5aD7rntfq4hCn57/AqqMgbL2xtZUmeYZihPDk5y8OjWSrVPEnxH5kQjllwmiEsEkROA9paT5rrZR6ouPmXFeq77Jb6ttGIYtyLda9wcdRgcOi0NbVZW1VUOlYjhN/Yrc8PBY43tewOYQ5p1BHArfRkpJNcMsM1kDm3+ifX298UWO0BD2gnGSOS8GpW8ri3lCPPJjJZRRZqaeB5bNC9hH5mkLiqlvVpvE4tMoexqVTWAegkcNFKk47oF82eic21xPkJe+X3jnOOSc8PTC7jTYNW0XLdy3L4cEm5SGCn7cf2nBx8s4PoSvRcy6IdfkTJ4RKGoC9BJ6gCAIAgCAICmbZPzdI28mwj7lclr0m7iMfZ9WU1OTv7NQ9haIBzeC8nrk/thbzSqfh2kPbv8SyHBLuNT7JRTzkf6bMr1XNbwaUqnkiW8LJ86lkfJI6SRxc9xy4nmV8/nNzk5S5Z53udixXz8PZ2FQ1zoM5Bbxb/AAtvp2qejrw6m8fl+DOM8bMuFJUxVcLZoH7zHcCurpVoVoKcHlMtTyblaSeYHRAV/a2g7WlbVRjvQ5yAOLT+y0et2niUfFjzH5GE1lFPXIlJe9naps1pp94hpZ7rU8ccPRdxpddVLSHw+H4L4PYlXcb1rqx/wv8AsvRerNtU9z+RMuDK2yGW30sh4uiaT9Fnazc6EJPul8hHhEpXkhAEAQBAEBTNsWEXRjjwdCPQlclr0WriL9n1ZTU5LJY3B1ppSP8AGAug055tafuRZHglVMDKiCSGT4HtLSvTVpxqwcJcMyayj53cKV9FVyU8hyWHQ9RyK4K7t3b1XTfY87WHgjrzEF62V3fwePdOe87PgcrttGx6JHHt+ZdDg662hmEBDu7ty2VT8ZxE7T5LzXjxbzfsZEuD50vn55yy2yjkifaos57R76l3+0YAH39V0tnbzp+BDzzJ/DBYk9ju3x/Z2ircf8RH10W41CXTaz9zM5PCNlpaW2ykaeIhZ9gs7OLjb00/JfImPCJa9JIQBAEAQBAVrbSn3oYKgD4XFjvmMj7Ln9epZhGp5bFVRdyRsjUCW3GInvQvI+R1H6q/RK3XbdHeLMqb2O6tyZlO2yi3a2CUcHxkfQ/yuU1+nirGfmvkVVFuQbFbjcKxoc33EfekPXw+a8em2TuaqyvVXP2MYLLL1TwRU0Qigjaxg4NaMLs6VKFKPTBYRfwbVYAgMJoxNC+J3B7S0/NYzipRcX3Ie5Qbba5q2t7AtLWxu964j4R+64m00+pWrdDWy5KFHLwX2OKNjWBrQN1u63wHRdrGEUlhcF+Dj7UP36eCiYe/UyhuB0zr+i1erS6oQormTXwManGDtRtDGNaOAAAW2SwsGZkpAQBAEAQBARbjSNraOWnf/W3APQ8lRc0I16Uqb7kNZWCnWOqNsupjn7rXHs5M8jnQrk9Nru0ueipsnsyqLw9y9NOQuyXBccraOgdW0B7MZmjO+wdeo+i1uqWruLdqPK3RjNZRr2VjjZamOjfvF7iXDAG6eGPRY6RCMbVYec/syIcHaW1MwgCAFAYhoGcc1GAeuIa0knAHElHsgV23H8Vvcldxp6YdnF4nr+vzC0ls/TLx1/8AGOyK160sljHBbwsCAIAgCAIAgCArG1NpMgNdTsy4D3rRzHVc9rFg5rx6a37lc49zPZu8iRjKKqfiQaRvJ+IdPNZaVqSmlRqvft7fyIT7MsehW/LCNFRsgnfJB3BIcvYB3SevgVRChGnJyhtnn7kJYJSvJCAIAgPCQOKArt5r5K6o/C7ad5zziWQcAOmfutFfXcrifots8t8vy/ncrk87I7Vvo46GlZBGNG8SeJPVba2t429JU49jNLCwSVeSEAQBAEAQBAEB4RkICr3zZ9we6ptzfF0Q5eLf2XN6hpL6vFt/h9iuUO6Ndp2kfBiC4hzgNBJjvDzHNYWWsyprw7jt3+5CnjZlnpqqGqZv08rJG9WldFSrU6seqDyixNPg3K0kIAgI9XW09GzfqZWRjlvHU+QVNa4pUVmpLBDaXJXqm7Vl4kNLao3xxcHynQ48eg9Vo6t9XvZOlbLC7v8AnHzK3Jy2R2bRaobbBhneld8chGp/hbWysYWsMLdvlmcY9J0F7TIIAgCAIAgCAIAgCAIDnXGz0lfkyx7sn+Rmh+fVeG60+hc7zW/muTFxTODNs3X0r+0oJw4jhhxY5aWej3NGXVQn9GVuDXAbVbR0vddFI8D80Yd6hQq+rUtnFv8ARMnM0Zi8306Cj1/8XKxahqTf/X+z+46pHudpazu6wtPPDWY/VTnVq3/lfovyPXZvptmC5/a3GodM48Q1x18zxV1HRcvquJuT/nfklU/M79PBFTxiOGNsbBwDQt1TpQpR6YLCLEkuDarAEAQBAEAQBAEAQBAEAQBAEB5zQBAAEB6gCAIAgCAIAgCA/9k=",
+      imageClass: "object-cover",
+    },
+    {
+      title: t.plastic_free_packaging || "Plastic-Free Packaging",
+      subtitle: t.earth_safe || "Earth Safe",
+      desc:
+        t.plastic_free_desc ||
+        "Our pledge is zero plastic. We pack exclusively in biodegradable cardboard, jute, and paper, so our shipments leave no toxic footprint.",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRixOlk9Uv34pdV_2DEzqRfbDfCKXIWU-TAG_nHk5uU4bVgt4jE7o6upOTo&s=10",
+      imageClass: "object-cover",
+    },
+  ];
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-100/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 mb-4 mx-auto">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            Our Commitment
-          </div>
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[42px] text-center">
-            Purity &{" "}
-            <span className="bg-gradient-to-r from-[var(--olive-dark)] via-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              Planet
-            </span>
+  return (
+    <section className="py-14 md:py-16 bg-[#F7F8FA] border-t border-stone-200/80">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+            Purity &amp; Planet
           </h2>
-          <p className="text-sm text-[var(--dark-grey)] font-medium max-w-xl mx-auto leading-relaxed mt-4">
+          <p className="mt-2 text-sm text-[var(--dark-grey)] font-medium max-w-xl mx-auto">
             We believe in creating products that are as good for the earth as
             they are for you.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-stretch">
-          {/* Card 1: SECURE PAYMENTS */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-stone-200 border-t-4 border-t-[var(--orange)] bg-white/90 p-8 shadow-[0_12px_30px_rgba(31,41,55,0.05)] backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-[var(--orange)]/40 hover:shadow-[0_24px_50px_rgba(31,41,55,0.12)] lg:p-9">
-            <div className="absolute -top-12 -right-12 w-32 h-32 bg-[var(--orange)]/5 rounded-full group-hover:bg-[var(--orange)]/10 transition-colors duration-500 blur-2xl" />
-            <span className="absolute right-7 top-7 text-[10px] font-black tracking-[0.2em] text-[var(--orange)]/50">01</span>
-
-            <div className="space-y-6 relative z-10">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-50 to-amber-100 text-[var(--orange-dark)] shadow-sm ring-1 ring-orange-200/60 transition-all duration-500 group-hover:rotate-3 group-hover:bg-[var(--orange)] group-hover:text-white">
-                <Shield className="w-7 h-7" strokeWidth={1.5} />
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-[var(--orange)] uppercase block">
-                  {t.trust_shield || "Trust Shield"}
-                </span>
-                <h4 className="text-xl font-bold text-[var(--foreground)] tracking-tight group-hover:text-[var(--olive-dark)] transition-colors duration-300">
-                  {t.secure_payments || "Secure Payments"}
-                </h4>
-              </div>
-
-              <p className="text-[13px] font-medium text-[var(--dark-grey)] leading-relaxed">
-                {t.secure_payments_desc ||
-                  "Shop with complete peace of mind. We encrypt and safeguard every transaction with industry-standard 256-bit SSL technology."}
-              </p>
-            </div>
-
-            <div className="pt-8 relative z-10 mt-auto">
-              <div className="flex items-center justify-center p-4 bg-[#FAF8F5] rounded-2xl border border-stone-100 shadow-sm">
+        {/* 3 Clean Horizontal-Image Cards Using Existing Project Images */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          {pillars.map((item, idx) => (
+            <div
+              key={idx}
+              className="flex items-start gap-4 rounded-xl border border-stone-200/70 bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.04)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(17,24,39,0.08)]"
+            >
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-stone-200 bg-[#FAF8F5]">
                 <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7dF5Nw5vpBW8gqDSjtXyCr3vMzWn5slCTlg&s"
-                  alt="Secure Payments"
-                  className="h-8 object-contain opacity-80 mix-blend-multiply"
+                  src={item.image}
+                  alt={item.title}
+                  className={`h-full w-full ${item.imageClass}`}
                 />
               </div>
-            </div>
-          </div>
 
-          {/* Card 2: SUSTAINABILITY */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-stone-200 border-t-4 border-t-[var(--olive)] bg-[#f7faf7] p-8 shadow-[0_12px_30px_rgba(31,41,55,0.05)] backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-[var(--olive)]/40 hover:shadow-[0_24px_50px_rgba(31,41,55,0.12)] lg:p-9">
-            <div className="absolute -top-12 -right-12 w-32 h-32 bg-[var(--olive)]/5 rounded-full group-hover:bg-[var(--olive)]/10 transition-colors duration-500 blur-2xl" />
-            <span className="absolute right-7 top-7 text-[10px] font-black tracking-[0.2em] text-[var(--olive)]/50">02</span>
-
-            <div className="space-y-6 relative z-10">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-50 to-green-100 text-[var(--olive)] shadow-sm ring-1 ring-emerald-200/60 transition-all duration-500 group-hover:-rotate-3 group-hover:bg-[var(--olive)] group-hover:text-white">
-                <Leaf className="w-7 h-7" strokeWidth={1.5} />
+              <div className="min-w-0 text-left">
+                <h3 className="text-base font-bold leading-snug text-[#111827]">
+                  {item.title}
+                </h3>
+                <p className="mt-0.5 text-xs font-medium text-stone-400">
+                  {item.subtitle}
+                </p>
+                <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#4B5563]">
+                  {item.desc}
+                </p>
               </div>
-
-              <div className="space-y-2">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-[var(--olive)] uppercase block">
-                  {t.eco_stewardship || "Eco Stewardship"}
-                </span>
-                <h4 className="text-xl font-bold text-[var(--foreground)] tracking-tight group-hover:text-[var(--olive-dark)] transition-colors duration-300">
-                  {t.sustainability || "Sustainability"}
-                </h4>
-              </div>
-
-              <p className="text-[13px] font-medium text-[var(--dark-grey)] leading-relaxed">
-                {t.sustainability_desc ||
-                  "Caring for the planet and future generations is embedded in our DNA. We focus on low carbon outputs and support organic farming loops."}
-              </p>
             </div>
-
-            <div className="flex items-center justify-between gap-4 pt-8 relative z-10 mt-auto">
-              <ul className="space-y-3">
-                {[
-                  t.ethically_sourced || "Ethically Sourced",
-                  t.eco_friendly_processes || "Eco Friendly Processes",
-                  t.supporting_local_farmers || "Supporting Local Farmers",
-                ].map((text, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-center gap-3 text-[11px] font-bold text-[var(--dark-grey)] tracking-wide uppercase"
-                  >
-                    <div className="w-4 h-4 rounded-full bg-[var(--olive-dark)] flex items-center justify-center text-white shadow-sm">
-                      <Check className="w-2.5 h-2.5" strokeWidth={3} />
-                    </div>
-                    {text}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Card 3: PLASTIC-FREE PACKAGING */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-stone-200 border-t-4 border-t-[var(--orange)] bg-white/90 p-8 shadow-[0_12px_30px_rgba(31,41,55,0.05)] backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-[var(--orange)]/40 hover:shadow-[0_24px_50px_rgba(31,41,55,0.12)] lg:p-9">
-            <div className="absolute -top-12 -right-12 w-32 h-32 bg-[var(--orange)]/5 rounded-full group-hover:bg-[var(--orange)]/10 transition-colors duration-500 blur-2xl" />
-            <span className="absolute right-7 top-7 text-[10px] font-black tracking-[0.2em] text-[var(--orange)]/50">03</span>
-
-            <div className="space-y-6 relative z-10">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-50 to-amber-100 text-[var(--orange-dark)] shadow-sm ring-1 ring-orange-200/60 transition-all duration-500 group-hover:rotate-3 group-hover:bg-[var(--orange)] group-hover:text-white">
-                <svg
-                  className="w-7 h-7"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-                  />
-                </svg>
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-[var(--orange)] uppercase block">
-                  {t.earth_safe || "Earth Safe"}
-                </span>
-                <h4 className="text-xl font-bold text-[var(--foreground)] tracking-tight group-hover:text-[var(--olive-dark)] transition-colors duration-300">
-                  {t.plastic_free_packaging || "Plastic-Free Packaging"}
-                </h4>
-              </div>
-
-              <p className="text-[13px] font-medium text-[var(--dark-grey)] leading-relaxed">
-                {t.plastic_free_desc ||
-                  "Our pledge is zero plastic. We pack exclusively in biodegradable cardboard, jute, and paper, so our shipments leave no toxic footprint."}
-              </p>
-            </div>
-
-            <div className="flex items-center justify-between gap-4 pt-8 relative z-10 mt-auto">
-              <ul className="space-y-3">
-                {[
-                  t.eco_friendly_100 || "100% Eco Friendly",
-                  t.fully_biodegradable || "Fully Biodegradable",
-                  t.better_for_earth || "Better for Earth",
-                ].map((text, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-center gap-3 text-[11px] font-bold text-[var(--dark-grey)] tracking-wide uppercase"
-                  >
-                    <div className="w-4 h-4 rounded-full bg-[var(--olive-dark)] flex items-center justify-center text-white shadow-sm">
-                      <Check className="w-2.5 h-2.5" strokeWidth={3} />
-                    </div>
-                    {text}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

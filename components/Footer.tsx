@@ -97,121 +97,56 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-[var(--olive-dark)] via-[#173d39] to-[var(--olive)] text-white">
-      <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-[var(--orange)] via-[#f0c477] to-transparent" />
-      <div className="relative z-10 mx-auto max-w-7xl border-t border-white/10 px-6 pb-12 pt-16 sm:pt-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Brand */}
-          <div className="space-y-8 lg:col-span-4 lg:border-r lg:border-white/10 lg:pr-12">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="rounded-sm bg-white p-2 shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:scale-105">
-                <Image
-                  src="/app-logo.png"
-                  alt="Tradizions Logo"
-                  width={140}
-                  height={40}
-                  className="object-contain"
-                />
-              </div>
+    <footer className="relative overflow-hidden bg-[var(--olive-dark)] text-white border-t-2 border-[var(--orange)]">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 sm:py-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 items-start">
+          {/* 1. Brand Logo */}
+          <div className="lg:col-span-3 flex flex-col items-start gap-4">
+            <Link
+              href="/"
+              className="group inline-block rounded-md bg-white px-3 py-2 shadow-sm"
+            >
+              <Image
+                src="/app-logo.png"
+                alt="Tradizions Logo"
+                width={144}
+                height={44}
+                className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              />
             </Link>
-
-            <p className="text-sm text-white/70 font-light leading-relaxed max-w-sm">
+            <p className="text-xs leading-relaxed text-white/75 max-w-xs">
               {t.footer_description}
             </p>
-
-            <div className="flex items-center gap-4">
-              {socialLinks.map(({ icon, href }, idx) => (
-                <Link
-                  key={idx}
-                  href={href}
-                  target="_blank"
-                  className="p-3 rounded-full bg-white hover:bg-[var(--orange-dark)] transition-all duration-300 group flex items-center justify-center w-11 h-11"
-                >
-                  <img
-                    src={icon}
-                    alt="Social Icon"
-                    className="w-5 h-5 object-contain group-hover:scale-110 transition-transform "
-                  />
-                </Link>
-              ))}
-              <div>
-                <a
-                  href="https://wa.me/919940620019"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-      group inline-flex items-center gap-3
-      h-11
-      rounded-full
-      bg-[#25D366]
-      p-1.5 pr-5
-      text-white
-      font-bold text-xs
-      tracking-[0.1em]
-      uppercase
-      shadow-[0_6px_20px_rgba(37,211,102,0.22)]
-      transition-all duration-300
-      hover:-translate-y-1
-      hover:bg-[#20bd5a]
-      hover:shadow-[0_10px_30px_rgba(37,211,102,0.35)]
-      active:translate-y-0
-    "
-                >
-                  {/* WhatsApp Icon Circle */}
-                  <span
-                    className="
-        flex h-9 w-9 items-center justify-center
-        rounded-full
-        bg-white
-        text-[#25D366]
-        shadow-sm
-        transition-all duration-300
-        group-hover:scale-110
-        group-hover:rotate-6
-      "
-                  >
-                    <FaWhatsapp className="h-5 w-5" />
-                  </span>
-
-                  {/* Button Text */}
-                  <span className="transition-transform duration-300 group-hover:translate-x-0.5">
-                    WhatsApp
-                  </span>
-
-                  {/* Arrow */}
-                  <span
-                    className="
-        ml-1 text-white/70
-        transition-all duration-300
-        group-hover:translate-x-1
-        group-hover:text-white
-      "
-                  >
-                    →
-                  </span>
-                </a>
-              </div>
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-8 lg:col-span-2">
-            <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-[var(--orange)]">
-              {t.quick_links}
+          {/* 2. Quick Links */}
+          <div className="lg:col-span-3">
+            <h4 className="mb-5 text-base font-bold uppercase tracking-wider text-[var(--orange)]">
+              {t.quick_links || "Quick links"}
             </h4>
-            <ul className="space-y-4 text-sm">
+            <ul className="space-y-3 text-sm font-medium text-white/80">
               {[
-                { name: t.aboutUs, path: "/about-us" },
-                { name: t.contactUs, path: "/contact-us" },
-                { name: t.myAccount, path: "/my-account" },
+                { name: t.shop || "Shop All", path: "/shop" },
+                { name: t.aboutUs || "About Us", path: "/about-us" },
+                {
+                  name: t.terms || "Terms of Service",
+                  path: "/policies/terms-and-conditions",
+                },
+                {
+                  name: t.privacyPolicy || "Privacy Policy",
+                  path: "/policies/privacy-policy",
+                },
+                {
+                  name: `${t.shipping || "Shipping"} | ${t.cancellation || "Cancellations"}`,
+                  path: "/policies/shipping-policy",
+                },
                 { name: t.blog || "Blog", path: "/blog" },
               ].map((link) => (
                 <li key={link.path}>
                   <Link
                     href={link.path}
-                    className="text-white/60 hover:text-white flex items-center gap-2 group transition"
+                    className="hover:text-[var(--orange)] transition-colors"
                   >
-                    <span className="w-0 h-px bg-[var(--orange)] group-hover:w-4 transition-all duration-300" />
                     {link.name}
                   </Link>
                 </li>
@@ -219,105 +154,112 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Company */}
-          <div className="space-y-8 lg:col-span-2">
-            <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-[var(--orange)]">
-              {t.policies}
+          {/* 3. Contact Us */}
+          <div className="lg:col-span-3">
+            <h4 className="mb-5 text-base font-bold uppercase tracking-wider text-[var(--orange)]">
+              {t.contactUs || "Contact Us"}
             </h4>
-            <ul className="space-y-4 text-sm">
-              {[
-                { name: t.terms, path: "/policies/terms-and-conditions" },
-                { name: t.privacyPolicy, path: "/policies/privacy-policy" },
-                { name: t.faqs, path: "/policies/faqs" },
-                { name: t.shipping, path: "/policies/shipping-policy" },
-                { name: t.cancellation, path: "/policies/cancellation-policy" },
-              ].map((policy) => {
-                if (!policy.name) return null;
-                return (
-                  <li key={policy.path}>
-                    <Link
-                      href={policy.path}
-                      className="text-white/60 hover:text-white flex items-center gap-2 group transition"
-                    >
-                      <span className="w-0 h-px bg-[var(--orange)] group-hover:w-4 transition-all duration-300" />
-                      {policy.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Newsletter & Contact */}
-          <div className="space-y-10 lg:col-span-4">
-            {/* Newsletter */}
-            <div className="space-y-6">
-              <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-[var(--orange)]">
-                {t.newsletter}
-              </h4>
-
-              <p className="text-white/60 text-sm">{t.newsletter_text}</p>
-
-              <form onSubmit={handleSubscribe} className="relative">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  disabled={isLoading}
-                  required
-                  placeholder={t.contact_us?.email || "Your Email Address"}
-                  className="w-full bg-white/5 border border-white/10 rounded-md py-3 px-4 focus:outline-none focus:border-[var(--orange)] focus:ring-1 focus:ring-[var(--orange)] disabled:opacity-50 text-sm transition-all text-white placeholder:text-white/40"
-                />
-
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 bg-[var(--orange)] rounded-sm hover:bg-[var(--orange-dark)] transition disabled:opacity-50"
+            <div className="space-y-2.5 text-sm font-medium text-white/80">
+              <p>
+                Phone:{" "}
+                <a
+                  href="tel:+919940620019"
+                  className="hover:text-[var(--orange)] transition-colors"
                 >
-                  {isLoading ? (
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <ArrowRight className="w-4 h-4 text-white" />
-                  )}
-                </button>
-              </form>
-            </div>
-
-            {/* Contact */}
-            <div className="space-y-4 text-white/70">
-              <div className="flex items-start gap-4">
-                <MapPin className="w-4 h-4 text-[var(--orange)] mt-1" />
-                <span className="text-sm leading-relaxed">{t.address}</span>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <Phone className="w-4 h-4 text-[var(--orange)]" />
-                <a href="tel:+919940620019" className="text-sm">
                   +91 99406 20019
                 </a>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <Mail className="w-4 h-4 text-[var(--orange)]" />
-                <a href="mailto:support@tradizions.com" className="text-sm">
+              </p>
+              <p>
+                E-mail:{" "}
+                <a
+                  href="mailto:support@tradizions.in"
+                  className="hover:text-[var(--orange)] transition-colors"
+                >
                   support@tradizions.in
                 </a>
-              </div>
+              </p>
+              <p className="text-xs leading-relaxed text-white/70 pt-1">
+                {t.address}
+              </p>
             </div>
+
+            {/* Social Icons Row */}
+            <div className="mt-5 flex items-center gap-4 text-white/85">
+              <Link
+                href="https://www.facebook.com/Tradizions/"
+                target="_blank"
+                aria-label="Facebook"
+                className="hover:text-[var(--orange)] transition-transform hover:scale-110"
+              >
+                <Facebook className="w-5 h-5" />
+              </Link>
+              <Link
+                href="https://www.instagram.com/tradizions.in/"
+                target="_blank"
+                aria-label="Instagram"
+                className="hover:text-[var(--orange)] transition-transform hover:scale-110"
+              >
+                <Instagram className="w-5 h-5" />
+              </Link>
+              <a
+                href="https://wa.me/919940620019"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="hover:text-[var(--whatsapp)] transition-transform hover:scale-110"
+              >
+                <FaWhatsapp className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* 4. Register for extra benefits (Newsletter) */}
+          <div className="lg:col-span-3">
+            <h4 className="mb-5 text-base font-bold uppercase tracking-wider text-[var(--orange)]">
+              {t.newsletter || "Register for extra benefits"}
+            </h4>
+
+            <form
+              onSubmit={handleSubscribe}
+              className="flex items-center overflow-hidden rounded-full border border-white/25 bg-white/10 max-w-xs focus-within:border-[var(--orange)] transition-colors"
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
+                required
+                placeholder={t.contact_us?.email || "Email"}
+                className="flex-1 min-w-0 bg-transparent px-4 py-2.5 text-sm font-medium text-white placeholder:text-white/55 focus:outline-none disabled:opacity-50"
+              />
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                aria-label="Subscribe"
+                className="flex items-center justify-center bg-[var(--orange)] px-4 py-3 text-white hover:bg-[var(--orange-dark)] transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+              >
+                {isLoading ? (
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <ArrowRight className="w-4 h-4 text-white" />
+                )}
+              </button>
+            </form>
+
+            {t.newsletter_text && (
+              <p className="mt-3 text-xs leading-relaxed text-white/70">
+                {t.newsletter_text}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-6 md:flex-row">
-          <p className="text-xs text-white/40">
-            © {currentYear} TRADIZIONS. All rights reserved.
+        {/* Bottom Copyright */}
+        <div className="mt-12 border-t border-white/10 pt-6 text-center">
+          <p className="text-xs sm:text-sm font-semibold text-white/65 tracking-wide">
+            © {currentYear}, TRADIZIONS
           </p>
-
-          <div className="flex items-center gap-2 px-4 py-2 ">
-            <span className="text-[10px] font-bold text-white/60 tracking-widest uppercase">
-              {t.purely_traditional || "Purely Traditional"}
-            </span>
-          </div>
         </div>
       </div>
 

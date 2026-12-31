@@ -59,6 +59,7 @@ export const API_ROUTES = {
   APPLY_COUPON: "/coupon/apply",
   GET_ACTIVE_COUPONS: "/coupon/active-list",
   REPORT_ISSUE: "/report/create",
+  CHECK_SERVICEABILITY: "/order/check-serviceability",
 };
 
 export const BASE_URL = "https://eadmin.vidyutinfo.in/api";

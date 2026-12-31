@@ -1,7 +1,8 @@
+import { BASE_URL } from "@/routes/api_routes";
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "https://eadmin.vidyutinfo.in/api",
+  baseURL: BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

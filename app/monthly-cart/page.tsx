@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Check } from "lucide-react";
 import { API } from "@/service/api_service";
 import { API_ROUTES, IMAGE_URL } from "@/routes/api_routes";
 import { AddressData } from "@/models/address_model";
@@ -46,6 +45,8 @@ export default function MonthlyCartPage() {
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState<number | null>(null);
   const [selectedLang, setSelectedLang] = useState("EN");
+  const [shippingCharges, setShippingCharges] = useState(0);
+  const [isFetchingShipping, setIsFetchingShipping] = useState(false);
 
   // Address Form States
   const [showAddressForm, setShowAddressForm] = useState(false);
@@ -57,8 +58,6 @@ export default function MonthlyCartPage() {
   const [landmark, setLandmark] = useState("");
   const [city, setCity] = useState("");
   const [pincode, setPincode] = useState("");
-  const [selectedStateId, setSelectedStateId] = useState<number>(0);
-  const [selectedDistrictId, setSelectedDistrictId] = useState<number>(0);
   const [selectedStateName, setSelectedStateName] = useState("");
   const [selectedDistrictName, setSelectedDistrictName] = useState("");
   const [statesList, setStatesList] = useState<string[]>(Object.keys(locationData));
@@ -89,8 +88,8 @@ export default function MonthlyCartPage() {
       const payload = {
         addressid: 0,
         title: title || "Home",
-        fullname: name || "Customer",
-        mobilenumber: mobileNumber || "9025821501",
+        fullname: name || "",
+        mobilenumber: mobileNumber || "",
         email: addressEmail,
         addressline: addressLine,
         landmark: landmark,
@@ -118,8 +117,6 @@ export default function MonthlyCartPage() {
         setLandmark("");
         setCity("");
         setPincode("");
-        setSelectedStateId(0);
-        setSelectedDistrictId(0);
         setSelectedStateName("");
         setSelectedDistrictName("");
       } else {
@@ -159,6 +156,45 @@ export default function MonthlyCartPage() {
   }, []);
 
   useEffect(() => {
+    const fetchShipping = async () => {
+      if (selectedAddressId && cartData?.items?.length) {
+        const address = addresses.find(a => a.addressid === selectedAddressId);
+        if (address && address.pincode) {
+          setIsFetchingShipping(true);
+          try {
+            let totalWeightInKg = 0;
+            cartData.items.forEach(item => {
+              totalWeightInKg += (item.totalquantitykg || 0);
+            });
+            const response = await API.post(API_ROUTES.CHECK_SERVICEABILITY, {
+              pickup_postcode: "",
+              delivery_postcode: address.pincode.toString(),
+              weight: totalWeightInKg > 0 ? totalWeightInKg : 0.5,
+              cod: 0
+            });
+            const shipData = response.data?.data;
+            const companies = shipData?.data?.available_courier_companies || [];
+            if (companies.length > 0) {
+              const averageRate = companies.reduce((sum: any, company: any) => sum + Number(company.rate || 0), 0) / companies.length;
+              setShippingCharges(Math.round(averageRate + 10));
+            } else {
+              setShippingCharges(0);
+            }
+          } catch (err) {
+            console.error("Error fetching shipping:", err);
+            setShippingCharges(0);
+          } finally {
+            setIsFetchingShipping(false);
+          }
+        }
+      } else {
+        setShippingCharges(0);
+      }
+    };
+    fetchShipping();
+  }, [selectedAddressId, addresses, cartData]);
+
+  useEffect(() => {
     const savedLang = localStorage.getItem("selectedLang");
     if (savedLang && translations[savedLang]) {
       setSelectedLang(savedLang);
@@ -183,6 +219,25 @@ export default function MonthlyCartPage() {
 
     setIsPlacingOrder(true);
     try {
+      const shipCharge = Number(shippingCharges || 0);
+      const grandTotal = Number(cartData?.totalamount || 0) + shipCharge;
+      const body = {
+        addressid: selectedAddressId,
+        shippingamount: shipCharge,
+      };
+
+      const apiRes = await API.post(API_ROUTES.PLACECALCULATORORDER, body);
+
+      if (apiRes.status !== 200 || !apiRes.data?.data) {
+        alert("Failed to initiate order.");
+        setIsPlacingOrder(false);
+        return;
+      }
+
+      const orderData = apiRes.data.data;
+      const currentOrderId = orderData.orderid || apiRes.data.orderid;
+      const razorpayOrderId = orderData.paymentOrder?.id || orderData.razorpay_order_id || apiRes.data.razorpay_order_id || orderData.payment_order_id;
+
       const res = await loadRazorpay();
       if (!res) {
         alert("Razorpay SDK failed to load. Are you online?");
@@ -190,32 +245,27 @@ export default function MonthlyCartPage() {
         return;
       }
 
-      const grandTotal = cartData?.totalamount || 0;
-
-      const options = {
-        key: "rzp_live_TQmjNlUYT2QAlj",
+      const options: any = {
+        key: "rzp_test_Thr5HiMKgLTI4V",
         amount: Math.round(grandTotal * 100),
         currency: "INR",
         name: "Tradizions",
         description: "Monthly Order Payment",
         handler: async function (response: any) {
           try {
-            const body = {
-              addressid: selectedAddressId,
-              razorpay_payment_id: response.razorpay_payment_id
-            };
-            const apiRes = await API.post(API_ROUTES.PLACECALCULATORORDER, body);
-            if (apiRes.status === 200 && apiRes.data?.data) {
-              setPlacedOrderId(apiRes.data.data.orderid);
-              setOrderPlaced(true);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            } else {
-              alert("Failed to place order.");
-            }
+            await API.post("/monthly/verify-payment", {
+              orderid: currentOrderId,
+              payment_id: response.razorpay_payment_id,
+              payment_order_id: response.razorpay_order_id || razorpayOrderId,
+              signature: response.razorpay_signature,
+            });
+
+            setPlacedOrderId(currentOrderId);
+            setOrderPlaced(true);
+            window.scrollTo({ top: 0, behavior: "smooth" });
           } catch (err: any) {
-            console.error("Error placing order:", err);
-            alert(err?.response?.data?.message || "An error occurred while placing your order.");
-          } finally {
+            console.error("Error verifying payment:", err);
+            alert(err?.response?.data?.message || "An error occurred while verifying payment.");
             setIsPlacingOrder(false);
           }
         },
@@ -234,6 +284,10 @@ export default function MonthlyCartPage() {
         },
       };
 
+      if (razorpayOrderId) {
+        options.order_id = razorpayOrderId;
+      }
+
       const paymentObject = new (window as any).Razorpay(options);
       paymentObject.open();
 
@@ -242,7 +296,8 @@ export default function MonthlyCartPage() {
         setIsPlacingOrder(false);
       });
     } catch (err: any) {
-      console.error("Error with payment:", err);
+      console.error("Error with payment/order flow:", err);
+      alert(err?.response?.data?.message || "An error occurred while placing your order.");
       setIsPlacingOrder(false);
     }
   };
@@ -257,90 +312,117 @@ export default function MonthlyCartPage() {
 
   if (orderPlaced) {
     return (
-      <main className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-        <div className="w-full max-w-lg bg-white border border-gray-200 shadow-sm overflow-hidden animate-receipt rounded-md">
+      <main className="min-h-screen bg-[#faf9f6] flex items-center justify-center p-6 relative overflow-hidden">
+        {/* Background decorative elements */}
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[var(--olive)] opacity-10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[var(--orange)] opacity-5 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="w-full max-w-md bg-white shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden animate-receipt rounded-2xl relative z-10 border border-gray-100">
           {/* Header */}
-          <div className="bg-gray-900 px-8 py-10 text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
-            <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_0_4px_rgba(34,197,94,0.2)]">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
-                <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 100, strokeDashoffset: 100, animation: "draw 0.6s ease 0.2s forwards" }} />
-              </svg>
+          <div className="bg-gradient-to-br from-[#2c3e21] to-[var(--olive)] px-8 py-12 text-center relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/2" />
+
+            <div className="relative">
+              <div className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_0_8px_rgba(255,255,255,0.05)] animate-pulse-slow">
+                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-inner">
+                  <svg className="w-8 h-8 text-[var(--olive)]" fill="none" stroke="currentColor" strokeWidth="3.5" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 100, strokeDashoffset: 100, animation: "draw 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.3s forwards" }} />
+                  </svg>
+                </div>
+              </div>
+              <h1 className="text-3xl font-extrabold text-white tracking-tight mb-3 animate-stagger-1 drop-shadow-sm">
+                {t.order_confirmed || "Order Successful"}
+              </h1>
+              <p className="text-white/80 text-sm font-medium animate-stagger-1 max-w-[280px] mx-auto leading-relaxed">
+                {t.monthly_order_confirmed_desc || "Your monthly subscription order has been processed securely."}
+              </p>
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-tight mb-2 animate-stagger-1">
-              {t.order_confirmed || "Payment Successful"}
-            </h1>
-            <p className="text-gray-400 text-sm animate-stagger-1">
-              {t.monthly_order_confirmed_desc || "Your monthly order has been processed and is now confirmed."}
-            </p>
           </div>
 
           {/* Details */}
-          <div className="px-8 py-8">
-            <div className="mb-6 pb-6 border-b border-gray-100 animate-stagger-2">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4">Transaction Details</h3>
-              
-              <div className="space-y-4">
+          <div className="px-8 py-8 bg-white">
+            <div className="mb-8 animate-stagger-2">
+              <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-5 flex items-center gap-3">
+                <span className="w-full h-px bg-gray-100"></span>
+                <span className="shrink-0">Transaction Details</span>
+                <span className="w-full h-px bg-gray-100"></span>
+              </h3>
+
+              <div className="space-y-4 bg-gray-50/50 p-5 rounded-xl border border-gray-100">
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-gray-500 font-medium">Order ID</span>
-                  <span className="text-sm font-bold text-gray-900">#{placedOrderId}</span>
+                  <span className="text-sm font-bold text-gray-900 bg-white px-2 py-1 rounded shadow-sm border border-gray-100">TRA-QP{placedOrderId}0</span>
                 </div>
-                
+
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-gray-500 font-medium">Date</span>
                   <span className="text-sm font-bold text-gray-900">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                 </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500 font-medium">Payment Method</span>
-                  <span className="text-sm font-bold text-gray-900 uppercase">Tradizions</span>
-                </div>
               </div>
             </div>
 
-            <div className="flex justify-between items-center mb-8 bg-gray-50 p-4 rounded border border-gray-100 animate-stagger-3">
-              <span className="text-sm font-bold text-gray-900 uppercase tracking-wide">Total Amount Paid</span>
-              <span className="text-xl font-black text-gray-900">
-                ₹{cartData?.totalamount?.toLocaleString("en-IN", { maximumFractionDigits: 2 }) || 0}
+            <div className="flex justify-between items-center mb-8 bg-gradient-to-r from-gray-50 to-white p-5 rounded-xl border border-gray-200 shadow-sm animate-stagger-3 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--olive)]"></div>
+              <span className="text-xs font-black text-gray-500 uppercase tracking-widest pl-2">Total Paid</span>
+              <span className="text-2xl font-black text-[var(--olive-dark)] tracking-tight">
+                ₹{((cartData?.totalamount || 0) + shippingCharges).toLocaleString("en-IN", { maximumFractionDigits: 2 })}
               </span>
             </div>
 
             {/* Actions */}
-            <div className="grid grid-cols-2 gap-4 animate-stagger-4">
+            <div className="flex flex-col gap-3 animate-stagger-4">
               <Link
                 href="/shop"
-                className="w-full py-3.5 bg-white border border-gray-200 text-gray-700 text-[11px] font-bold tracking-widest uppercase flex items-center justify-center hover:bg-gray-50 transition-colors rounded"
+                className="w-full py-4 bg-[var(--olive)] text-white text-[11px] font-bold tracking-[0.2em] uppercase flex items-center justify-center hover:bg-[var(--olive-dark)] transition-all duration-300 shadow-[0_8px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_25px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 rounded-xl"
               >
                 {t.continue_shopping || "Continue Shopping"}
               </Link>
-              
-              <Link
-                href={`/order-detail?id=${placedOrderId}`}
-                className="w-full py-3.5 bg-gray-900 text-white text-[11px] font-bold tracking-widest uppercase flex items-center justify-center hover:bg-black transition-colors shadow-sm rounded"
-              >
-                {t.track_order || "Track Order"}
-              </Link>
+
+              <div className="grid grid-cols-2 gap-3 mt-1">
+                <Link
+                  href="/my-account"
+                  onClick={() => localStorage.setItem("activeTab", "orders")}
+                  className="w-full py-3.5 bg-white border border-gray-200 text-gray-600 text-[10px] font-bold tracking-widest uppercase flex items-center justify-center hover:bg-gray-50 hover:text-gray-900 transition-colors rounded-xl"
+                >
+                  Normal Orders
+                </Link>
+
+                <Link
+                  href="/my-account"
+                  onClick={() => localStorage.setItem("activeTab", "monthly-orders")}
+                  className="w-full py-3.5 bg-gray-900 text-white text-[10px] font-bold tracking-widest uppercase flex items-center justify-center hover:bg-black transition-colors shadow-sm rounded-xl"
+                >
+                  Monthly Orders
+                </Link>
+              </div>
             </div>
           </div>
         </div>
         <style jsx>{`
           .animate-receipt {
-            animation: printReceipt 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: slideUpFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
           }
-          .animate-stagger-1 { opacity: 0; animation: staggerFade 0.5s ease-out 0.2s forwards; }
-          .animate-stagger-2 { opacity: 0; animation: staggerFade 0.5s ease-out 0.4s forwards; }
-          .animate-stagger-3 { opacity: 0; animation: staggerFade 0.5s ease-out 0.6s forwards; }
-          .animate-stagger-4 { opacity: 0; animation: staggerFade 0.5s ease-out 0.8s forwards; }
-          @keyframes printReceipt {
-            0% { transform: translateY(-40px); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
+          .animate-stagger-1 { opacity: 0; animation: staggerFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; }
+          .animate-stagger-2 { opacity: 0; animation: staggerFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
+          .animate-stagger-3 { opacity: 0; animation: staggerFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards; }
+          .animate-stagger-4 { opacity: 0; animation: staggerFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards; }
+          .animate-pulse-slow { animation: pulseSlow 3s infinite ease-in-out; }
+          
+          @keyframes slideUpFade {
+            0% { transform: translateY(40px) scale(0.96); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
           }
           @keyframes staggerFade {
-            0% { opacity: 0; transform: translateY(10px); }
+            0% { opacity: 0; transform: translateY(12px); }
             100% { opacity: 1; transform: translateY(0); }
           }
           @keyframes draw {
             to { stroke-dashoffset: 0; }
+          }
+          @keyframes pulseSlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
           }
         `}</style>
       </main>
@@ -353,50 +435,57 @@ export default function MonthlyCartPage() {
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
           {/* Left Column - Forms */}
           <div className="flex-1 space-y-10">
-            <div className="bg-white border border-gray-200 p-6 sm:p-10 relative shadow-sm">
+            <div className="bg-white border border-gray-200 rounded-[var(--radius-sm)] p-6 sm:p-10 relative shadow-sm">
               <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-100">
                 <div className="flex items-center gap-4">
-                  <span className="text-4xl font-light text-[var(--olive)]/20">01</span>
-                  <h2 className="text-xl font-medium tracking-wide text-[var(--olive-dark)] uppercase">
+                  <span className="text-4xl font-extrabold text-gray-200">
+                    01
+                  </span>
+                  <h2 className="text-xl font-extrabold tracking-tight text-gray-900 uppercase">
                     Delivery Address
                   </h2>
                 </div>
-                <button onClick={() => setShowAddressForm(!showAddressForm)} className="text-[11px] font-bold text-[var(--olive-dark)] tracking-[0.2em] hover:text-[var(--orange)] uppercase transition-colors cursor-pointer">
+                <button
+                  onClick={() => setShowAddressForm(!showAddressForm)}
+                  className="text-[10px] font-bold text-[var(--olive)] tracking-[0.2em] hover:text-[var(--orange)] uppercase transition-colors cursor-pointer"
+                >
                   {showAddressForm ? "Cancel" : "Add New Address"}
                 </button>
               </div>
 
               <div className="space-y-6">
-                <div className="border border-[var(--olive-dark)] p-6 transition-all bg-gray-50/50 shadow-sm">
-                  <div className="flex items-center gap-4 mb-6 pb-4 border-b border-gray-200">
-                    <div className="w-6 h-6 flex items-center justify-center transition-all bg-[var(--olive-dark)]">
-                      <Check className="w-3 h-3 text-white" strokeWidth={4} />
-                    </div>
+                <div className="border border-[var(--olive)] bg-gray-50 rounded-[var(--radius-sm)] p-6 shadow-sm">
+                  <div className="flex items-center gap-4 mb-4">
                     <div>
-                      <h3 className="text-sm font-bold text-[var(--olive-dark)] uppercase tracking-[0.1em]">Select Delivery Address</h3>
-                      <p className="text-xs text-gray-500 font-medium">All items will be delivered to this address</p>
+                      <h3 className="text-sm font-extrabold text-gray-900 uppercase tracking-widest">
+                        Delivery Address
+                      </h3>
+                      <p className="text-xs text-gray-500 font-bold mt-1">
+                        Select where you want your item delivered
+                      </p>
                     </div>
                   </div>
-                  <div className="ml-10">
-                    <select
-                      value={selectedAddressId || ""}
-                      onChange={(e) => setSelectedAddressId(Number(e.target.value))}
-                      className="w-full border-b border-gray-300 py-3 px-0 bg-transparent focus:border-[var(--olive-dark)] outline-none transition-colors font-medium text-[var(--dark-grey)] text-sm shadow-none"
-                    >
-                      <option value="">Select an address</option>
-                      {addresses.map((addr) => (
-                        <option key={addr.addressid} value={addr.addressid}>
-                          {addr.title}, {addr.addressline}, {addr.city}
-                        </option>
-                      ))}
-                    </select>
+                  <div>
+                    <SearchableDropdown
+                      options={addresses.map((addr) => ({
+                        label: `${addr.title}, ${addr.addressline}, ${addr.city}`,
+                        value: addr.addressid,
+                      }))}
+                      value={selectedAddressId}
+                      placeholder="Select an address"
+                      onChange={(val) => {
+                        setSelectedAddressId(Number(val));
+                      }}
+                    />
                   </div>
                 </div>
               </div>
 
               {showAddressForm && (
-                <div className="mt-8 border border-gray-200 p-6 sm:p-8 bg-white animate-fade-in-up shadow-sm">
-                  <h3 className="text-sm font-bold text-[var(--olive-dark)] mb-6 uppercase tracking-[0.15em]">Enter Details</h3>
+                <div className="mt-8 border border-gray-200 rounded-[var(--radius-sm)] p-6 sm:p-8 bg-white animate-fade-in-up shadow-sm">
+                  <h3 className="text-xs font-black text-gray-900 mb-6 uppercase tracking-widest">
+                    Enter Details
+                  </h3>
                   <form onSubmit={handleSaveAddress} className="space-y-5">
                     <div className="grid grid-cols-2 gap-5">
                       <div>
@@ -406,7 +495,7 @@ export default function MonthlyCartPage() {
                         <select
                           value={title}
                           onChange={(e) => setTitle(e.target.value)}
-                          className="w-full border-b border-gray-300 bg-transparent py-3 px-0 focus:border-[var(--olive-dark)] outline-none transition-colors font-medium text-[var(--dark-grey)] text-sm shadow-none"
+                          className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
                         >
                           <option value="Home">Home</option>
                           <option value="Office">Office</option>
@@ -422,7 +511,7 @@ export default function MonthlyCartPage() {
                           placeholder="Your Name"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="w-full border-b border-gray-300 bg-transparent py-3 px-0 focus:border-[var(--olive-dark)] outline-none transition-colors font-medium text-[var(--dark-grey)] text-sm shadow-none"
+                          className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
                         />
                       </div>
                     </div>
@@ -435,20 +524,20 @@ export default function MonthlyCartPage() {
                         placeholder="10-digit Mobile Number"
                         value={mobileNumber}
                         onChange={(e) => setMobileNumber(e.target.value)}
-                        className="w-full border-b border-gray-300 bg-transparent py-3 px-0 focus:border-[var(--olive-dark)] outline-none transition-colors font-medium text-[var(--dark-grey)] text-sm shadow-none"
+                        className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
                       />
                     </div>
                     <div>
                       <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">Email Address</label>
-                      <input type="email" required placeholder="Required for order updates" value={addressEmail} onChange={(e) => setAddressEmail(e.target.value)} className="w-full border-b border-gray-300 bg-transparent py-3 px-0 focus:border-[var(--olive-dark)] outline-none transition-colors font-medium text-[var(--dark-grey)] text-sm shadow-none" />
+                      <input type="email" required placeholder="Required for order updates" value={addressEmail} onChange={(e) => setAddressEmail(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm" />
                     </div>
                     <div>
                       <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">Address Line</label>
-                      <textarea rows={2} value={addressLine} onChange={(e) => setAddressLine(e.target.value)} className="w-full border-b border-gray-300 bg-transparent py-3 px-0 focus:border-[var(--olive-dark)] outline-none transition-colors resize-none font-medium text-[var(--dark-grey)] text-sm shadow-none" />
+                      <textarea rows={2} placeholder="Flat / House No. / Street Name" value={addressLine} onChange={(e) => setAddressLine(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all resize-none font-medium text-gray-800 text-sm shadow-sm" />
                     </div>
                     <div>
                       <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">Landmark</label>
-                      <input type="text" value={landmark} onChange={(e) => setLandmark(e.target.value)} className="w-full border-b border-gray-300 bg-transparent py-3 px-0 focus:border-[var(--olive-dark)] outline-none transition-colors font-medium text-[var(--dark-grey)] text-sm shadow-none" />
+                      <input type="text" placeholder="e.g. Near Water Tank (Optional)" value={landmark} onChange={(e) => setLandmark(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm" />
                     </div>
                     <div className="grid grid-cols-2 gap-5">
                       <div>
@@ -480,11 +569,11 @@ export default function MonthlyCartPage() {
                     <div className="grid grid-cols-2 gap-5">
                       <div>
                         <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">City</label>
-                        <input type="text" value={city} onChange={(e) => setCity(e.target.value)} className="w-full border-b border-gray-300 bg-transparent py-3 px-0 focus:border-[var(--olive-dark)] outline-none transition-colors font-medium text-[var(--dark-grey)] text-sm shadow-none" />
+                        <input type="text" placeholder="City Name" value={city} onChange={(e) => setCity(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm" />
                       </div>
                       <div>
                         <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">Pincode</label>
-                        <input type="text" value={pincode} onChange={(e) => setPincode(e.target.value)} className="w-full border-b border-gray-300 bg-transparent py-3 px-0 focus:border-[var(--olive-dark)] outline-none transition-colors font-medium text-[var(--dark-grey)] text-sm shadow-none" />
+                        <input type="text" placeholder="6 Digit Pincode" value={pincode} onChange={(e) => setPincode(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm" />
                       </div>
                     </div>
                     <div className="pt-2">
@@ -542,17 +631,21 @@ export default function MonthlyCartPage() {
                   <span className="text-sm font-medium uppercase tracking-wider">Subtotal</span>
                   <span className="text-sm font-bold text-gray-900">₹{cartData?.totalamount?.toLocaleString("en-IN", { maximumFractionDigits: 2 }) || 0}</span>
                 </div>
+                <div className="flex justify-between items-center text-[var(--dark-grey)]">
+                  <span className="text-sm font-medium uppercase tracking-wider">Shipping ({(cartData?.items?.reduce((acc, item) => acc + (item.totalquantitykg || 0), 0) || 0).toFixed(2)}kg)</span>
+                  <span className="text-sm font-bold text-gray-900">{isFetchingShipping ? "Calculating..." : `₹${shippingCharges.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`}</span>
+                </div>
                 <div className="border-t border-gray-100 my-4" />
                 <div className="flex justify-between items-center">
                   <span className="text-base font-bold text-gray-900 uppercase tracking-wider">Total Amount</span>
-                  <span className="text-xl font-black text-[var(--olive-dark)]">₹{cartData?.totalamount?.toLocaleString("en-IN", { maximumFractionDigits: 2 }) || 0}</span>
+                  <span className="text-xl font-black text-[var(--olive-dark)]">₹{((cartData?.totalamount || 0) + shippingCharges).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
                 </div>
               </div>
 
               <button
                 onClick={handlePlaceOrder}
                 disabled={true}
-                className="w-full py-4 bg-[var(--olive-dark)] text-white font-bold text-[12px] uppercase tracking-[0.2em] shadow-sm hover:bg-[var(--orange-dark)] transition-colors disabled:opacity-50 flex justify-center items-center gap-2 cursor-pointer"
+                className="w-full py-4 bg-[var(--olive-dark)] text-white font-bold text-[12px] uppercase tracking-[0.2em] shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2"
               >
                 {isPlacingOrder ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-inter), "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
 :root {
   /* Brand Colors Refined for Corporate Look */
-  --olive: #204E4A; /* Darker, more corporate green */
+  --olive: #204E4A;
+  /* Darker, more corporate green */
   --olive-dark: #12302D;
-  --orange: #D97736; /* Muted, premium orange/copper */
+  --orange: #D97736;
+  /* Muted, premium orange/copper */
   --orange-dark: #B55F25;
-  
+
   /* Neutral Palette */
   --cream: #F9FAFB;
   --dark-grey: #4B5563;
   --white: #ffffff;
-  --site-bg: #FFFFFF; /* Pure white for clean corporate look */
-  --foreground: #111827; /* Near black */
+  --site-bg: #FFFFFF;
+  /* Pure white for clean corporate look */
+  --foreground: #111827;
+  /* Near black */
   --beige: #F3F4F6;
   --dark-brown: #1F2937;
-  
+
   /* Accents */
   --gold: #D4AF37;
   --gold-light: #FBEFCD;
@@ -25,7 +34,8 @@
 
   /* UI Variables */
   --radius-sm: 0.25rem;
-  --radius-md: 0.5rem; /* Medium border radius for corporate feel */
+  --radius-md: 0.5rem;
+  /* Medium border radius for corporate feel */
   --radius-lg: 0.75rem;
 }
 
@@ -39,18 +49,37 @@ body {
 
 /* ── Premium Corporate Animations ── */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes slideDown {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-in {
@@ -94,11 +123,25 @@ body {
 }
 
 /* ── Delay Utilities ── */
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
 
 /* ── Corporate Buttons ── */
 .btn-standard {
@@ -164,7 +207,9 @@ body {
 }
 
 /* ── Focus Rings ── */
-*:focus-visible {
-  outline: 2px solid var(--olive);
-  outline-offset: 2px;
+@layer base {
+  *:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 2px;
+  }
 }

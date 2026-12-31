@@ -182,109 +182,54 @@ export default function CorporateOrdersPageClient() {
   const formRef = useInView();
 
   return (
-    <main className="min-h-screen bg-[var(--site-bg)] overflow-x-hidden ">
-      {/* ── HERO SECTION (Light & Modern Split) ── */}
-      <section
-        ref={heroRef.ref}
-        className="relative py-10 overflow-hidden bg-[var(--site-bg)] z-10"
-      >
-        {/* Background Accents */}
-        <div className="absolute top-0 right-0 w-2/3 h-full bg-gradient-to-bl from-[var(--olive)]/10 to-transparent rounded-bl-[120px] -z-10" />
-        <div className="absolute -top-20 -left-20 w-96 h-96 bg-[var(--orange)]/5 rounded-full blur-3xl pointer-events-none -z-10" />
+    <main className="min-h-screen bg-white overflow-x-hidden">
+      {/* ── HERO SECTION (Split Editorial Style) ── */}
+      <section ref={heroRef.ref} className="bg-white pt-10 md:pt-14 pb-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-8 md:mb-10">
+          <h1
+            className={`max-w-2xl text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.12] tracking-tight text-[#111827] transition-all duration-700 ${
+              loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            {t.corporate_orders.elevate || "Elevate Your"}{" "}
+            {t.corporate_orders.relationships || "Business Relationships"}
+          </h1>
+        </div>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-20">
-            {/* Left Content */}
-            <div
-              className={`flex-1 space-y-8 transition-all duration-1000 ease-out ${loaded ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"}`}
+        <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
+          {/* Left Full-Bleed Image */}
+          <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] w-full overflow-hidden bg-stone-100">
+            <img
+              src="/corporate-bg.jpeg"
+              alt="Corporate Gifting"
+              className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+            />
+          </div>
+
+          {/* Right Warm Cream-Peach Content Panel */}
+          <div className="flex flex-col justify-center items-start bg-[#FCE0B5] px-8 py-12 text-left sm:px-14 sm:py-16 lg:px-16">
+            <h2 className="max-w-md text-2xl sm:text-3xl lg:text-[34px] font-bold leading-[1.2] tracking-tight text-[#111827]">
+              {t.corporate_orders.prof_title || "Corporate gifting with"}{" "}
+              {t.corporate_orders.prof_subtitle || "our premium hampers"}
+            </h2>
+
+            <p className="mt-4 max-w-md text-sm sm:text-[15px] leading-relaxed text-[#374151]">
+              {t.corporate_orders.hero_desc ||
+                "Make a lasting impression with premium organic and traditional gifting solutions tailored for your corporate needs."}
+            </p>
+
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById("corporate-form")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+              className="mt-7 inline-flex items-center gap-2 rounded-md bg-[var(--olive-dark)] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[var(--olive)] cursor-pointer"
             >
-              <div className="inline-flex items-center gap-2 py-2 ">
-                <span className="text-[16px] font-extrabold tracking-[0.2em] uppercase">
-                  {t.corporate_orders.solutions || "Corporate Solutions"}
-                </span>
-              </div>
-
-              <h1 className="text-4xl md:text-4xl lg:text-4xl font-extrabold text-gray-900 leading-[1.1] tracking-tight">
-                {t.corporate_orders.elevate || "Elevate Your"} <br />
-                <span className="text-[var(--olive)] bg-clip-text text-transparent bg-gradient-to-r from-[var(--orange-dark)] to-[var(--orange)]">
-                  {t.corporate_orders.relationships || "Business Relationships"}
-                </span>
-              </h1>
-
-              <p className="text-base md:text-lg text-gray-500 font-medium leading-relaxed max-w-xl">
-                {t.corporate_orders.hero_desc ||
-                  "Make a lasting impression with premium organic and traditional gifting solutions tailored for your corporate needs."}
-              </p>
-
-              <div className="pt-4 flex items-center gap-6">
-                <button
-                  onClick={() =>
-                    document
-                      .getElementById("corporate-form")
-                      ?.scrollIntoView({ behavior: "smooth" })
-                  }
-                  className="group px-8 py-4 rounded-sm bg-[var(--olive)] text-white font-extrabold text-xs tracking-widest uppercase hover:bg-[var(--olive-dark)] shadow-[0_10px_30px_rgba(85,107,47,0.25)] hover:shadow-[0_15px_40px_rgba(85,107,47,0.35)] hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 flex items-center gap-3"
-                >
-                  {t.corporate_orders.get_quote || "Get Custom Quote"}
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </div>
-            </div>
-
-            {/* Right Image/Graphic */}
-            <div
-              className={`flex-1 relative w-full max-w-lg lg:max-w-none transition-all duration-1000 delay-300 ease-out ${loaded ? "opacity-100 translate-x-0" : "opacity-0 translate-x-12"}`}
-            >
-              <div className="relative aspect-square md:aspect-[4/3] rounded-[1rem] overflow-hidden shadow-2xl border-8 border-white group">
-                <img
-                  src="corporate-bg.jpeg"
-                  alt="Corporate Gifting"
-                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-[2000ms]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-tr from-[var(--olive)]/30 to-transparent mix-blend-multiply" />
-              </div>
-
-              {/* Floating Badge 1 */}
-              <div className="absolute -bottom-8 -left-8 md:bottom-12 md:-left-12 bg-white/90 backdrop-blur-md p-5 rounded-3xl shadow-[0_20px_40px_rgba(0,0,0,0.1)] border border-white animate-float">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-[var(--orange)] shadow-inner">
-                    <img
-                      src="https://cdn-icons-png.flaticon.com/128/3908/3908418.png"
-                      alt="premium"
-                      height={30}
-                      width={30}
-                    />
-                  </div>
-                  <div>
-                    <p className="text-lg font-extrabold text-gray-900 tracking-tight">
-                      Premium
-                    </p>
-                    <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">
-                      Quality Assured
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Badge 2 */}
-              <div className="absolute -top-6 -right-6 bg-white/90 backdrop-blur-md p-4 rounded-3xl shadow-[0_20px_40px_rgba(0,0,0,0.1)] border border-white animate-float delay-1000 hidden md:block">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-[var(--olive)] shadow-inner">
-                    <img
-                      src="https://cdn-icons-png.flaticon.com/128/11314/11314944.png"
-                      alt="premium"
-                      height={30}
-                      width={30}
-                    />
-                  </div>
-                  <div>
-                    <p className="text-sm font-extrabold text-gray-900 tracking-tight">
-                      Custom Branding
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+              <span>{t.corporate_orders.get_quote || "Get Custom Quote"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </section>
@@ -345,89 +290,95 @@ export default function CorporateOrdersPageClient() {
         </div>
       </section>
 
-      <section className="py-24 bg-white relative z-20 overflow-hidden">
-        {/* Soft background glow for depth */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-full bg-[var(--olive)]/5 rounded-[100%] blur-[120px] pointer-events-none" />
+      {/* ── 4-IMAGE CORPORATE SHOWCASE (Single Card Per Row Split View) ── */}
+      <section className="py-16 md:py-20 bg-white relative z-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold leading-tight tracking-tight text-[#111827]">
+              {t.corporate_orders.solutions || "Curated Corporate Gift Collections"}
+            </h2>
+          </div>
 
-        <div className="w-full max-w-6xl mx-auto px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {/* Image 1 */}
-            <div className="relative aspect-[4/3] rounded-[0rem] overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] transition-all duration-700 border-4 border-white group">
-              <img
-                src="https://m.media-amazon.com/images/I/A1VpOe56yCL.jpg"
-                alt="Premium Gift Set"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            </div>
-
-            {/* Image 2 */}
-            <div className="relative aspect-[4/3] rounded-[0rem] overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] transition-all duration-700 border-4 border-white group">
-              <img
-                src="https://www.omayfoods.com/cdn/shop/files/Nuts_Delights_1_1024x.png?v=1707999347"
-                alt="Nut Delights"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            </div>
-
-            {/* Image 3 */}
-            <div className="relative aspect-[4/3] rounded-[0rem] overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] transition-all duration-700 border-4 border-white group">
-              <img
-                src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQPr92M7tc_wU803465wGPaftI9HsjKuriT3MdTYEDzWYF84zvY"
-                alt="Corporate Hamper"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            </div>
-
-            {/* Image 4 */}
-            <div className="relative aspect-[4/3] rounded-[0rem] overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] transition-all duration-700 border-4 border-white group">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_pKrj2QQfoqJJJZQpUnoeI6zbcbp-xYRWjUJXpfYJCyenQtB2"
-                alt="Elegant Gifting"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            </div>
+          <div className="grid grid-cols-1 gap-6 lg:gap-8">
+            {[
+              {
+                image: "https://m.media-amazon.com/images/I/A1VpOe56yCL.jpg",
+                title: "Premium Gift Set",
+                desc: "Delight clients and partners with curated festive gift hampers crafted for executive appreciation.",
+              },
+              {
+                image:
+                  "https://www.omayfoods.com/cdn/shop/files/Nuts_Delights_1_1024x.png?v=1707999347",
+                title: "Nut Delights",
+                desc: "Wholesome roasted nuts and artisanal dry fruits packaged for modern corporate wellness.",
+              },
+              {
+                image:
+                  "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQPr92M7tc_wU803465wGPaftI9HsjKuriT3MdTYEDzWYF84zvY",
+                title: "Corporate Hamper",
+                desc: "Custom-branded luxury boxes designed for employee milestones, onboarding, and annual events.",
+              },
+              {
+                image:
+                  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_pKrj2QQfoqJJJZQpUnoeI6zbcbp-xYRWjUJXpfYJCyenQtB2",
+                title: "Elegant Gifting",
+                desc: "Thoughtful traditional assortments combining heritage millets, dry fruits, and refined presentation.",
+              },
+            ].map((card, idx) => (
+              <div
+                key={idx}
+                className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden border border-stone-200/80 shadow-xs"
+              >
+                <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[340px] overflow-hidden bg-stone-100">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-col justify-center bg-[#FCE0B5] px-8 py-10 sm:px-12 sm:py-14 lg:px-16 text-left">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--olive-dark)] mb-2">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold leading-snug text-[#111827]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-3 max-w-md text-sm sm:text-[15px] leading-relaxed text-[#374151]">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── THE TRADIZIONS ADVANTAGE (Professional Details) ── */}
-      <section className="py-24 bg-[#FFF5EF] text-gray-900 relative z-20 overflow-hidden">
-        {/* Subtle grid pattern for a corporate tech/structured feel */}
-        <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#000000_1px,transparent_1px),linear-gradient(to_bottom,#000000_1px,transparent_1px)] bg-[size:24px_24px]" />
-
-        {/* Ambient glow using darker peach/orange */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FFDAB9]/40 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#FFCBA4]/30 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/3 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-3">
-                <span className="w-8 h-px bg-[var(--orange)]" />
-                <span className="text-[11px] font-extrabold tracking-[0.25em] uppercase text-[var(--olive)]">
-                  The Tradizions Advantage
-                </span>
+      {/* ── THE TRADIZIONS ADVANTAGE (Redesigned Clean Corporate Layout) ── */}
+      <section className="py-16 md:py-24 bg-[#FAF8F5] border-t border-stone-200/80">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.2em] uppercase text-[var(--olive)] mb-3">
+                <span className="w-6 h-[2px] bg-[var(--orange)]" />
+                <span>The Tradizions Advantage</span>
               </div>
 
-              <h2 className="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight text-gray-900">
-                {t.corporate_orders.prof_title || "Corporate Gifting,"} <br />
-                <span className="text-[var(--orange)] font-light">
+              <h2 className="text-3xl sm:text-4xl font-bold leading-[1.15] tracking-tight text-[#111827]">
+                {t.corporate_orders.prof_title || "Corporate Gifting,"}{" "}
+                <span className="text-[var(--olive)]">
                   {t.corporate_orders.prof_subtitle || "Done Professionally."}
                 </span>
               </h2>
 
-              <p className="text-gray-600 text-lg leading-relaxed max-w-lg font-medium">
+              <p className="mt-4 text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-xl">
                 {t.corporate_orders.prof_desc ||
                   "We go beyond just sending a gift. We deliver a meticulously crafted experience that reflects your company's values and commitment to wellness."}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8 mt-8">
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   {
+                    index: "01",
                     icon: "https://cdn-icons-png.flaticon.com/128/166/166258.png",
                     title:
                       t.corporate_orders.prof_feature1_title ||
@@ -437,6 +388,7 @@ export default function CorporateOrdersPageClient() {
                       "Single point of contact for end-to-end execution.",
                   },
                   {
+                    index: "02",
                     icon: "https://cdn-icons-png.flaticon.com/128/3112/3112946.png",
                     title:
                       t.corporate_orders.prof_feature2_title ||
@@ -446,6 +398,7 @@ export default function CorporateOrdersPageClient() {
                       "Tailored hampers designed to fit precise budgets.",
                   },
                   {
+                    index: "03",
                     icon: "https://cdn-icons-png.flaticon.com/128/726/726455.png",
                     title:
                       t.corporate_orders.prof_feature3_title ||
@@ -455,6 +408,7 @@ export default function CorporateOrdersPageClient() {
                       "Secure, reliable, trackable multi-point dispatch.",
                   },
                   {
+                    index: "04",
                     icon: "https://cdn-icons-png.flaticon.com/128/5517/5517030.png",
                     title:
                       t.corporate_orders.prof_feature4_title || "Tax Compliant",
@@ -465,25 +419,26 @@ export default function CorporateOrdersPageClient() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="group p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-[#FFDAB9]/60 hover:bg-white hover:border-[var(--orange)]/40 hover:shadow-[0_20px_40px_rgba(255,140,0,0.08)] hover:-translate-y-1 transition-all duration-500"
+                    className="group rounded-xl border border-stone-200 bg-white p-5 transition-all duration-200 hover:border-[var(--olive)] hover:shadow-md"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#FFF5EF] border border-[#FFDAB9] flex items-center justify-center mb-5 group-hover:border-[var(--orange)]/50 transition-colors shadow-sm">
-                      <img
-                        src={item.icon}
-                        alt="icon"
-                        height={24}
-                        width={24}
-                        className="opacity-70 group-hover:opacity-100 transition-opacity"
-                        style={{
-                          filter:
-                            "brightness(0) sepia(1) hue-rotate(340deg) saturate(5)",
-                        }}
-                      />
+                    <div className="mb-4 flex items-center justify-between">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-stone-200 bg-[#FAF8F5]">
+                        <img
+                          src={item.icon}
+                          alt={item.title}
+                          height={22}
+                          width={22}
+                          className="object-contain"
+                        />
+                      </div>
+                      <span className="text-[11px] font-bold tracking-[0.18em] text-[var(--orange)] tabular-nums">
+                        {item.index}
+                      </span>
                     </div>
-                    <h3 className="text-sm font-extrabold text-gray-900 tracking-tight mb-2 group-hover:text-[var(--orange)] transition-colors duration-500">
+                    <h3 className="text-sm font-bold text-[#111827] mb-1.5 group-hover:text-[var(--olive)] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-gray-500 font-medium leading-relaxed">
+                    <p className="text-xs leading-relaxed text-[#4B5563]">
                       {item.desc}
                     </p>
                   </div>
@@ -491,21 +446,19 @@ export default function CorporateOrdersPageClient() {
               </div>
             </div>
 
-            <div className="relative hidden lg:block group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-[#FFDAB9] to-[#FFCBA4] rounded-[2rem] blur-xl opacity-40 group-hover:opacity-60 transition-opacity duration-700" />
-              <div className="relative h-[600px] rounded-[2rem] overflow-hidden shadow-2xl border border-white bg-white">
+            <div className="lg:col-span-5 relative hidden lg:block">
+              <div className="relative h-[540px] rounded-2xl overflow-hidden border border-stone-200 shadow-lg bg-white">
                 <img
                   src="https://m.media-amazon.com/images/I/81UClRmEqML._AC_UF894,1000_QL80_.jpg"
                   alt="Professional Business"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-105"
+                  className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#3d4d22]/80 via-[#3d4d22]/20 to-transparent mix-blend-multiply" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
 
-                <div className="absolute bottom-10 left-10 right-10 p-6 bg-white/90 backdrop-blur-md rounded-2xl border border-white/50 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-100 shadow-xl">
-                  <div className="w-8 h-1 bg-[var(--orange)] mb-4 rounded-full" />
-                  <p className="text-lg font-medium text-gray-900 italic leading-relaxed">
-                    "Elevate your corporate relationships with premium wellness
-                    gifting tailored for excellence."
+                <div className="absolute bottom-6 left-6 right-6 rounded-xl border-t-2 border-[var(--orange)] bg-white/95 backdrop-blur-sm p-5 shadow-md">
+                  <p className="text-sm font-medium text-[#111827] leading-relaxed">
+                    &ldquo;Elevate your corporate relationships with premium
+                    wellness gifting tailored for excellence.&rdquo;
                   </p>
                 </div>
               </div>
@@ -514,102 +467,79 @@ export default function CorporateOrdersPageClient() {
         </div>
       </section>
 
-      {/* ── PRODUCT LISTING (Glass UI) ── */}
-      <section ref={productsRef.ref} className="py-24 bg-gray-50 relative">
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
-
+      {/* ── PRODUCT LISTING (Minimalist Explore All Row) ── */}
+      <section ref={productsRef.ref} className="py-16 md:py-20 bg-white border-t border-stone-200/70">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div className="space-y-3">
-              <p className="text-[10px] font-extrabold text-[var(--olive)] tracking-[0.3em] uppercase">
-                {t.corporate_orders.collection || "Curated Collection"}
-              </p>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight tracking-tight">
-                {t.corporate_orders.popular_choices || "Popular Corporate"}{" "}
-                <span className="text-[var(--orange)]">
-                  {t.corporate_orders.choices || "Gifting Choices"}
-                </span>
-              </h2>
-            </div>
+          <div className="mx-auto max-w-xl text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              {t.corporate_orders.popular_choices || "Popular Corporate"}{" "}
+              {t.corporate_orders.choices || "Gifting Choices"}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
+              {t.corporate_orders.prof_desc ||
+                "We go beyond just sending a gift. We deliver a meticulously crafted experience that reflects your company's values and commitment to wellness."}
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <h3 className="mb-6 text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[#111827]">
+            {t.explore_all || "EXPLORE ALL"}
+          </h3>
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4 no-scrollbar">
             {corporateProducts.map((item, i) => {
               const itemImage = item.productimage?.startsWith("http")
                 ? item.productimage
                 : `${IMAGE_URL || ""}${item.productimage}`;
+              const displayPrice =
+                item.sellingprice > 0 ? item.sellingprice : item.price;
 
               return (
                 <div
-                  key={i}
-                  className={`group bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-xl hover:border-gray-300 transition-all duration-500 flex flex-col overflow-hidden ${productsRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
-                  style={{ transitionDelay: `${i * 100}ms` }}
+                  key={item.productid || i}
+                  className={`group w-[68vw] sm:w-[calc(50%-0.625rem)] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(20%-1rem)] shrink-0 snap-start transition-all duration-500 ${
+                    productsRef.isVisible
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-6"
+                  }`}
                 >
-                  {/* Image Area */}
-                  <Link
-                    href={`/gift-detail/${item.productid}`}
-                    className="relative aspect-[4/3] overflow-hidden bg-gray-50 block border-b border-gray-100"
-                  >
-                    <img
-                      src={itemImage || "/placeholder.png"}
-                      alt={item.productname}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                  <Link href={`/gift-detail/${item.productid}`} className="block">
+                    {/* Square Clean Product Box */}
+                    <div className="relative aspect-square w-full overflow-hidden bg-[#F4F4F5]">
+                      <img
+                        src={itemImage || "/placeholder.png"}
+                        alt={item.productname}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
 
-                    {/* Dark professional overlay on hover */}
-                    <div className="absolute inset-0 bg-gray-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-[2px]">
+                      {/* Floating Dark Pill + Quick add Button */}
                       <button
+                        type="button"
                         disabled={isAddingToCart === item.productid}
                         onClick={(e) => handleBuyNow(item, e)}
-                        className="hidden lg:flex bg-white text-gray-900 py-3 px-6 rounded font-bold text-[11px] tracking-widest uppercase hover:bg-[var(--olive-dark)] hover:text-white transition-all shadow-lg disabled:opacity-70 cursor-pointer disabled:cursor-not-allowed items-center gap-2 transform translate-y-4 group-hover:translate-y-0 duration-500"
+                        className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#18181B] px-4 py-2 text-xs font-bold text-white shadow-lg transition-all duration-200 hover:bg-[var(--olive-dark)] cursor-pointer disabled:opacity-60 opacity-100 lg:opacity-0 lg:translate-y-1 lg:group-hover:opacity-100 lg:group-hover:translate-y-0"
                       >
                         {isAddingToCart === item.productid ? (
-                          <div className="w-4 h-4 border-2 border-gray-900 border-t-transparent rounded-full animate-spin" />
+                          <span className="h-3.5 w-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                         ) : (
-                          <>
-                            BUY NOW <ShoppingCart className="w-3.5 h-3.5" />
-                          </>
+                          <span>+ Quick add</span>
                         )}
                       </button>
+                    </div>
+
+                    {/* Title & Price Below */}
+                    <div className="mt-3 text-left">
+                      <h4 className="text-xs font-bold uppercase tracking-wide text-[#111827] line-clamp-1 group-hover:text-[var(--olive)] transition-colors">
+                        {item.productname}
+                      </h4>
+                      <p className="mt-1 text-xs font-medium text-[#4B5563] tabular-nums">
+                        ₹{" "}
+                        {Number(displayPrice).toLocaleString("en-IN", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </p>
                     </div>
                   </Link>
-
-                  {/* Details Area */}
-                  <div className="p-6 flex flex-col flex-1 bg-white relative z-10">
-                    <h3 className="text-[15px] font-bold text-[var(--olive-dark)] line-clamp-1 mb-2 group-hover:text-[var(--orange)] transition-colors">
-                      {item.productname}
-                    </h3>
-                    <p className="text-[13px] text-gray-500 line-clamp-2 mb-6 flex-1 leading-relaxed">
-                      {item.description}
-                    </p>
-
-                    <div className="flex items-end justify-between pt-4 border-t border-gray-100 mt-auto">
-                      <div>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">
-                          Starting At
-                        </p>
-                        <span className="text-xl font-bold text-gray-900 tracking-tight">
-                          ₹
-                          {item.sellingprice > 0
-                            ? item.sellingprice.toLocaleString()
-                            : item.price.toLocaleString()}
-                        </span>
-                      </div>
-
-                      {/* Mobile add button */}
-                      <button
-                        onClick={(e) => handleBuyNow(item, e)}
-                        disabled={isAddingToCart === item.productid}
-                        className="lg:hidden w-10 h-10 rounded border border-gray-200 bg-gray-50 text-gray-600 flex items-center justify-center hover:bg-[var(--olive-dark)] hover:text-white hover:border-[var(--olive-dark)] transition-colors"
-                      >
-                        {isAddingToCart === item.productid ? (
-                          <div className="w-4 h-4 border-2 border-gray-600 border-t-transparent rounded-full animate-spin" />
-                        ) : (
-                          <ShoppingCart className="w-4 h-4" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
                 </div>
               );
             })}
@@ -617,199 +547,149 @@ export default function CorporateOrdersPageClient() {
         </div>
       </section>
 
-      {/* ── INQUIRY FORM (Split Layout) ── */}
-      <section id="corporate-form" className="py-24 bg-white relative">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      {/* ── INQUIRY FORM (Centered Card on Teal-Olive Gradient) ── */}
+      <section
+        id="corporate-form"
+        className="py-16 md:py-24 bg-gradient-to-br from-[var(--olive)] via-[#1A5A53] to-[var(--olive-dark)]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             ref={formRef.ref}
-            className={`bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden flex flex-col lg:flex-row transition-all duration-1000 ${formRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
+            className={`mx-auto max-w-lg rounded-xl bg-white p-8 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.2)] transition-all duration-700 ${
+              formRef.isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
+            }`}
           >
-            {/* Left Info Side - Corporate Professional */}
-            <div className="lg:w-2/5 bg-[var(--olive-dark)] p-10 lg:p-14 text-white flex flex-col justify-between relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--orange)] opacity-10 rounded-bl-full pointer-events-none" />
+            <h2 className="text-center text-2xl sm:text-3xl font-extrabold text-[#111827] mb-7">
+              {t.corporate_orders.get_quote || "Corporate Inquiry Form"}
+            </h2>
 
-              <div className="relative z-10 space-y-6">
-                <div className="inline-flex items-center gap-2">
-                  <span className="w-6 h-1 bg-[var(--orange)]" />
-                  <h3 className="text-xs font-bold tracking-widest uppercase text-[var(--cream)]/80">
-                    {t.contact_us.connect || "Connect With Us"}
-                  </h3>
+            {isSubmitted ? (
+              <div className="flex flex-col items-center justify-center text-center animate-fade-in py-8">
+                <div className="w-16 h-16 bg-[var(--olive)]/10 text-[var(--olive)] rounded-full flex items-center justify-center mb-5 border border-[var(--olive)]/20">
+                  <CheckCircle2 className="w-8 h-8" />
                 </div>
-
-                <h2 className="text-3xl font-bold leading-tight tracking-tight text-white">
-                  Let's Discuss Your <br />
-                  <span className="text-[var(--orange)]">Gifting Needs</span>
-                </h2>
-
-                <p className="text-sm text-[var(--cream)]/80 leading-relaxed max-w-sm mt-4">
-                  {t.corporate_orders.custom_quote_desc ||
-                    "Fill out the form with your requirements and our corporate sales team will get back to you within 24 hours."}
+                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  Inquiry Received
+                </h3>
+                <p className="text-gray-500 text-sm max-w-sm mx-auto mb-7">
+                  Thank you for reaching out. Our corporate team will review
+                  your requirements and contact you shortly.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setIsSubmitted(false)}
+                  className="rounded-full bg-[var(--olive)] px-7 py-3 text-xs font-bold text-white hover:bg-[var(--olive-dark)] transition-colors cursor-pointer"
+                >
+                  Submit Another Inquiry
+                </button>
               </div>
-
-              <div className="relative z-10 space-y-6 mt-12">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded border border-[var(--olive)] flex items-center justify-center text-[var(--cream)]/80">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold tracking-widest uppercase text-[var(--cream)]/60 mb-1">
-                      Email Us
-                    </p>
-                    <a
-                      href="mailto:support@tradizions.in"
-                      className="text-sm font-medium text-[var(--cream)] hover:text-[var(--orange)] transition-colors"
-                    >
-                      support@tradizions.in
-                    </a>
-                  </div>
+            ) : (
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                <div>
+                  <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                    {t.corporate_orders.company_name || "Company Name"}:
+                  </label>
+                  <input
+                    type="text"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder="Enter company name"
+                    className="w-full rounded-full bg-[#F3F4F6] border border-transparent px-5 py-3 text-sm text-[#111827] placeholder:text-stone-400 focus:bg-white focus:border-[var(--olive)] focus:outline-none transition-colors"
+                    required
+                  />
                 </div>
 
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded border border-[var(--olive)] flex items-center justify-center text-[var(--cream)]/80">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold tracking-widest uppercase text-[var(--cream)]/60 mb-1">
-                      Call Us
-                    </p>
-                    <a
-                      href="tel:+919940620019"
-                      className="text-sm font-medium text-[var(--cream)] hover:text-[var(--orange)] transition-colors"
-                    >
-                      +91 9940620019
-                    </a>
-                  </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                    {t.corporate_orders.contact_person || "Name"}:
+                  </label>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter Name"
+                    className="w-full rounded-full bg-[#F3F4F6] border border-transparent px-5 py-3 text-sm text-[#111827] placeholder:text-stone-400 focus:bg-white focus:border-[var(--olive)] focus:outline-none transition-colors"
+                    required
+                  />
                 </div>
-              </div>
-            </div>
 
-            {/* Right Form Side - Clean Corporate Inputs */}
-            <div className="lg:w-3/5 p-10 lg:p-14 bg-white flex items-center">
-              {isSubmitted ? (
-                <div className="w-full flex flex-col items-center justify-center text-center animate-fade-in py-12">
-                  <div className="w-16 h-16 bg-[var(--olive)]/10 text-[var(--olive)] rounded-full flex items-center justify-center mb-6 border border-[var(--olive)]/20">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                    Inquiry Received
-                  </h3>
-                  <p className="text-gray-500 text-sm max-w-md mx-auto mb-8">
-                    Thank you for reaching out. Our dedicated corporate team is
-                    reviewing your requirements and will contact you shortly.
-                  </p>
-                  <button
-                    onClick={() => setIsSubmitted(false)}
-                    className="px-6 py-3 rounded bg-[var(--olive-dark)] text-white text-xs font-bold tracking-wide uppercase hover:bg-[var(--olive)] transition-colors"
+                <div>
+                  <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                    {t.corporate_orders.work_email || "Email"}:
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter email"
+                    className="w-full rounded-full bg-[#F3F4F6] border border-transparent px-5 py-3 text-sm text-[#111827] placeholder:text-stone-400 focus:bg-white focus:border-[var(--olive)] focus:outline-none transition-colors"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                    Phone:
+                  </label>
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Enter phone number"
+                    className="w-full rounded-full bg-[#F3F4F6] border border-transparent px-5 py-3 text-sm text-[#111827] placeholder:text-stone-400 focus:bg-white focus:border-[var(--olive)] focus:outline-none transition-colors"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                    {t.corporate_orders.quantity || "Expected Quantity"}:
+                  </label>
+                  <select
+                    value={quantity}
+                    onChange={(e) => setQuantity(e.target.value)}
+                    className="w-full rounded-full bg-[#F3F4F6] border border-transparent px-5 py-3 text-sm text-[#111827] focus:bg-white focus:border-[var(--olive)] focus:outline-none transition-colors"
+                    required
                   >
-                    Submit Another Inquiry
-                  </button>
+                    <option value="10 - 50">10 - 50 Units</option>
+                    <option value="50 - 200">50 - 200 Units</option>
+                    <option value="200 - 500">200 - 500 Units</option>
+                    <option value="500+">500+ Units</option>
+                  </select>
                 </div>
-              ) : (
-                <form className="w-full space-y-6" onSubmit={handleSubmit}>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-[var(--olive-dark)] uppercase tracking-wide">
-                        {t.corporate_orders.company_name || "Company Name"} *
-                      </label>
-                      <input
-                        type="text"
-                        value={companyName}
-                        onChange={(e) => setCompanyName(e.target.value)}
-                        placeholder="Tradizions Inc."
-                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded focus:ring-1 focus:ring-[var(--olive)] focus:border-[var(--olive)] outline-none text-sm transition-colors"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-[var(--olive-dark)] uppercase tracking-wide">
-                        {t.corporate_orders.contact_person || "Contact Person"}{" "}
-                        *
-                      </label>
-                      <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="John Doe"
-                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded focus:ring-1 focus:ring-[var(--olive)] focus:border-[var(--olive)] outline-none text-sm transition-colors"
-                        required
-                      />
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-[var(--olive-dark)] uppercase tracking-wide">
-                        {t.corporate_orders.work_email || "Work Email"} *
-                      </label>
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="john@company.com"
-                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded focus:ring-1 focus:ring-[var(--olive)] focus:border-[var(--olive)] outline-none text-sm transition-colors"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-[var(--olive-dark)] uppercase tracking-wide">
-                        Phone / Mobile *
-                      </label>
-                      <input
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="9025821501"
-                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded focus:ring-1 focus:ring-[var(--olive)] focus:border-[var(--olive)] outline-none text-sm transition-colors"
-                        required
-                      />
-                    </div>
-                  </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#374151] mb-1.5">
+                    {t.corporate_orders.tell_us || "Message"}:
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Enter message"
+                    className="w-full rounded-2xl bg-[#F3F4F6] border border-transparent px-5 py-3.5 text-sm text-[#111827] placeholder:text-stone-400 focus:bg-white focus:border-[var(--olive)] focus:outline-none transition-colors resize-none"
+                    required
+                  />
+                </div>
 
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-[var(--olive-dark)] uppercase tracking-wide">
-                      {t.corporate_orders.quantity || "Expected Quantity"} *
-                    </label>
-                    <select
-                      value={quantity}
-                      onChange={(e) => setQuantity(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border border-gray-300 rounded focus:ring-1 focus:ring-[var(--olive)] focus:border-[var(--olive)] outline-none text-sm transition-colors appearance-none"
-                      required
-                    >
-                      <option value="10 - 50">10 - 50 Units</option>
-                      <option value="50 - 200">50 - 200 Units</option>
-                      <option value="200 - 500">200 - 500 Units</option>
-                      <option value="500+">500+ Units</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-[var(--olive-dark)] uppercase tracking-wide">
-                      {t.corporate_orders.tell_us || "Additional Requirements"}{" "}
-                      *
-                    </label>
-                    <textarea
-                      rows={4}
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Special packaging, event date, budget constraints..."
-                      className="w-full px-4 py-3 bg-white border border-gray-300 rounded focus:ring-1 focus:ring-[var(--olive)] focus:border-[var(--olive)] outline-none text-sm transition-colors resize-none"
-                      required
-                    />
-                  </div>
-
+                <div className="pt-3 flex justify-center">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded bg-[var(--olive-dark)] text-white font-bold text-xs tracking-widest hover:bg-[var(--olive)] transition-colors uppercase disabled:opacity-50 mt-4"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--olive)] px-9 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-[var(--olive-dark)] disabled:opacity-50 cursor-pointer"
                   >
-                    {isSubmitting
-                      ? "Sending Inquiry..."
-                      : t.corporate_orders.submit_inquiry || "Submit Inquiry"}
+                    <span>
+                      {isSubmitting
+                        ? "Sending..."
+                        : t.corporate_orders.submit_inquiry || "Submit"}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
-                </form>
-              )}
-            </div>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </section>

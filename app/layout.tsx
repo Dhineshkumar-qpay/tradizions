@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "@/components/Footer";
@@ -8,15 +8,10 @@ import AuthGate from "@/components/AuthGate";
 import CartSidebar from "@/components/CartSidebar";
 import { GoogleAnalytics } from '@next/third-parties/google'
 import ClickAnimation from "@/components/ClickAnimation";
+import Script from "next/script";
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
 });
@@ -112,22 +107,36 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body
-        className="min-h-full flex flex-col"
+        className="min-h-full flex flex-col font-sans"
         style={{ fontFamily: "var(--font-inter), sans-serif" }}
       >
         <AuthGate>
           <CartSidebar />
           <Navbar />
-          <main className="flex-1 pt-[80px]">{children}</main>
+          <main className="flex-1">{children}</main>
           <Footer />
           {/* <AIChatbot /> */}
           <ClickAnimation />
         </AuthGate>
       </body>
-      <GoogleAnalytics gaId="G-QQ0DT9W5DB" />
+      {/* <GoogleAnalytics gaId="G-DZ9PTCDDV5" />
+      <Script
+        id="microsoft-clarity"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+              (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "yxf50xc5p0");
+            `,
+        }}
+      /> */}
+
     </html>
   );
 }

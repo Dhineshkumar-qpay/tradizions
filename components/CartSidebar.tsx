@@ -396,9 +396,8 @@ export default function CartSidebar() {
 
       {/* Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-full sm:w-[450px] bg-gray-50 z-[90] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] transform ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        } flex flex-col border-l border-gray-200`}
+        className={`fixed top-0 right-0 h-full w-full sm:w-[450px] bg-gray-50 z-[90] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] transform ${isOpen ? "translate-x-0" : "translate-x-full"
+          } flex flex-col border-l border-gray-200`}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-200 bg-white shrink-0 shadow-sm z-10">
@@ -555,8 +554,8 @@ export default function CartSidebar() {
                                                     src={
                                                       p.productimage
                                                         ? p.productimage.startsWith(
-                                                            "http",
-                                                          )
+                                                          "http",
+                                                        )
                                                           ? p.productimage
                                                           : `${IMAGE_URL || ""}${p.productimage}`
                                                         : "/placeholder.png"
@@ -580,7 +579,7 @@ export default function CartSidebar() {
                                                   {(
                                                     p.totalprice ||
                                                     (p.sellingprice ?? 0) *
-                                                      (p.quantity ?? 1) ||
+                                                    (p.quantity ?? 1) ||
                                                     0
                                                   ).toLocaleString("en-IN", { maximumFractionDigits: 2 })}
                                                 </p>
@@ -610,11 +609,11 @@ export default function CartSidebar() {
                                 <div>
                                   {totalPrice !==
                                     totalPrice / (item.quantity ?? 1) && (
-                                    <p className="text-xs font-bold text-[var(--olive)] tracking-tight mb-0.5">
-                                      ₹
-                                      {(totalPrice / (item.quantity ?? 1)).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{" "}
-                                    </p>
-                                  )}
+                                      <p className="text-xs font-bold text-[var(--olive)] tracking-tight mb-0.5">
+                                        ₹
+                                        {(totalPrice / (item.quantity ?? 1)).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{" "}
+                                      </p>
+                                    )}
                                   <p className="text-base font-extrabold text-gray-900 tracking-tight">
                                     ₹{totalPrice.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                   </p>
@@ -771,7 +770,7 @@ export default function CartSidebar() {
                                           }
                                         />
                                         {uploadingGiftForCartId ===
-                                        item.cartid ? (
+                                          item.cartid ? (
                                           <div className="w-4 h-4 border-2 border-gray-300 border-t-[var(--orange)] rounded-full animate-spin" />
                                         ) : (
                                           <Upload className="w-4 h-4 text-gray-400 group-hover/upload:text-[var(--orange)] transition-colors" />
@@ -810,10 +809,10 @@ export default function CartSidebar() {
                                               </div>
                                               {item.giftcardid ===
                                                 gc.giftcardid && (
-                                                <div className="absolute top-1 right-1 z-10 bg-[var(--olive)] rounded-sm p-0.5 shadow-sm">
-                                                  <Check className="w-2.5 h-2.5 text-white" />
-                                                </div>
-                                              )}
+                                                  <div className="absolute top-1 right-1 z-10 bg-[var(--olive)] rounded-sm p-0.5 shadow-sm">
+                                                    <Check className="w-2.5 h-2.5 text-white" />
+                                                  </div>
+                                                )}
                                               <div className="h-[60%] bg-gray-100 w-full relative border-b border-gray-100">
                                                 <img
                                                   src={
@@ -920,12 +919,6 @@ export default function CartSidebar() {
                           </span>
                         </div>
                       )}
-                      <div className="flex justify-between items-center text-xs">
-                        <span className="text-gray-500 font-bold uppercase tracking-widest">
-                          {t.cart_sidebar?.shipping || "Shipping"}
-                        </span>
-                        <span className="font-bold text-[var(--olive)] uppercase tracking-widest">{t.cart_sidebar?.free || "Free"}</span>
-                      </div>
                     </div>
 
                     {/* Total panel */}
