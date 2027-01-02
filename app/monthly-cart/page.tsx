@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { ShieldCheck, Lock, MapPin, Plus, Check } from "lucide-react";
 import { API } from "@/service/api_service";
 import { API_ROUTES, IMAGE_URL } from "@/routes/api_routes";
 import { AddressData } from "@/models/address_model";
@@ -430,122 +431,329 @@ export default function MonthlyCartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[var(--site-bg)] pt-10 lg:pt-10 pb-20 selection:bg-[var(--olive)] selection:text-white text-[var(--dark-grey)]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-          {/* Left Column - Forms */}
-          <div className="flex-1 space-y-10">
-            <div className="bg-white border border-gray-200 rounded-[var(--radius-sm)] p-6 sm:p-10 relative shadow-sm">
-              <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-100">
-                <div className="flex items-center gap-4">
-                  <span className="text-4xl font-extrabold text-gray-200">
-                    01
-                  </span>
-                  <h2 className="text-xl font-extrabold tracking-tight text-gray-900 uppercase">
-                    Delivery Address
+    <main className="min-h-screen bg-white pb-24 selection:bg-[var(--olive)] selection:text-white text-stone-700">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 md:pt-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column - Monthly Items Rows & Delivery Address */}
+          <div className="lg:col-span-8 space-y-10">
+            {/* Monthly Plan Items List (Reference Style) */}
+            <div>
+              {!cartData?.items || cartData.items.length === 0 ? (
+                <div className="py-12 text-center border border-dashed border-stone-200 rounded-2xl bg-[#F7F8F9]">
+                  <p className="text-sm font-semibold text-stone-700 mb-3">
+                    {t.checkout?.no_monthly_items ||
+                      "No monthly plan items selected"}
+                  </p>
+                  <Link
+                    href="/"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--olive)] text-white text-xs font-bold hover:bg-[var(--olive-dark)] transition-colors"
+                  >
+                    {t.checkout?.open_calculator || "Open Monthly Calculator"}
+                  </Link>
+                </div>
+              ) : (
+                <div className="divide-y divide-stone-200/80">
+                  {cartData.items.map((item, idx) => {
+                    const itemImage = item.productimage?.startsWith("http")
+                      ? item.productimage
+                      : `${IMAGE_URL || ""}${item.productimage}`;
+                    const totalKg = item.totalquantitykg || 0;
+                    const lineTotal = item.calcultedprice || 0;
+                    const perKg =
+                      totalKg > 0
+                        ? lineTotal / totalKg
+                        : item.sellingprice || item.price || 0;
+
+                    return (
+                      <div
+                        key={item.monthlycartid || idx}
+                        className="py-5 first:pt-1 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+                      >
+                        <div className="flex items-start gap-4 sm:gap-5 min-w-0 flex-1">
+                          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-stone-50 overflow-hidden shrink-0 border border-stone-200/70">
+                            <img
+                              src={itemImage || "/placeholder.png"}
+                              className="w-full h-full object-cover"
+                              alt={item.productname || ""}
+                            />
+                          </div>
+
+                          <div className="min-w-0 flex-1 space-y-1.5">
+                            <h3 className="text-base sm:text-lg font-bold text-[#1C2520] leading-snug line-clamp-2">
+                              {item.productname}
+                            </h3>
+
+                            <p className="text-xs text-stone-600 font-medium tabular-nums">
+                              {totalKg} kg × ₹
+                              {perKg.toLocaleString("en-IN", {
+                                maximumFractionDigits: 2,
+                              })}
+                              /kg
+                            </p>
+
+                            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                              <span className="bg-[#F3F4F6] text-stone-600 text-[11px] font-medium px-2.5 py-0.5 rounded-md">
+                                {t.checkout?.family_label || "Family"}:{" "}
+                                {item.familymembers}
+                              </span>
+                              <span className="bg-[#F3F4F6] text-stone-600 text-[11px] font-medium px-2.5 py-0.5 rounded-md">
+                                {item.gramsperday}g /{" "}
+                                {t.checkout?.days_label || "day"}
+                              </span>
+                              <span className="bg-[#F3F4F6] text-stone-600 text-[11px] font-medium px-2.5 py-0.5 rounded-md">
+                                {item.dayspermonth}{" "}
+                                {t.checkout?.days_label || "Days"}
+                              </span>
+                              <span className="bg-[#F3F4F6] text-stone-600 text-[11px] font-medium px-2.5 py-0.5 rounded-md">
+                                {t.checkout?.total || "Total"}: {totalKg} kg
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 pt-1">
+                          <span className="text-base font-bold text-[#1C2520] tabular-nums">
+                            ₹
+                            {lineTotal.toLocaleString("en-IN", {
+                              maximumFractionDigits: 2,
+                            })}
+                          </span>
+                          {item.price &&
+                            item.price > (item.sellingprice || 0) && (
+                              <span className="text-xs text-stone-400 line-through tabular-nums">
+                                ₹
+                                {(item.price * (totalKg || 1)).toLocaleString(
+                                  "en-IN",
+                                )}
+                              </span>
+                            )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Delivery Address Section */}
+            <div className="pt-8 border-t border-stone-200/80">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div>
+                  <h2 className="text-lg font-bold tracking-tight text-[#1C2520]">
+                    {t.checkout?.delivery_address || "Delivery Address"}
                   </h2>
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    {t.checkout?.select_monthly_delivery ||
+                      "Select where you want your monthly supply delivered"}
+                  </p>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setShowAddressForm(!showAddressForm)}
-                  className="text-[10px] font-bold text-[var(--olive)] tracking-[0.2em] hover:text-[var(--orange)] uppercase transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300 hover:border-[var(--olive)] text-xs font-semibold text-stone-800 hover:text-[var(--olive)] transition-colors cursor-pointer"
                 >
-                  {showAddressForm ? "Cancel" : "Add New Address"}
+                  {!showAddressForm && <Plus className="w-3.5 h-3.5" />}
+                  <span>
+                    {showAddressForm
+                      ? t.checkout?.cancel || "Cancel"
+                      : t.checkout?.add_new_address || "Add New Address"}
+                  </span>
                 </button>
               </div>
 
-              <div className="space-y-6">
-                <div className="border border-[var(--olive)] bg-gray-50 rounded-[var(--radius-sm)] p-6 shadow-sm">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div>
-                      <h3 className="text-sm font-extrabold text-gray-900 uppercase tracking-widest">
-                        Delivery Address
-                      </h3>
-                      <p className="text-xs text-gray-500 font-bold mt-1">
-                        Select where you want your item delivered
-                      </p>
+              {addresses.length > 0 ? (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {addresses.slice(0, 4).map((addr) => {
+                      const isSelected = selectedAddressId === addr.addressid;
+                      return (
+                        <button
+                          key={addr.addressid}
+                          type="button"
+                          onClick={() =>
+                            addr.addressid !== undefined &&
+                            setSelectedAddressId(addr.addressid)
+                          }
+                          className={`p-4 rounded-xl border text-left transition-all cursor-pointer relative ${
+                            isSelected
+                              ? "border-[1.5px] border-[var(--olive)] bg-[#F2F7F6]/60"
+                              : "border-stone-200 bg-white hover:border-stone-300"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <span className="inline-flex px-2 py-0.5 rounded bg-stone-100 text-[10px] font-bold uppercase tracking-wider text-stone-700">
+                              {addr.title || t.checkout?.address || "Address"}
+                            </span>
+                            {isSelected && (
+                              <span className="w-5 h-5 rounded-full bg-[var(--olive)] text-white flex items-center justify-center">
+                                <Check className="w-3 h-3" />
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-sm font-bold text-[#1C2520] truncate">
+                            {addr.fullname}
+                          </p>
+                          <p className="text-xs text-stone-600 mt-1 line-clamp-2 leading-relaxed">
+                            {addr.addressline}
+                            {addr.city ? `, ${addr.city}` : ""}
+                            {addr.state ? `, ${addr.state}` : ""}
+                            {addr.pincode ? ` - ${addr.pincode}` : ""}
+                          </p>
+                          {addr.mobilenumber && (
+                            <p className="text-[11px] font-medium text-stone-500 mt-2">
+                              +91 {addr.mobilenumber}
+                            </p>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {addresses.length > 4 && (
+                    <div className="pt-2">
+                      <label className="block text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1.5">
+                        {t.checkout?.select_address ||
+                          "Or choose from all saved addresses"}
+                      </label>
+                      <SearchableDropdown
+                        options={addresses.map((addr) => ({
+                          label: `${addr.title}, ${addr.addressline}, ${addr.city}`,
+                          value: addr.addressid,
+                        }))}
+                        value={selectedAddressId}
+                        placeholder={
+                          t.checkout?.select_address || "Select an address"
+                        }
+                        onChange={(val) => {
+                          setSelectedAddressId(Number(val));
+                        }}
+                      />
                     </div>
-                  </div>
-                  <div>
-                    <SearchableDropdown
-                      options={addresses.map((addr) => ({
-                        label: `${addr.title}, ${addr.addressline}, ${addr.city}`,
-                        value: addr.addressid,
-                      }))}
-                      value={selectedAddressId}
-                      placeholder="Select an address"
-                      onChange={(val) => {
-                        setSelectedAddressId(Number(val));
-                      }}
-                    />
-                  </div>
+                  )}
                 </div>
-              </div>
+              ) : (
+                <div className="rounded-xl border border-dashed border-stone-300 bg-[#F7F8F9] p-6 text-center">
+                  <MapPin className="w-6 h-6 text-stone-400 mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-stone-800">
+                    {t.checkout?.saved_addresses || "No saved addresses yet"}
+                  </p>
+                  <p className="text-xs text-stone-500 mt-1 mb-4">
+                    {t.checkout?.select_monthly_delivery ||
+                      "Add your delivery address to continue."}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddressForm(true)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--olive)] text-white text-xs font-bold hover:bg-[var(--olive-dark)] transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    {t.checkout?.add_new_address || "Add New Address"}
+                  </button>
+                </div>
+              )}
 
               {showAddressForm && (
-                <div className="mt-8 border border-gray-200 rounded-[var(--radius-sm)] p-6 sm:p-8 bg-white animate-fade-in-up shadow-sm">
-                  <h3 className="text-xs font-black text-gray-900 mb-6 uppercase tracking-widest">
-                    Enter Details
+                <div className="mt-6 border border-stone-200 rounded-xl p-5 sm:p-6 bg-[#F7F8F9]/80">
+                  <h3 className="text-sm font-bold text-[#1C2520] mb-5">
+                    {t.checkout?.enter_details || "New Address Details"}
                   </h3>
-                  <form onSubmit={handleSaveAddress} className="space-y-5">
-                    <div className="grid grid-cols-2 gap-5">
+                  <form onSubmit={handleSaveAddress} className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">
-                          Title
+                        <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                          {t.checkout?.title || "Address Label"}
                         </label>
                         <select
                           value={title}
                           onChange={(e) => setTitle(e.target.value)}
-                          className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
+                          className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
                         >
-                          <option value="Home">Home</option>
-                          <option value="Office">Office</option>
-                          <option value="Other">Other</option>
+                          <option value="Home">
+                            {t.checkout?.home || "Home"}
+                          </option>
+                          <option value="Office">
+                            {t.checkout?.office || "Office"}
+                          </option>
+                          <option value="Other">
+                            {t.checkout?.other || "Other"}
+                          </option>
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">
-                          Name
+                        <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                          {t.checkout?.name || "Full Name"} *
                         </label>
                         <input
                           type="text"
                           placeholder="Your Name"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
+                          className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                          {t.checkout?.mobile_number || "Mobile Number"} *
+                        </label>
+                        <input
+                          type="tel"
+                          placeholder="10-digit Mobile Number"
+                          value={mobileNumber}
+                          onChange={(e) => setMobileNumber(e.target.value)}
+                          className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                          {t.checkout?.email_address || "Email Address"} *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          placeholder="Required for order updates"
+                          value={addressEmail}
+                          onChange={(e) => setAddressEmail(e.target.value)}
+                          className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">
-                        Mobile Number
+                      <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                        {t.checkout?.address_line || "Address Line"} *
                       </label>
-                      <input
-                        type="tel"
-                        placeholder="10-digit Mobile Number"
-                        value={mobileNumber}
-                        onChange={(e) => setMobileNumber(e.target.value)}
-                        className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
+                      <textarea
+                        rows={2}
+                        placeholder="Flat / House No. / Street Name"
+                        value={addressLine}
+                        onChange={(e) => setAddressLine(e.target.value)}
+                        className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none resize-none text-stone-900 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">Email Address</label>
-                      <input type="email" required placeholder="Required for order updates" value={addressEmail} onChange={(e) => setAddressEmail(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm" />
+                      <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                        {t.checkout?.landmark || "Landmark"}
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Near Water Tank (Optional)"
+                        value={landmark}
+                        onChange={(e) => setLandmark(e.target.value)}
+                        className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                      />
                     </div>
-                    <div>
-                      <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">Address Line</label>
-                      <textarea rows={2} placeholder="Flat / House No. / Street Name" value={addressLine} onChange={(e) => setAddressLine(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all resize-none font-medium text-gray-800 text-sm shadow-sm" />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">Landmark</label>
-                      <input type="text" placeholder="e.g. Near Water Tank (Optional)" value={landmark} onChange={(e) => setLandmark(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm" />
-                    </div>
-                    <div className="grid grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">State</label>
+                        <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                          {t.checkout?.state || "State"} *
+                        </label>
                         <SearchableDropdown
                           options={statesList}
                           value={selectedStateName}
-                          placeholder="Select State"
+                          placeholder={
+                            t.checkout?.select_state || "Select State"
+                          }
                           onChange={(val) => {
                             setSelectedStateName(val);
                             setDistrictsList(locationData[val] || []);
@@ -554,11 +762,15 @@ export default function MonthlyCartPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">District</label>
+                        <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                          {t.checkout?.district || "District"} *
+                        </label>
                         <SearchableDropdown
                           options={districtsList}
                           value={selectedDistrictName}
-                          placeholder="Select District"
+                          placeholder={
+                            t.checkout?.select_district || "Select District"
+                          }
                           disabled={!selectedStateName}
                           onChange={(val) => {
                             setSelectedDistrictName(val);
@@ -566,19 +778,38 @@ export default function MonthlyCartPage() {
                         />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">City</label>
-                        <input type="text" placeholder="City Name" value={city} onChange={(e) => setCity(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm" />
+                        <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                          {t.checkout?.city || "City"} *
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="City Name"
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                        />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-stone-500 uppercase tracking-widest mb-2">Pincode</label>
-                        <input type="text" placeholder="6 Digit Pincode" value={pincode} onChange={(e) => setPincode(e.target.value)} className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm" />
+                        <label className="block text-[11px] font-semibold text-stone-600 mb-1.5">
+                          {t.checkout?.pincode || "Pincode"} *
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="6-digit pincode"
+                          value={pincode}
+                          onChange={(e) => setPincode(e.target.value)}
+                          className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                        />
                       </div>
                     </div>
                     <div className="pt-2">
-                      <button type="submit" className="w-full py-4 bg-[var(--olive-dark)] text-white font-bold text-[11px] uppercase tracking-[0.2em] shadow-sm hover:bg-[var(--orange-dark)] transition-colors cursor-pointer">
-                        SAVE SECURE ADDRESS
+                      <button
+                        type="submit"
+                        className="w-full py-3 bg-[var(--olive)] hover:bg-[var(--olive-dark)] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
+                      >
+                        {t.checkout?.save_address || "Save Delivery Address"}
                       </button>
                     </div>
                   </form>
@@ -587,72 +818,119 @@ export default function MonthlyCartPage() {
             </div>
           </div>
 
-          {/* Right Column - Order Summary */}
-          <div className="w-full lg:w-[420px] shrink-0">
-            <div className="bg-white border border-gray-200 p-6 sm:p-8 shadow-sm lg:sticky lg:top-24">
-              <h2 className="text-xl font-medium tracking-wide text-[var(--olive-dark)] uppercase mb-8 pb-4 border-b border-gray-100">Order Summary</h2>
+          {/* Right Column - Sticky Review Order Details Card */}
+          <div className="lg:col-span-4 w-full">
+            <div className="bg-white border border-stone-200/90 rounded-2xl p-6 shadow-[0_12px_36px_rgba(17,24,39,0.06)] lg:sticky lg:top-36">
+              <h2 className="text-lg font-bold tracking-tight text-[#1C2520] mb-4">
+                {t.checkout?.review_order_details || "Review Order Details"}
+              </h2>
 
-              <div className="space-y-4 mb-6 max-h-[400px] overflow-y-auto pr-2">
-                {cartData?.items?.map((item, idx) => {
-                  const itemImage = item.productimage?.startsWith("http")
-                    ? item.productimage
-                    : `${IMAGE_URL || ""}${item.productimage}`;
-                  return (
-                    <div key={item.monthlycartid || idx} className="flex gap-4 p-4 border border-gray-200 bg-white shadow-sm overflow-hidden">
-                      <div className="w-16 h-16 bg-gray-50 overflow-hidden shrink-0 border border-gray-100">
-                        <img src={itemImage || "/placeholder.png"} className="w-full h-full object-cover" alt={item.productname || ""} />
-                      </div>
-                      <div className="flex-1 min-w-0 flex flex-col justify-between">
-                        <p className="text-[13px] font-bold text-gray-900 truncate">{item.productname}</p>
-                        <p className="text-[10px] text-gray-500 mt-1 font-medium leading-relaxed uppercase tracking-wider">
-                          Family: <span className="text-[var(--olive-dark)] font-bold">{item.familymembers}</span> |
-                          <span className="text-[var(--olive-dark)] font-bold"> {item.gramsperday}g</span>/day |
-                          <span className="text-[var(--olive-dark)] font-bold"> {item.dayspermonth}</span> days
-                        </p>
-                        <div className="flex items-end justify-between mt-2">
-                          <div className="flex items-center gap-1">
-                            <p className="text-[10px] text-gray-500 bg-gray-50 border border-gray-200 px-2 py-1 font-bold uppercase tracking-widest">Qty: {item.totalquantitykg}kg</p>
-                          </div>
-                          <div className="text-right">
-                            <p className="text-sm font-black text-[var(--olive-dark)]">₹{item.calcultedprice?.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</p>
-                            {item.price && item.price > (item.sellingprice || 0) && (
-                              <p className="text-[10px] text-gray-400 line-through">₹{item.price * (item.totalquantitykg || 1)}</p>
-                            )}
-                          </div>
+              {/* Soft Rounded Gray Item Summary Box */}
+              {cartData?.items && cartData.items.length > 0 && (
+                <div className="bg-[#F7F8F9] rounded-xl divide-y divide-stone-200/70 overflow-hidden mb-5">
+                  {cartData.items.map((item, idx) => (
+                    <div
+                      key={item.monthlycartid || idx}
+                      className="px-4 py-3 flex items-start justify-between gap-3"
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <span className="text-xs font-medium text-stone-400 tabular-nums pt-0.5 shrink-0">
+                          {idx + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-[#1C2520] truncate">
+                            {item.productname}
+                          </p>
+                          <p className="text-[11px] text-stone-500 mt-0.5">
+                            {item.gramsperday}g/
+                            {t.checkout?.days_label || "day"} ·{" "}
+                            {item.dayspermonth}{" "}
+                            {t.checkout?.days_label || "days"}
+                          </p>
                         </div>
                       </div>
+                      <span className="text-xs font-bold text-[#1C2520] tabular-nums whitespace-nowrap pt-0.5">
+                        {item.totalquantitykg}kg = ₹
+                        {item.calcultedprice?.toLocaleString("en-IN", {
+                          maximumFractionDigits: 2,
+                        })}
+                      </span>
                     </div>
-                  );
-                })}
+                  ))}
+                </div>
+              )}
+
+              {/* Totals */}
+              <div className="space-y-2.5 text-xs sm:text-[13px] pt-1">
+                <div className="flex justify-between">
+                  <span className="text-stone-500">
+                    {t.checkout?.shipping || "Shipping"} (
+                    {(
+                      cartData?.items?.reduce(
+                        (acc, item) => acc + (item.totalquantitykg || 0),
+                        0,
+                      ) || 0
+                    ).toFixed(2)}
+                    kg)
+                  </span>
+                  <span className="font-semibold text-[#1C2520] tabular-nums">
+                    {isFetchingShipping
+                      ? t.checkout?.processing || "Calculating..."
+                      : shippingCharges === 0
+                        ? t.checkout?.free || "FREE"
+                        : `₹${shippingCharges.toLocaleString("en-IN", {
+                            maximumFractionDigits: 2,
+                          })}`}
+                  </span>
+                </div>
+
+                <div className="flex justify-between">
+                  <span className="text-stone-500">
+                    {t.checkout?.subtotal || "Subtotal"}
+                  </span>
+                  <span className="font-semibold text-[#1C2520] tabular-nums">
+                    ₹
+                    {cartData?.totalamount?.toLocaleString("en-IN", {
+                      maximumFractionDigits: 2,
+                    }) || 0}
+                  </span>
+                </div>
               </div>
 
-              <div className="border-t border-gray-100 pt-6 space-y-4 mb-6">
-                <div className="flex justify-between items-center text-[var(--dark-grey)]">
-                  <span className="text-sm font-medium uppercase tracking-wider">Subtotal</span>
-                  <span className="text-sm font-bold text-gray-900">₹{cartData?.totalamount?.toLocaleString("en-IN", { maximumFractionDigits: 2 }) || 0}</span>
-                </div>
-                <div className="flex justify-between items-center text-[var(--dark-grey)]">
-                  <span className="text-sm font-medium uppercase tracking-wider">Shipping ({(cartData?.items?.reduce((acc, item) => acc + (item.totalquantitykg || 0), 0) || 0).toFixed(2)}kg)</span>
-                  <span className="text-sm font-bold text-gray-900">{isFetchingShipping ? "Calculating..." : `₹${shippingCharges.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`}</span>
-                </div>
-                <div className="border-t border-gray-100 my-4" />
-                <div className="flex justify-between items-center">
-                  <span className="text-base font-bold text-gray-900 uppercase tracking-wider">Total Amount</span>
-                  <span className="text-xl font-black text-[var(--olive-dark)]">₹{((cartData?.totalamount || 0) + shippingCharges).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
-                </div>
+              <div className="flex justify-between items-baseline pt-4 mt-4 border-t border-stone-200 mb-5">
+                <span className="text-sm font-bold text-[#1C2520]">
+                  {t.checkout?.grand_total ||
+                    t.checkout?.total_amount ||
+                    "Grand Total"}
+                </span>
+                <span className="text-xl font-extrabold text-[#1C2520] tabular-nums">
+                  ₹
+                  {((cartData?.totalamount || 0) + shippingCharges).toLocaleString(
+                    "en-IN",
+                    { maximumFractionDigits: 2 },
+                  )}
+                </span>
               </div>
 
+              {/* Payment CTA Button (Disabled per user request) */}
               <button
+                type="button"
                 onClick={handlePlaceOrder}
                 disabled={true}
-                className="w-full py-4 bg-[var(--olive-dark)] text-white font-bold text-[12px] uppercase tracking-[0.2em] shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2"
+                className="w-full py-3.5 bg-[var(--olive)] text-white text-xs sm:text-sm font-bold rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isPlacingOrder ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  "PLACE ORDER"
-                )}
+                <ShieldCheck className="w-4 h-4" />
+                <span>
+                  {isPlacingOrder
+                    ? t.checkout?.processing || "Processing..."
+                    : t.checkout?.place_order || "Place Order"}
+                </span>
               </button>
+
+              <p className="text-[11px] text-center text-stone-400 mt-4 leading-relaxed">
+                <Lock className="w-3 h-3 inline-block mr-1 -mt-0.5" />
+                {t.checkout?.secure_payments || "Safe & Secure Payments"}
+              </p>
             </div>
           </div>
         </div>

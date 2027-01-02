@@ -465,7 +465,7 @@ export default function GiftsPage() {
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-gray-400">{t.gifting || "Gifting"}</span>
           </div>
-          <h1 className="text-3xl md:text-3xl font-bold text-gray-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
             {t.gifts_headline || "Curated Gift Hampers"}
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-gray-600">

@@ -11,8 +11,6 @@ import {
   ShoppingCart,
   LogOut,
   ChevronRight,
-  Zap,
-  Users,
   Wallet,
   Check,
   Calendar,
@@ -530,8 +528,8 @@ export default function ProfilePage() {
   const renderProfileForm = () => {
     if (isProfileLoading) {
       return (
-        <div className="flex flex-col py-20 items-center justify-center space-y-4 animate-fade-in">
-          <div className="w-10 h-10 border-4 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
+        <div className="flex flex-col py-20 items-center justify-center space-y-4">
+          <div className="w-9 h-9 border-3 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
           <p className="text-stone-400 text-sm font-medium">
             Loading profile...
           </p>
@@ -540,59 +538,81 @@ export default function ProfilePage() {
     }
 
     return (
-      <div className="animate-fade-in-up">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">
+      <div>
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1C2520] mb-6">
           {t.my_account.edit_profile}
         </h2>
-        <form onSubmit={handleSaveProfile} className="space-y-4 max-w-sm">
-          <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-              {t.my_account.full_name || t.contact_us.full_name}
-            </label>
-            <input
-              type="text"
-              required
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter your name"
-              className="w-full border border-gray-200 bg-white focus:bg-white rounded-full py-3 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-            />
+
+        {/* Personal Information Section (Reference 2-col divided row) */}
+        <div className="py-6 border-t border-stone-200/80 grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="md:col-span-4 space-y-1.5">
+            <h3 className="text-sm font-bold text-[#1C2520]">
+              Personal Information
+            </h3>
+            <p className="text-xs text-stone-500 leading-relaxed">
+              Keep your account details updated for order confirmations and personalised hampers.
+            </p>
           </div>
-          <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-              {t.my_account.email || t.contact_us.email}
-            </label>
-            <input
-              type="email"
-              required
-              readOnly
-              value={email}
-              placeholder="Enter your email"
-              className="w-full border border-gray-100 bg-gray-50 text-gray-400 rounded-lg py-2.5 px-3 outline-none cursor-not-allowed font-medium text-sm"
-            />
+
+          <div className="md:col-span-8">
+            <form onSubmit={handleSaveProfile} className="space-y-4 max-w-md">
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  {t.my_account.full_name || t.contact_us.full_name}
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Enter your name"
+                  className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none transition-colors text-stone-900 text-sm"
+                />
+              </div>
+
+              <div className="pt-1">
+                <button
+                  type="submit"
+                  disabled={isSavingProfile}
+                  className="px-6 py-2.5 rounded-lg bg-[var(--olive)] hover:bg-[var(--olive-dark)] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50 inline-flex items-center gap-2"
+                >
+                  {isSavingProfile ? (
+                    <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  ) : null}
+                  <span>{isSavingProfile ? "Saving..." : t.my_account.save_changes}</span>
+                </button>
+              </div>
+            </form>
           </div>
-          {/* <div>
-            <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-              {t.my_account.mobile || t.contact_us.mobile}
-            </label>
-            <input
-              type="text"
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-              className="w-full border border-gray-200 bg-white focus:bg-white rounded-full py-3 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-            />
-          </div> */}
-          <button
-            type="submit"
-            disabled={isSavingProfile}
-            className="w-full py-4 rounded-full bg-gradient-to-r from-[var(--olive)] to-[var(--olive-dark)] text-white font-extrabold text-[13px] tracking-widest shadow-[0_10px_30px_rgba(22,163,74,0.25)] hover:shadow-[0_15px_40px_rgba(22,163,74,0.35)] hover:-translate-y-1 active:scale-[0.98] transition-all mt-4 disabled:opacity-50 flex items-center justify-center gap-2"
-          >
-            {isSavingProfile ? (
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            ) : null}
-            {isSavingProfile ? "SAVING..." : t.my_account.save_changes}
-          </button>
-        </form>
+        </div>
+
+        {/* Email Section (Reference 2-col divided row) */}
+        <div className="py-6 border-t border-stone-200/80 grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="md:col-span-4 space-y-1.5">
+            <h3 className="text-sm font-bold text-[#1C2520]">
+              E-mail address
+            </h3>
+            <p className="text-xs text-stone-500 leading-relaxed">
+              Primary email used for order receipts, tracking notifications, and account alerts.
+            </p>
+          </div>
+
+          <div className="md:col-span-8">
+            <div className="max-w-md">
+              <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                {t.my_account.email || t.contact_us.email}
+              </label>
+              <input
+                type="email"
+                required
+                readOnly
+                value={email}
+                placeholder="Enter your email"
+                className="w-full border border-stone-200 bg-stone-50 text-stone-500 rounded-lg py-2.5 px-3.5 outline-none cursor-not-allowed text-sm"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     );
   };
@@ -600,77 +620,89 @@ export default function ProfilePage() {
   const renderAddresses = () => {
     if (addressView === "add" || addressView === "edit") {
       return (
-        <div className="animate-fade-in-right">
+        <div>
           <button
+            type="button"
             onClick={() => setAddressView("list")}
-            className="text-xs font-bold tracking-widest text-gray-400 hover:text-[var(--olive)] mb-6 flex items-center gap-1 uppercase transition-colors"
+            className="text-xs font-semibold text-stone-500 hover:text-[var(--olive)] mb-4 inline-flex items-center gap-1 transition-colors cursor-pointer"
           >
             ← {t.my_account.back_to_addr}
           </button>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            {addressView === "add"
-              ? t.my_account.add_new_addr
-              : t.my_account.edit_addr}
-          </h2>
-          <button
-            type="button"
-            onClick={() => setIsMapOpen(true)}
-            className="mb-6 w-full max-w-sm flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-[var(--olive)] to-[var(--olive-dark)] text-white rounded-full font-bold text-xs uppercase tracking-widest hover:shadow-[0_10px_25px_rgba(22,163,74,0.3)] hover:-translate-y-0.5 transition-all shadow-sm"
-          >
-            <MapPin className="w-4 h-4" /> Select Address from Map
-          </button>
-          <form onSubmit={handleSaveAddress} className="space-y-4 max-w-sm">
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                Address Title
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. Home, Office"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="w-full border border-gray-200 bg-white focus:bg-white rounded-full py-3 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-              />
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-stone-200/80 mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#1C2520]">
+              {addressView === "add"
+                ? t.my_account.add_new_addr
+                : t.my_account.edit_addr}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setIsMapOpen(true)}
+              className="inline-flex items-center gap-2 py-2 px-4 bg-[#F5F7FA] border border-stone-200 hover:border-[var(--olive)] text-stone-800 rounded-lg font-semibold text-xs transition-colors cursor-pointer"
+            >
+              <MapPin className="w-3.5 h-3.5 text-[var(--olive)]" />
+              <span>Select from Map</span>
+            </button>
+          </div>
+
+          <form onSubmit={handleSaveAddress} className="space-y-4 max-w-2xl">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  Address Title
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Home, Office"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  placeholder="Receiver's Full Name"
+                  value={fullname}
+                  onChange={(e) => setFullname(e.target.value)}
+                  className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                />
+              </div>
             </div>
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                Full Name
-              </label>
-              <input
-                type="text"
-                placeholder="Receiver's Full Name"
-                value={fullname}
-                onChange={(e) => setFullname(e.target.value)}
-                className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-              />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  Mobile Number
+                </label>
+                <input
+                  type="text"
+                  placeholder="10-digit Mobile Number"
+                  value={mobileNumber}
+                  onChange={(e) => setMobileNumber(e.target.value)}
+                  className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="Required for order updates"
+                  value={addressEmail}
+                  onChange={(e) => setAddressEmail(e.target.value)}
+                  className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                />
+              </div>
             </div>
+
             <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                Mobile Number
-              </label>
-              <input
-                type="text"
-                placeholder="10-digit Mobile Number"
-                value={mobileNumber}
-                onChange={(e) => setMobileNumber(e.target.value)}
-                className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                Email Address
-              </label>
-              <input
-                type="email"
-                required
-                placeholder="Required for order updates"
-                value={addressEmail}
-                onChange={(e) => setAddressEmail(e.target.value)}
-                className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
+              <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
                 Address Line
               </label>
               <textarea
@@ -678,82 +710,91 @@ export default function ProfilePage() {
                 placeholder="Flat / House No. / Street Name"
                 value={addressLine}
                 onChange={(e) => setAddressLine(e.target.value)}
-                className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all resize-none font-medium text-gray-800 text-sm shadow-sm"
+                className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none resize-none text-stone-900 text-sm"
               />
             </div>
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                Landmark
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. Near Water Tank (Optional)"
-                value={landmark}
-                onChange={(e) => setLandmark(e.target.value)}
-                className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-              />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  Landmark
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Near Water Tank (Optional)"
+                  value={landmark}
+                  onChange={(e) => setLandmark(e.target.value)}
+                  className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  City
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Pallipalayam"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                />
+              </div>
             </div>
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                City
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. Pallipalayam"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-              />
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  State
+                </label>
+                <SearchableDropdown
+                  options={statesList}
+                  value={selectedStateName}
+                  placeholder="Select State"
+                  onChange={(val) => {
+                    setSelectedStateName(val);
+                    setDistrictsList(locationData[val] || []);
+                    setSelectedDistrictName("");
+                  }}
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  District
+                </label>
+                <SearchableDropdown
+                  options={districtsList}
+                  value={selectedDistrictName}
+                  placeholder="Select District"
+                  disabled={!selectedStateName}
+                  onChange={(val) => {
+                    setSelectedDistrictName(val);
+                  }}
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">
+                  Pincode
+                </label>
+                <input
+                  type="text"
+                  placeholder="6-digit pincode"
+                  value={pincode}
+                  onChange={(e) => setPincode(e.target.value)}
+                  className="w-full border border-stone-200 bg-white rounded-lg py-2.5 px-3.5 focus:border-[var(--olive)] outline-none text-stone-900 text-sm"
+                />
+              </div>
             </div>
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                State
-              </label>
-              <SearchableDropdown
-                options={statesList}
-                value={selectedStateName}
-                placeholder="Select State"
-                onChange={(val) => {
-                  setSelectedStateName(val);
-                  setDistrictsList(locationData[val] || []);
-                  setSelectedDistrictName("");
-                }}
-              />
+
+            <div className="pt-2">
+              <button
+                type="submit"
+                className="px-6 py-2.5 rounded-lg bg-[var(--olive)] hover:bg-[var(--olive-dark)] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                {addressView === "add"
+                  ? t.my_account.save_addr
+                  : t.my_account.update_addr}
+              </button>
             </div>
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                District
-              </label>
-              <SearchableDropdown
-                options={districtsList}
-                value={selectedDistrictName}
-                placeholder="Select District"
-                disabled={!selectedStateName}
-                onChange={(val) => {
-                  setSelectedDistrictName(val);
-                }}
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">
-                Pincode
-              </label>
-              <input
-                type="text"
-                placeholder="6-digit pincode"
-                value={pincode}
-                onChange={(e) => setPincode(e.target.value)}
-                className="w-full border border-gray-200 bg-gray-50 focus:bg-white rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[var(--olive)]/20 focus:border-[var(--olive)] outline-none transition-all font-medium text-gray-800 text-sm shadow-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              className="btn-standard w-full rounded-full font-bold text-[13px] tracking-widest shadow-[0_10px_30px_rgba(22,163,74,0.2)] hover:shadow-[0_15px_40px_rgba(22,163,74,0.3)] hover:-translate-y-1 transition-all mt-4"
-            >
-              {addressView === "add"
-                ? t.my_account.save_addr
-                : t.my_account.update_addr}
-            </button>
           </form>
         </div>
       );
@@ -761,8 +802,8 @@ export default function ProfilePage() {
 
     if (isAddressesLoading) {
       return (
-        <div className="flex flex-col items-center justify-center py-20 space-y-4 animate-fade-in">
-          <div className="w-10 h-10 border-4 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
+        <div className="flex flex-col items-center justify-center py-20 space-y-4">
+          <div className="w-9 h-9 border-3 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
           <p className="text-stone-400 text-sm font-medium">
             Loading addresses...
           </p>
@@ -770,136 +811,126 @@ export default function ProfilePage() {
       );
     }
 
-    if (addresses.length === 0) {
-      return (
-        <div className="animate-fade-in-up">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-bold text-gray-900">
+    return (
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-stone-200/80 mb-6">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#1C2520]">
               {t.my_account.saved_addresses}
             </h2>
-            <button
-              onClick={handleOpenAddAddress}
-              className="px-5 py-2.5 bg-[var(--olive)]/10 text-[var(--olive)] font-bold text-[11px] tracking-widest rounded-xl hover:bg-[var(--olive)] hover:text-white transition-colors shadow-sm"
-            >
-              + {t.my_account.add_new}
-            </button>
-          </div>
-          <div className="text-center py-16 space-y-4 bg-white rounded-md border border-gray-200 shadow-sm">
-            <div className="w-12 h-12 rounded-sm bg-stone-50 border border-stone-200 flex items-center justify-center text-xl mx-auto">
-              📍
-            </div>
-            <p className="text-gray-500 text-sm font-medium">
-              No saved addresses found.
+            <p className="text-xs text-stone-500 mt-1">
+              Manage your saved delivery locations for faster checkout.
             </p>
           </div>
-        </div>
-      );
-    }
-
-    return (
-      <div className="animate-fade-in-up">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">
-            {t.my_account.saved_addresses}
-          </h2>
           <button
+            type="button"
             onClick={handleOpenAddAddress}
-            className="px-5 py-2.5 bg-[var(--olive)]/10 text-[var(--olive)] font-bold text-[11px] tracking-widest rounded-xl hover:bg-[var(--olive)] hover:text-white transition-colors shadow-sm"
+            className="px-4 py-2 bg-[var(--olive)] hover:bg-[var(--olive-dark)] text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"
           >
             + {t.my_account.add_new}
           </button>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-          {addresses.map((addr) => (
-            <div
-              key={addr.addressid}
-              className="p-5 rounded-[28px] border border-black/5 bg-white/80 backdrop-blur-sm relative group transition-all hover:shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:border-[var(--olive)]/20 cursor-pointer"
-            >
-              <div className="absolute top-5 right-5 flex items-center gap-3">
-                <button
-                  onClick={() => handleOpenEditAddress(addr)}
-                  className="text-[10px] font-bold tracking-widest text-gray-400 hover:text-gray-900 transition-colors"
-                >
-                  EDIT
-                </button>
-                <span className="text-gray-200">|</span>
-                <button
-                  onClick={() =>
-                    addr.addressid && handleDeleteAddress(addr.addressid)
-                  }
-                  className="text-[10px] font-bold tracking-widest text-gray-400 hover:text-red-600 transition-colors"
-                >
-                  DELETE
-                </button>
-              </div>
-              <div className="mb-4">
-                <span className="inline-block px-3 py-1 bg-[var(--olive)]/10 text-[var(--olive)] border border-[var(--olive)]/20 text-[10px] font-bold tracking-widest rounded-full mb-3 uppercase">
-                  {addr.title || "Address"}
-                </span>
-                <h3 className="text-sm font-bold text-gray-900 leading-tight">
-                  {addr.fullname}
-                </h3>
-                <p className="text-xs font-bold text-gray-500 mt-1">
-                  {addr.mobilenumber}
-                </p>
-                <p className="text-xs font-normal text-gray-400 mt-1">
-                  {addr.email}
-                </p>
-              </div>
-              <div className="border-t border-dashed border-gray-200 my-4"></div>
-              <p className="text-sm font-medium text-gray-600 leading-relaxed">
-                {addr.addressline}
-                {addr.landmark && (
-                  <>
-                    <br />
-                    <span className="text-gray-400">
-                      Landmark: {addr.landmark}
+        {addresses.length === 0 ? (
+          <div className="text-center py-14 space-y-3 bg-[#F5F7FA] rounded-xl border border-dashed border-stone-300">
+            <MapPin className="w-6 h-6 text-stone-400 mx-auto" />
+            <p className="text-stone-600 text-sm font-medium">
+              No saved addresses found.
+            </p>
+          </div>
+        ) : (
+          <div className="divide-y divide-stone-200/80">
+            {addresses.map((addr) => (
+              <div
+                key={addr.addressid}
+                className="py-5 first:pt-1 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+              >
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="inline-flex px-2.5 py-0.5 bg-[#F5F7FA] border border-stone-200 text-[10px] font-bold uppercase tracking-wider text-stone-700 rounded-md">
+                      {addr.title || "Address"}
                     </span>
-                  </>
-                )}
-                <br />
-                {addr.city}, {addr.district}
-                <br />
-                {addr.state} -{" "}
-                <span className="font-bold text-gray-900">{addr.pincode}</span>
-              </p>
-            </div>
-          ))}
-        </div>
+                    <h3 className="text-sm font-bold text-[#1C2520]">
+                      {addr.fullname}
+                    </h3>
+                    {addr.mobilenumber && (
+                      <span className="text-xs text-stone-500">
+                        · {addr.mobilenumber}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-stone-600 leading-relaxed">
+                    {addr.addressline}
+                    {addr.landmark ? `, ${addr.landmark}` : ""}, {addr.city},{" "}
+                    {addr.district}, {addr.state} -{" "}
+                    <span className="font-semibold text-stone-900">
+                      {addr.pincode}
+                    </span>
+                  </p>
+                  {addr.email && (
+                    <p className="text-xs text-stone-400">{addr.email}</p>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenEditAddress(addr)}
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 hover:border-[var(--olive)] text-xs font-semibold text-stone-700 hover:text-[var(--olive)] transition-colors cursor-pointer"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addr.addressid && handleDeleteAddress(addr.addressid)
+                    }
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 hover:border-red-300 hover:bg-red-50 text-xs font-semibold text-stone-500 hover:text-red-600 transition-colors cursor-pointer"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   };
 
   const renderWishlist = () => (
-    <div className="animate-fade-in-up">
-      <h2 className="text-2xl font-bold text-gray-900 mb-8">
-        {t.my_account.wishlist}
-      </h2>
+    <div>
+      <div className="pb-5 border-b border-stone-200/80 mb-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1C2520]">
+          {t.my_account.wishlist}
+        </h2>
+        <p className="text-xs text-stone-500 mt-1">
+          Saved products ready to move to your cart anytime.
+        </p>
+      </div>
+
       {isWishlistLoading ? (
         <div className="flex flex-col items-center justify-center py-20 space-y-4">
-          <div className="w-10 h-10 border-4 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
+          <div className="w-9 h-9 border-3 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
           <p className="text-stone-400 text-sm font-medium">
             Loading wishlist...
           </p>
         </div>
       ) : wishlist.length === 0 ? (
-        <div className="text-center py-16 space-y-4 bg-white border border-gray-200 rounded-md shadow-sm">
-          <div className="w-12 h-12 rounded-sm bg-stone-50 border border-stone-200 flex items-center justify-center text-xl mx-auto">
-            ❤️
-          </div>
-          <p className="text-stone-500 text-sm font-medium">
+        <div className="text-center py-14 space-y-4 bg-[#F5F7FA] border border-dashed border-stone-300 rounded-xl">
+          <Heart className="w-6 h-6 text-stone-400 mx-auto" />
+          <p className="text-stone-600 text-sm font-medium">
             Your wishlist is empty.
           </p>
           <Link
             href="/shop"
-            className="inline-block px-6 py-2 bg-[var(--olive-dark)] hover:bg-[var(--olive)] text-white text-xs font-bold tracking-widest uppercase rounded-sm transition-colors"
+            className="inline-block px-5 py-2.5 bg-[var(--olive)] hover:bg-[var(--olive-dark)] text-white text-xs font-semibold rounded-lg transition-colors"
           >
             Go to Shop
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="divide-y divide-stone-200/80">
           {wishlist.map((item) => {
             const itemImage = item.productimage
               ? item.productimage.startsWith("http")
@@ -910,49 +941,49 @@ export default function ProfilePage() {
             return (
               <div
                 key={item.productid}
-                className="group relative bg-white rounded-[24px] p-4 border border-black/5 hover:shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:border-[var(--olive)]/20 transition-all flex flex-col shadow-sm"
+                className="py-4 first:pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <div className="relative aspect-[4/5] w-full rounded-sm overflow-hidden bg-stone-50 border border-stone-100 mb-4">
-                  <img
-                    src={itemImage}
-                    className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    alt={item.productname || "item"}
-                  />
-                  <div className="absolute top-3 right-3 z-10">
-                    <button
-                      onClick={() =>
-                        item.productid && handleToggleFavorite(item.productid)
-                      }
-                      className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-red-500 hover:bg-red-50 hover:scale-110 transition-all shadow-sm cursor-pointer border-0"
-                    >
-                      <Heart className="w-4 h-4 fill-current" />
-                    </button>
+                <div className="flex items-center gap-4 min-w-0 flex-1">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-stone-50 border border-stone-200/70 shrink-0">
+                    <img
+                      src={itemImage}
+                      className="h-full w-full object-cover"
+                      alt={item.productname || "item"}
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <h3 className="text-sm sm:text-base font-bold text-[#1C2520] truncate">
+                      {item.productname}
+                    </h3>
+                    <p className="text-sm font-bold text-[var(--olive)] tabular-nums">
+                      ₹{item.sellingprice || item.price}
+                    </p>
                   </div>
                 </div>
-                <div className="flex-1 flex flex-col">
-                  <h3 className="text-sm font-bold text-gray-900 group-hover:text-[var(--olive)] transition-colors line-clamp-1 mb-1">
-                    {item.productname}
-                  </h3>
-                  <p className="text-xs text-gray-500 line-clamp-1 mb-3">
-                    Premium handcrafted tradition
-                  </p>
-                  <div className="mt-auto flex items-center justify-between">
-                    <div>
-                      <span className="text-lg font-bold text-[var(--olive)]">
-                        ₹{item.sellingprice || item.price}
-                      </span>
-                    </div>
-                    <button
-                      disabled={addingToCartId === item.productid}
-                      onClick={() =>
-                        item.productid &&
-                        handleAddToCart(item.productid, "product")
-                      }
-                      className="w-9 h-9 rounded-full border border-black/5 bg-white flex items-center justify-center text-gray-500 hover:text-[var(--olive)] hover:border-[var(--olive)]/30 hover:shadow-md transition-all cursor-pointer disabled:opacity-50"
-                    >
-                      <ShoppingCart className="w-4 h-4" />
-                    </button>
-                  </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    disabled={addingToCartId === item.productid}
+                    onClick={() =>
+                      item.productid &&
+                      handleAddToCart(item.productid, "product")
+                    }
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--olive)] hover:bg-[var(--olive-dark)] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <ShoppingCart className="w-3.5 h-3.5" />
+                    <span>Add to Cart</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      item.productid && handleToggleFavorite(item.productid)
+                    }
+                    aria-label="Remove from wishlist"
+                    className="w-9 h-9 rounded-lg border border-stone-200 hover:border-red-300 hover:bg-red-50 flex items-center justify-center text-red-500 transition-colors cursor-pointer"
+                  >
+                    <Heart className="w-4 h-4 fill-current" />
+                  </button>
                 </div>
               </div>
             );
@@ -964,27 +995,36 @@ export default function ProfilePage() {
 
   const renderOrders = () => {
     return (
-      <div className="animate-fade-in-up">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">
-            {t.my_account.order_history}
-          </h2>
-          <div className="flex bg-stone-100 p-1 rounded-xl w-full sm:w-auto">
+      <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-200/80 mb-6">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#1C2520]">
+              {t.my_account.order_history}
+            </h2>
+            <p className="text-xs text-stone-500 mt-1">
+              Track your current orders and review past purchases.
+            </p>
+          </div>
+          <div className="flex bg-[#F5F7FA] border border-stone-200/80 p-1 rounded-lg w-full sm:w-auto">
             <button
+              type="button"
               onClick={() => setOrderHistoryTab("normal")}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-black tracking-widest uppercase transition-all ${orderHistoryTab === "normal"
-                ? "bg-white text-[var(--olive)] shadow-sm"
-                : "text-stone-500 hover:text-stone-700"
-                }`}
+              className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                orderHistoryTab === "normal"
+                  ? "bg-white text-[var(--olive-dark)] shadow-2xs"
+                  : "text-stone-500 hover:text-stone-900"
+              }`}
             >
               Normal Orders
             </button>
             <button
+              type="button"
               onClick={() => setOrderHistoryTab("monthly")}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-black tracking-widest uppercase transition-all ${orderHistoryTab === "monthly"
-                ? "bg-white text-[var(--olive)] shadow-sm"
-                : "text-stone-500 hover:text-stone-700"
-                }`}
+              className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                orderHistoryTab === "monthly"
+                  ? "bg-white text-[var(--olive-dark)] shadow-2xs"
+                  : "text-stone-500 hover:text-stone-900"
+              }`}
             >
               Monthly Orders
             </button>
@@ -994,124 +1034,103 @@ export default function ProfilePage() {
         {orderHistoryTab === "normal" ? (
           isOrdersLoading ? (
             <div className="flex flex-col items-center justify-center py-20 space-y-4">
-              <div className="w-10 h-10 border-4 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
+              <div className="w-9 h-9 border-3 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
               <p className="text-stone-400 text-sm font-medium">
                 Loading orders...
               </p>
             </div>
           ) : orders.length === 0 ? (
-            <div className="bg-white rounded-md p-12 text-center border border-gray-200 shadow-sm flex flex-col items-center justify-center min-h-[40vh]">
-              <div className="w-16 h-16 bg-stone-50 rounded-sm flex items-center justify-center mb-6 border border-stone-200">
-                <Package className="w-8 h-8 text-stone-300" strokeWidth={1.5} />
-              </div>
-
-              <h3 className="text-xl font-bold text-gray-900 mb-2 tracking-tight">
+            <div className="bg-[#F5F7FA] rounded-xl p-12 text-center border border-dashed border-stone-300 flex flex-col items-center justify-center">
+              <Package className="w-8 h-8 text-stone-400 mb-3" strokeWidth={1.5} />
+              <h3 className="text-base font-bold text-[#1C2520] mb-1">
                 No orders found
               </h3>
-              <p className="text-gray-500 mb-8 font-medium text-sm max-w-xs mx-auto leading-relaxed">
-                Looks like you haven't placed any orders yet. Discover our
+              <p className="text-stone-500 mb-6 text-xs max-w-xs leading-relaxed">
+                Looks like you haven&apos;t placed any orders yet. Discover our
                 premium collection.
               </p>
-
               <Link
                 href="/shop"
-                className="flex items-center justify-center gap-2 px-6 py-2.5 bg-stone-900 hover:bg-stone-800 text-white rounded-sm font-bold text-[11px] uppercase tracking-widest transition-colors w-fit mx-auto"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--olive)] hover:bg-[var(--olive-dark)] text-white rounded-lg font-semibold text-xs transition-colors"
               >
-                Explore Shop
+                <span>Explore Shop</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="divide-y divide-stone-200/80">
               {orders.map((order, index) => {
+                const hasItems = order.items && order.items.length > 0;
+                const itemName = hasItems
+                  ? order.items![0].productname || order.items![0].giftpackname
+                  : `Order TRA-QP${order.orderid}0`;
+                const totalPaid =
+                  Number(order.totalamount) + Number(order?.shippingamount || 0);
+
                 return (
                   <Link
                     key={order.orderid || index}
                     href={`/order-detail?id=${order.orderid}`}
-                    className="group flex items-center gap-4 p-4 rounded-[20px] bg-white border border-black/5 hover:border-[var(--olive)]/20 hover:shadow-[0_10px_30px_rgba(0,0,0,0.06)] transition-all shadow-sm"
+                    className="group py-4 first:pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F5F7FA]/70 px-3 -mx-3 rounded-xl transition-colors"
                   >
-                    {(() => {
-                      const hasItems = order.items && order.items.length > 0;
-                      const itemName = hasItems
-                        ? order.items![0].productname ||
-                        order.items![0].giftpackname
-                        : `Order TRA-QP${order.orderid}0`;
-
-                      return (
-                        <>
-                          <div className="relative flex -space-x-3 w-20 shrink-0">
-                            {hasItems ? (
-                              order.items?.slice(0, 3).map((item, i) => (
-                                <div
-                                  key={i}
-                                  className="relative w-12 h-12 rounded-sm border border-stone-200 overflow-hidden bg-stone-50 z-10 hover:z-20 transition-all hover:scale-105"
-                                >
-                                  <img
-                                    src={
-                                      item.productimage?.startsWith("http")
-                                        ? item.productimage
-                                        : `${IMAGE_URL || ""}${item.productimage || item.giftpackimage}`
-                                    }
-                                    alt={
-                                      item.productname ||
-                                      item.giftpackname ||
-                                      "Product"
-                                    }
-                                    className="w-full h-full object-cover mix-blend-multiply"
-                                  />
-                                </div>
-                              ))
-                            ) : (
-                              <div className="w-12 h-12 rounded-sm border border-stone-200 bg-stone-50 flex items-center justify-center">
-                                <Package className="w-5 h-5 text-stone-300" />
-                              </div>
-                            )}
-                            {hasItems && order.items!.length > 3 && (
-                              <div className="relative w-12 h-12 rounded-sm border border-stone-200 bg-stone-100 flex items-center justify-center z-0 text-[10px] font-bold text-stone-600">
-                                +{order.items!.length - 3}
-                              </div>
-                            )}
-                          </div>
-                          <div className="flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
-                            <div>
-                              <div className="flex justify-between items-start gap-3 mb-1">
-                                <h4
-                                  className="text-[13px] font-bold text-gray-900 truncate group-hover:text-[var(--olive)] transition-colors"
-                                  title={itemName}
-                                >
-                                  ORD : TRA-QP{order.orderid}0
-                                </h4>
-
-                                <p className="text-[13px] font-black text-[var(--olive)] whitespace-nowrap">
-                                  ₹{Number(order.totalamount) + Number(order?.shippingamount || 0)}
-                                </p>
-                              </div>
-                              <h4
-                                className="text-[13px] font-semibold text-gray-900 truncate group-hover:text-[var(--olive)] transition-colors"
-                                title={itemName}
-                              >
-                                {itemName}
-                              </h4>
-                              <p className="text-[11px] text-gray-500 font-medium truncate mb-2.5 capitalize">
-                                {order.ordertype || "Normal"}
-                              </p>
+                    <div className="flex items-center gap-4 min-w-0 flex-1">
+                      <div className="relative flex -space-x-3 w-16 shrink-0">
+                        {hasItems ? (
+                          order.items?.slice(0, 2).map((item, i) => (
+                            <div
+                              key={i}
+                              className="relative w-12 h-12 rounded-lg border border-stone-200 overflow-hidden bg-stone-50"
+                            >
+                              <img
+                                src={
+                                  item.productimage?.startsWith("http")
+                                    ? item.productimage
+                                    : `${IMAGE_URL || ""}${item.productimage || item.giftpackimage}`
+                                }
+                                alt={
+                                  item.productname ||
+                                  item.giftpackname ||
+                                  "Product"
+                                }
+                                className="w-full h-full object-cover"
+                              />
                             </div>
-                            <div className="flex items-center justify-between">
-                              <div
-                                className={`inline-flex items-center px-2 py-1 rounded-md border ${getStatusStyles(order.orderstatus)}`}
-                              >
-                                <span className="text-[9px] font-bold tracking-widest uppercase">
-                                  {order.orderstatus}
-                                </span>
-                              </div>
-                              <span className="text-[10px] font-bold text-gray-500 group-hover:text-gray-900 transition-colors uppercase tracking-widest flex items-center gap-0.5">
-                                Details <ChevronRight className="w-3 h-3" />
-                              </span>
-                            </div>
+                          ))
+                        ) : (
+                          <div className="w-12 h-12 rounded-lg border border-stone-200 bg-stone-50 flex items-center justify-center">
+                            <Package className="w-5 h-5 text-stone-300" />
                           </div>
-                        </>
-                      );
-                    })()}
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-bold text-[#1C2520]">
+                            TRA-QP{order.orderid}0
+                          </span>
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${getStatusStyles(order.orderstatus)}`}
+                          >
+                            {order.orderstatus}
+                          </span>
+                        </div>
+                        <p className="text-sm font-semibold text-stone-800 truncate group-hover:text-[var(--olive)] transition-colors">
+                          {itemName}
+                        </p>
+                        <p className="text-xs text-stone-500 capitalize">
+                          {order.ordertype || "Normal"} Order
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">
+                      <span className="text-sm font-bold text-[#1C2520] tabular-nums">
+                        ₹{totalPaid.toLocaleString("en-IN")}
+                      </span>
+                      <span className="text-xs font-semibold text-stone-500 group-hover:text-[var(--olive)] inline-flex items-center gap-0.5">
+                        Details <ChevronRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
                   </Link>
                 );
               })}
@@ -1119,106 +1138,92 @@ export default function ProfilePage() {
           )
         ) : isOrdersLoading ? (
           <div className="flex flex-col items-center justify-center py-20 space-y-4">
-            <div className="w-10 h-10 border-4 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
+            <div className="w-9 h-9 border-3 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
             <p className="text-stone-400 text-sm font-medium">
               Loading monthly orders...
             </p>
           </div>
         ) : monthlyOrders.length === 0 ? (
-          <div className="bg-white rounded-md p-12 text-center border border-gray-200 shadow-sm flex flex-col items-center justify-center min-h-[40vh]">
-            <div className="w-16 h-16 bg-stone-50 rounded-sm flex items-center justify-center mb-6 border border-stone-200">
-              <Package className="w-8 h-8 text-stone-300" strokeWidth={1.5} />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2">
+          <div className="bg-[#F5F7FA] rounded-xl p-12 text-center border border-dashed border-stone-300 flex flex-col items-center justify-center">
+            <Package className="w-8 h-8 text-stone-400 mb-3" strokeWidth={1.5} />
+            <h3 className="text-base font-bold text-[#1C2520] mb-1">
               No monthly orders found
             </h3>
-            <p className="text-gray-500 mb-8 font-medium text-sm max-w-xs mx-auto">
-              Looks like you haven't placed any monthly orders yet.
+            <p className="text-stone-500 text-xs max-w-xs">
+              Looks like you haven&apos;t placed any monthly orders yet.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="divide-y divide-stone-200/80">
             {monthlyOrders.map((order, index) => {
+              const orderAny = order as any;
+              const hasItems = orderAny.items && orderAny.items.length > 0;
+              const itemName = hasItems
+                ? orderAny.items[0].productname
+                : `Monthly Order TRA-QP${order.orderid}0`;
+              const totalPaid =
+                Number(order.totalamount) + Number(order.shippingamount || 0);
+
               return (
                 <Link
                   key={order.orderid || index}
                   href={`/order-detail?id=${order.orderid}`}
-                  className="group flex items-center gap-4 p-4 rounded-md bg-white border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all"
+                  className="group py-4 first:pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F5F7FA]/70 px-3 -mx-3 rounded-xl transition-colors"
                 >
-                  {(() => {
-                    const orderAny = order as any;
-                    const hasItems =
-                      orderAny.items && orderAny.items.length > 0;
-                    const itemName = hasItems
-                      ? orderAny.items[0].productname
-                      : `Monthly Order TRA-QP${order.orderid}0`;
+                  <div className="flex items-center gap-4 min-w-0 flex-1">
+                    <div className="relative flex -space-x-3 w-16 shrink-0">
+                      {hasItems ? (
+                        orderAny.items.slice(0, 2).map((item: any, i: number) => (
+                          <div
+                            key={i}
+                            className="relative w-12 h-12 rounded-lg border border-stone-200 overflow-hidden bg-stone-50"
+                          >
+                            <img
+                              src={
+                                item.productimage?.startsWith("http")
+                                  ? item.productimage
+                                  : `${IMAGE_URL || ""}${item.productimage}`
+                              }
+                              alt={item.productname || "Product"}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        ))
+                      ) : (
+                        <div className="w-12 h-12 rounded-lg border border-stone-200 bg-stone-50 flex items-center justify-center">
+                          <Package className="w-5 h-5 text-stone-300" />
+                        </div>
+                      )}
+                    </div>
 
-                    return (
-                      <>
-                        <div className="relative flex -space-x-3 w-20 shrink-0">
-                          {hasItems ? (
-                            orderAny.items
-                              .slice(0, 3)
-                              .map((item: any, i: number) => (
-                                <div
-                                  key={i}
-                                  className="relative w-12 h-12 rounded-sm border border-stone-200 overflow-hidden bg-stone-50 z-10 hover:z-20 transition-all hover:scale-105"
-                                >
-                                  <img
-                                    src={
-                                      item.productimage?.startsWith("http")
-                                        ? item.productimage
-                                        : `${IMAGE_URL || ""}${item.productimage}`
-                                    }
-                                    alt={item.productname || "Product"}
-                                    className="w-full h-full object-cover mix-blend-multiply"
-                                  />
-                                </div>
-                              ))
-                          ) : (
-                            <div className="w-12 h-12 rounded-sm border border-stone-200 bg-stone-50 flex items-center justify-center">
-                              <Package className="w-5 h-5 text-stone-300" />
-                            </div>
-                          )}
-                          {hasItems && orderAny.items.length > 3 && (
-                            <div className="relative w-12 h-12 rounded-sm border border-stone-200 bg-stone-100 flex items-center justify-center z-0 text-[10px] font-bold text-stone-600">
-                              +{orderAny.items.length - 3}
-                            </div>
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
-                          <div>
-                            <div className="flex justify-between items-start gap-3 mb-1">
-                              <h4
-                                className="text-[13px] font-bold text-gray-900 truncate group-hover:text-[var(--olive)] transition-colors"
-                                title={itemName}
-                              >
-                                {itemName}
-                              </h4>
-                              <p className="text-[13px] font-black text-[var(--olive)] whitespace-nowrap">
-                                ₹{Number(order.totalamount) + Number(order.shippingamount || 0)}
-                              </p>
-                            </div>
-                            <p className="text-[11px] text-gray-500 font-medium truncate mb-2.5 capitalize">
-                              {order.ordertype || "Monthly"} • Order TRA-QP{order.orderid}0
-                            </p>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <div
-                              className={`inline-flex items-center px-2 py-1 rounded-md border ${getStatusStyles(order.orderstatus)}`}
-                            >
-                              <span className="text-[9px] font-bold tracking-widest uppercase">
-                                {order.orderstatus}
-                              </span>
-                            </div>
-                            <span className="text-[10px] font-bold text-gray-500 group-hover:text-gray-900 transition-colors uppercase tracking-widest flex items-center gap-0.5">
-                              Details <ChevronRight className="w-3 h-3" />
-                            </span>
-                          </div>
-                        </div>
-                      </>
-                    );
-                  })()}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-[#1C2520]">
+                          TRA-QP{order.orderid}0
+                        </span>
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${getStatusStyles(order.orderstatus)}`}
+                        >
+                          {order.orderstatus}
+                        </span>
+                      </div>
+                      <p className="text-sm font-semibold text-stone-800 truncate group-hover:text-[var(--olive)] transition-colors">
+                        {itemName}
+                      </p>
+                      <p className="text-xs text-stone-500 capitalize">
+                        {order.ordertype || "Monthly"} Order
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">
+                    <span className="text-sm font-bold text-[#1C2520] tabular-nums">
+                      ₹{totalPaid.toLocaleString("en-IN")}
+                    </span>
+                    <span className="text-xs font-semibold text-stone-500 group-hover:text-[var(--olive)] inline-flex items-center gap-0.5">
+                      Details <ChevronRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
                 </Link>
               );
             })}
@@ -1229,38 +1234,35 @@ export default function ProfilePage() {
   };
 
   const renderMonthlyOrders = () => (
-    <div className="animate-fade-in-up">
-      <div className="flex items-center justify-between mb-8">
-        <h2 className="text-2xl font-black text-stone-900 tracking-tight">
+    <div>
+      <div className="flex items-center justify-between pb-5 border-b border-stone-200/80 mb-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1C2520]">
           Monthly Orders
         </h2>
-        <span className="px-3 py-1 bg-stone-100 text-stone-600 rounded-lg text-xs font-bold tracking-widest uppercase">
+        <span className="px-2.5 py-1 bg-[#F5F7FA] border border-stone-200 text-stone-600 rounded-md text-xs font-semibold">
           {monthlyOrders.length} Orders
         </span>
       </div>
 
       {isOrdersLoading ? (
         <div className="flex flex-col items-center justify-center py-20 space-y-4">
-          <div className="w-10 h-10 border-4 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
+          <div className="w-9 h-9 border-3 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
           <p className="text-stone-400 text-sm font-medium">
             Loading monthly orders...
           </p>
         </div>
       ) : monthlyOrders.length === 0 ? (
-        <div className="bg-[#faf9f6] rounded-[2rem] p-12 text-center border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.02)] relative overflow-hidden flex flex-col items-center justify-center min-h-[40vh]">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[var(--olive)]/5 rounded-full blur-3xl -z-10" />
-          <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mb-6 border border-gray-100 shadow-sm relative group">
-            <Package className="w-8 h-8 text-stone-300" strokeWidth={1.5} />
-          </div>
-          <h3 className="text-xl font-bold text-gray-900 mb-2">
+        <div className="bg-[#F5F7FA] rounded-xl p-12 text-center border border-dashed border-stone-300">
+          <Package className="w-8 h-8 text-stone-400 mx-auto mb-3" strokeWidth={1.5} />
+          <h3 className="text-base font-bold text-[#1C2520] mb-1">
             No monthly orders found
           </h3>
-          <p className="text-gray-500 mb-8 font-medium text-sm max-w-xs mx-auto">
-            Looks like you haven't placed any monthly orders yet.
+          <p className="text-stone-500 text-xs max-w-xs mx-auto">
+            Looks like you haven&apos;t placed any monthly orders yet.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="divide-y divide-stone-200/80">
           {monthlyOrders.map((order, index) => {
             const isDelivered =
               order.orderstatus?.toLowerCase() === "delivered";
@@ -1268,67 +1270,51 @@ export default function ProfilePage() {
               <Link
                 key={order.orderid || index}
                 href={`/order-detail?id=${order.orderid}`}
-                className="group relative bg-white rounded-2xl p-4 border border-stone-200 hover:border-[var(--olive)]/30 hover:shadow-[0_8px_20px_rgb(0,0,0,0.04)] transition-all duration-300 flex flex-col overflow-hidden"
+                className="group py-4 first:pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F5F7FA]/70 px-3 -mx-3 rounded-xl transition-colors"
               >
-                {/* Decorative background accent */}
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[var(--olive)]/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-[var(--olive)]/10 transition-colors pointer-events-none" />
-
-                <div className="relative z-10 flex flex-col h-full">
-                  {/* Order Header */}
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <div className="inline-flex items-center gap-1.5 px-2 py-1 bg-stone-50 rounded-md border border-stone-100 mb-2">
-                        <Calendar className="w-3 h-3 text-[var(--olive)]" />
-                        <span className="text-[9px] font-black uppercase tracking-widest text-stone-500">
-                          {order.orderdate}
-                        </span>
-                      </div>
-                      <h4 className="text-base font-black text-stone-900 group-hover:text-[var(--olive)] transition-colors">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center border shrink-0 ${
+                      isDelivered
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                        : "bg-amber-50 border-amber-200 text-amber-700"
+                    }`}
+                  >
+                    {isDelivered ? (
+                      <Check className="w-4 h-4" />
+                    ) : (
+                      <Package className="w-4 h-4" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-sm font-bold text-[#1C2520] group-hover:text-[var(--olive)]">
                         Order TRA-QP{order.orderid}0
-                      </h4>
-                    </div>
-                    <div
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center border shadow-sm ${isDelivered ? "bg-emerald-50 border-emerald-100 text-emerald-600" : "bg-amber-50 border-amber-100 text-amber-600"}`}
-                    >
-                      {isDelivered ? (
-                        <Check className="w-4 h-4" />
-                      ) : (
-                        <Package className="w-4 h-4" />
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Order Price & Status */}
-                  <div className="mt-auto pt-4 border-t border-dashed border-stone-200">
-                    <div className="flex items-end justify-between">
-                      <div>
-                        <p className="text-[9px] font-bold text-stone-400 uppercase tracking-widest mb-1">
-                          Total Amount
-                        </p>
-                        <p className="text-xl font-black text-stone-900">
-                          ₹{Number(order.totalamount) + Number(order.shippingamount || 0)}
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-end gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[9px] font-black text-stone-400 group-hover:text-[var(--olive)] transition-colors uppercase tracking-widest">
-                            Details
-                          </span>
-                          <div className="w-5 h-5 rounded-full bg-stone-50 group-hover:bg-[var(--olive)]/10 flex items-center justify-center transition-colors">
-                            <ChevronRight className="w-3 h-3 text-stone-400 group-hover:text-[var(--olive)]" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-3 flex items-center gap-2">
-                      <div
-                        className={`px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest border ${getStatusStyles(order.orderstatus)}`}
+                      </span>
+                      <span
+                        className={`px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wider ${getStatusStyles(order.orderstatus)}`}
                       >
-                        {order.orderstatus ? order.orderstatus.replace(/_/g, ' ') : "Pending"}
-                      </div>
+                        {order.orderstatus
+                          ? order.orderstatus.replace(/_/g, " ")
+                          : "Pending"}
+                      </span>
                     </div>
+                    <p className="text-xs text-stone-500 mt-0.5 flex items-center gap-1">
+                      <Calendar className="w-3 h-3" /> {order.orderdate}
+                    </p>
                   </div>
+                </div>
+                <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">
+                  <span className="text-sm font-bold text-[#1C2520] tabular-nums">
+                    ₹
+                    {(
+                      Number(order.totalamount) +
+                      Number(order.shippingamount || 0)
+                    ).toLocaleString("en-IN")}
+                  </span>
+                  <span className="text-xs font-semibold text-stone-500 group-hover:text-[var(--olive)] inline-flex items-center gap-0.5">
+                    Details <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </Link>
             );
@@ -1338,80 +1324,12 @@ export default function ProfilePage() {
     </div>
   );
 
-  const renderSubscriptionManagement = () => (
-    <div className="animate-fade-in-up">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">
-        {t.my_account.subscriptions}
-      </h2>
-      <div className="p-5 rounded-[1.5rem] bg-white border border-stone-100 shadow-sm relative overflow-hidden group">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[var(--olive)]/10 text-[var(--olive)] text-[8px] font-black uppercase tracking-wider">
-              <Zap className="w-2.5 h-2.5 fill-current" /> Active Plan
-            </div>
-            <h3 className="text-lg font-bold text-gray-900">
-              Premium Health Plan
-            </h3>
-            <div className="flex items-baseline gap-1">
-              <span className="text-xl font-black text-[var(--olive)]">
-                ₹4,999
-              </span>
-              <span className="text-[9px] text-gray-400 font-bold uppercase">
-                / mo
-              </span>
-            </div>
-          </div>
-          <div className="flex gap-2 w-full sm:w-auto">
-            <button className="flex-1 sm:px-4 py-2 rounded-xl bg-[var(--olive)] text-white font-bold text-[9px] uppercase tracking-widest shadow-sm hover:shadow-md transition-all">
-              BILLING
-            </button>
-            <button className="flex-1 sm:px-4 py-2 rounded-xl bg-stone-50 text-gray-400 font-bold text-[9px] uppercase tracking-widest hover:bg-red-50 hover:text-red-500 transition-all">
-              CANCEL
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
-  const renderReferrals = () => (
-    <div className="animate-fade-in-up">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">
-        {t.my_account.referral_rewards}
-      </h2>
-      <div className="p-5 rounded-[1.5rem] bg-indigo-50/50 border border-indigo-100 flex items-center gap-5">
-        <div className="w-16 h-16 rounded-xl bg-white shadow-sm flex items-center justify-center text-indigo-600 shrink-0">
-          <Users className="w-8 h-8" />
-        </div>
-        <div className="flex-1 space-y-2">
-          <h3 className="text-base font-bold text-gray-900">
-            {t.my_account.invite_earn}
-          </h3>
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-black text-indigo-600 bg-white px-2 py-1 rounded-lg border border-indigo-100 tracking-wider">
-              TRAD-REF-2026
-            </span>
-            <button className="text-[9px] font-black text-gray-400 hover:text-indigo-600 uppercase tracking-widest transition-colors">
-              Copy Link
-            </button>
-          </div>
-        </div>
-        <div className="hidden sm:block text-right">
-          <p className="text-[8px] font-black text-gray-400 uppercase tracking-widest">
-            Earned
-          </p>
-          <p className="text-lg font-black text-indigo-600">₹6,000</p>
-        </div>
-      </div>
-    </div>
-  );
-
   const renderWallet = () => {
     if (isWalletLoading) {
       return (
-        <div className="flex flex-col py-20 items-center justify-center space-y-4 animate-fade-in">
-          <div className="w-10 h-10 border-4 border-gray-800 border-t-transparent rounded-full animate-spin" />
-          <p className="text-gray-400 text-sm font-medium">
+        <div className="flex flex-col py-20 items-center justify-center space-y-4">
+          <div className="w-9 h-9 border-3 border-[var(--olive)] border-t-transparent rounded-full animate-spin" />
+          <p className="text-stone-400 text-sm font-medium">
             Loading reward points...
           </p>
         </div>
@@ -1419,110 +1337,77 @@ export default function ProfilePage() {
     }
 
     return (
-      <div className="animate-fade-in-up">
-        <div className="flex items-center justify-between mb-8">
+      <div>
+        <div className="pb-5 border-b border-stone-200/80 mb-6 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#1C2520]">
               {t.my_account.wallet_coupons || "Reward Points"}
             </h2>
-            <p className="text-sm text-gray-500 mt-1">
-              Manage your loyalty points and rewards
+            <p className="text-xs text-stone-500 mt-1">
+              Manage your loyalty balance and points activity.
             </p>
           </div>
-          <button className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-gray-900 transition-colors">
-            History <ChevronRight className="w-4 h-4" />
-          </button>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            Active
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Corporate Points Card */}
-          <div className="lg:col-span-2 relative p-8 rounded-xl bg-white border border-gray-200 shadow-sm flex flex-col justify-between">
-            <div className="flex justify-between items-start mb-12">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded bg-gray-50 border border-gray-100 flex items-center justify-center">
-                  <Wallet className="w-5 h-5 text-gray-700" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-gray-900">
-                    Total Balance
-                  </h3>
-                  <p className="text-[10px] uppercase tracking-widest text-gray-400 font-semibold mt-0.5">
-                    Tradizions Corporate
-                  </p>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="md:col-span-7 p-6 rounded-xl bg-[#F5F7FA] border border-stone-200/80 flex flex-col justify-between">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-lg bg-white border border-stone-200 flex items-center justify-center">
+                <Wallet className="w-5 h-5 text-[var(--olive)]" />
               </div>
-              <div className="flex items-center gap-2 px-3 py-1 rounded bg-green-50 border border-green-100 text-green-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                <span className="text-[10px] font-bold uppercase tracking-widest">
-                  Active
-                </span>
+              <div>
+                <p className="text-xs font-bold text-[#1C2520]">Total Balance</p>
+                <p className="text-[11px] text-stone-500">Tradizions Rewards</p>
               </div>
             </div>
 
-            <div>
-              <div className="flex items-end gap-3 mb-6">
-                <h3 className="text-5xl font-black tracking-tight text-gray-900 leading-none">
-                  {walletPoints.toLocaleString()}
-                </h3>
-                <span className="text-sm font-bold text-gray-400 tracking-widest uppercase mb-1">
-                  PTS
-                </span>
-              </div>
+            <div className="flex items-baseline gap-2 mb-6">
+              <span className="text-4xl font-bold text-[#1C2520] tabular-nums">
+                {walletPoints.toLocaleString()}
+              </span>
+              <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">
+                PTS
+              </span>
+            </div>
 
-              <div className="flex gap-3">
-                <button className="px-6 py-3 rounded bg-[var(--orange)] hover:bg-[var(--orange)/80] text-white text-[11px] font-bold tracking-widest uppercase transition-colors shadow-sm">
-                  Redeem Points
-                </button>
-                <button className="px-6 py-3 rounded bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-[11px] font-bold tracking-widest uppercase transition-colors">
-                  View Statements
-                </button>
-              </div>
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                className="px-4 py-2 rounded-lg bg-[var(--olive)] hover:bg-[var(--olive-dark)] text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Redeem Points
+              </button>
+              <button
+                type="button"
+                className="px-4 py-2 rounded-lg bg-white border border-stone-200 hover:border-stone-300 text-stone-700 text-xs font-semibold transition-colors cursor-pointer"
+              >
+                View Statements
+              </button>
             </div>
           </div>
 
-          {/* Side Stats Card */}
-          <div className="relative p-6 rounded-xl bg-gray-50 border border-gray-200 flex flex-col justify-between gap-6">
-            <div>
-              <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">
-                Quick Stats
-              </h4>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center pb-4 border-b border-gray-200">
-                  <span className="text-sm text-gray-600 font-medium">
-                    Earned this month
-                  </span>
-                  <span className="text-sm font-bold text-gray-900">
-                    +450 PTS
-                  </span>
-                </div>
-                <div className="flex justify-between items-center pb-4 border-b border-gray-200">
-                  <span className="text-sm text-gray-600 font-medium">
-                    Redeemed
-                  </span>
-                  <span className="text-sm font-bold text-gray-900">
-                    -120 PTS
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 font-medium">
-                    Tier Status
-                  </span>
-                  <span className="text-xs font-bold text-[var(--olive)] uppercase tracking-widest bg-[var(--olive)]/10 px-2 py-1 rounded">
-                    Silver
-                  </span>
-                </div>
+          <div className="md:col-span-5 p-6 rounded-xl border border-stone-200/80 bg-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-4">
+              Quick Stats
+            </h3>
+            <div className="divide-y divide-stone-200/80 text-xs sm:text-[13px]">
+              <div className="py-3 first:pt-0 flex justify-between">
+                <span className="text-stone-500">Earned this month</span>
+                <span className="font-bold text-[#1C2520]">+450 PTS</span>
               </div>
-            </div>
-
-            <div className="p-4 rounded border border-gray-200 bg-white shadow-sm flex items-start gap-3">
-              <Zap className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
-              <div>
-                <p className="text-xs font-bold text-gray-900 mb-1">
-                  Earn 2x Points
-                </p>
-                <p className="text-[10px] text-gray-500 leading-relaxed">
-                  Upgrade to Gold Tier by spending ₹5,000 more this year.
-                </p>
+              <div className="py-3 flex justify-between">
+                <span className="text-stone-500">Redeemed</span>
+                <span className="font-bold text-[#1C2520]">-120 PTS</span>
+              </div>
+              <div className="py-3 last:pb-0 flex justify-between items-center">
+                <span className="text-stone-500">Tier Status</span>
+                <span className="text-[11px] font-bold text-[var(--olive-dark)] bg-[var(--olive)]/10 px-2.5 py-0.5 rounded-md">
+                  Silver
+                </span>
               </div>
             </div>
           </div>
@@ -1532,106 +1417,123 @@ export default function ProfilePage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[var(--olive)]/5 via-[#f7f6f3] to-[var(--orange)]/5 py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-8">
-        {/* Left Sidebar Menu */}
-        <div className="w-full md:w-72 shrink-0 space-y-5">
-          {/* Avatar / User Card */}
-          <div className="relative p-6 bg-gradient-to-br from-[var(--olive)] to-[var(--olive-dark)] rounded-[32px] shadow-[0_20px_50px_rgba(22,163,74,0.2)] flex flex-col items-center text-center overflow-hidden">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-            <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center border-2 border-white/30 mb-4 shadow-lg">
-              <User className="w-9 h-9" />
-            </div>
-            <h2 className="text-base font-extrabold text-white tracking-tight">
-              {username || "Tradizions User"}
-            </h2>
-            <p className="text-xs text-white/70 mt-1 font-medium">
-              {email || ""}
-            </p>
-            <span className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white/90 text-[9px] font-bold tracking-widest uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-300 animate-pulse" />{" "}
-              Active Member
+    <main className="min-h-screen bg-[#F5F7FA] py-8 md:py-10 pb-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Clean Breadcrumb + Page Title (Reference Style) */}
+        <div className="mb-7">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-stone-400">
+            <Link href="/" className="hover:text-stone-700 transition-colors">
+              {t.home || "Home"}
+            </Link>
+            <span>/</span>
+            <span className="text-[var(--olive)] font-semibold">
+              {t.myAccount || "My Account"}
             </span>
           </div>
-
-          {/* Nav Menu */}
-          <nav className="flex flex-col gap-1 bg-white/80 backdrop-blur-xl rounded-[32px] border border-black/5 shadow-[0_15px_40px_rgba(0,0,0,0.05)] p-3">
-            {[
-              { id: "profile", icon: User, label: t.my_account.edit_profile },
-              {
-                id: "orders",
-                icon: Package,
-                label: t.my_account.order_history,
-              },
-              // {
-              //   id: "subscriptions",
-              //   icon: Zap,
-              //   label: t.my_account.subscriptions,
-              // },
-              { id: "wishlist", icon: Heart, label: t.my_account.wishlist },
-              // { id: "referrals", icon: Users, label: t.my_account.refer_earn },
-              {
-                id: "wallet",
-                icon: Wallet,
-                label: t.my_account.wallet_coupons,
-              },
-            ].map(({ id, icon: Icon, label }) => (
-              <button
-                key={id}
-                onClick={() => setActiveTab(id)}
-                className={`flex items-center justify-between px-4 py-3 rounded-2xl transition-all font-semibold text-sm ${activeTab === id
-                  ? "bg-[var(--olive)] text-white shadow-[0_8px_20px_rgba(22,163,74,0.25)]"
-                  : "text-stone-500 hover:bg-stone-50 hover:text-stone-900"
-                  }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Icon className="w-4 h-4" />
-                  {label}
-                </div>
-                {activeTab === id && (
-                  <ChevronRight className="w-4 h-4 opacity-70" />
-                )}
-              </button>
-            ))}
-            <button
-              onClick={() => {
-                setActiveTab("addresses");
-                setAddressView("list");
-              }}
-              className={`flex items-center justify-between px-4 py-3 rounded-2xl transition-all font-semibold text-sm ${activeTab === "addresses"
-                ? "bg-[var(--olive)] text-white shadow-[0_8px_20px_rgba(22,163,74,0.25)]"
-                : "text-stone-500 hover:bg-stone-50 hover:text-stone-900"
-                }`}
-            >
-              <div className="flex items-center gap-3">
-                <MapPin className="w-4 h-4" />
-                {t.my_account.saved_addresses}
-              </div>
-              {activeTab === "addresses" && (
-                <ChevronRight className="w-4 h-4 opacity-70" />
-              )}
-            </button>
-            <div className="h-px w-full bg-black/5 my-1" />
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all font-semibold text-sm text-red-500 hover:bg-red-50 hover:text-red-600"
-            >
-              <LogOut className="w-4 h-4" /> {t.my_account.logout}
-            </button>
-          </nav>
+          <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] mt-2">
+            {t.myAccount || "My Account"}
+          </h1>
         </div>
 
-        {/* Right Content Area */}
-        <div className="flex-1 bg-white/80 backdrop-blur-xl rounded-[40px] border border-black/5 shadow-[0_20px_60px_rgba(0,0,0,0.06)] p-6 sm:p-8 md:p-10 min-h-[600px]">
-          {activeTab === "profile" && renderProfileForm()}
-          {activeTab === "addresses" && renderAddresses()}
-          {activeTab === "wishlist" && renderWishlist()}
-          {activeTab === "orders" && renderOrders()}
-          {activeTab === "gift-orders" && renderOrders()}
-          {activeTab === "monthly-orders" && renderMonthlyOrders()}
-          {/* {activeTab === "subscriptions" && renderSubscriptionManagement()} */}
-          {/* {activeTab === "referrals" && renderReferrals()} */}
-          {activeTab === "wallet" && renderWallet()}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          {/* Left Navigation Rail (Borderless Clean List) */}
+          <aside className="lg:col-span-3 space-y-1">
+            <div className="px-3 pb-3 mb-2 border-b border-stone-200/80 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-[var(--olive)] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                {(username || "T").charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#1C2520] truncate">
+                  {username || "Tradizions User"}
+                </p>
+                <p className="text-[11px] text-stone-500 truncate">
+                  {email || ""}
+                </p>
+              </div>
+            </div>
+
+            <nav className="flex flex-col gap-0.5">
+              {[
+                { id: "profile", icon: User, label: t.my_account.edit_profile },
+                {
+                  id: "orders",
+                  icon: Package,
+                  label: t.my_account.order_history,
+                },
+                { id: "wishlist", icon: Heart, label: t.my_account.wishlist },
+                {
+                  id: "wallet",
+                  icon: Wallet,
+                  label: t.my_account.wallet_coupons,
+                },
+              ].map(({ id, icon: Icon, label }) => {
+                const isActive = activeTab === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setActiveTab(id)}
+                    className={`flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-white text-[var(--olive-dark)] font-semibold shadow-2xs"
+                        : "text-stone-600 hover:bg-white/60 hover:text-stone-900 font-medium"
+                    }`}
+                  >
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        isActive ? "text-[var(--olive)]" : "text-stone-400"
+                      }`}
+                    />
+                    <span className="truncate">{label}</span>
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("addresses");
+                  setAddressView("list");
+                }}
+                className={`flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm transition-all cursor-pointer ${
+                  activeTab === "addresses"
+                    ? "bg-white text-[var(--olive-dark)] font-semibold shadow-2xs"
+                    : "text-stone-600 hover:bg-white/60 hover:text-stone-900 font-medium"
+                }`}
+              >
+                <MapPin
+                  className={`w-4 h-4 shrink-0 ${
+                    activeTab === "addresses"
+                      ? "text-[var(--olive)]"
+                      : "text-stone-400"
+                  }`}
+                />
+                <span className="truncate">{t.my_account.saved_addresses}</span>
+              </button>
+
+              <div className="h-px w-full bg-stone-200/80 my-2" />
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50/80 transition-colors cursor-pointer"
+              >
+                <LogOut className="w-4 h-4 shrink-0" />
+                <span>{t.my_account.logout}</span>
+              </button>
+            </nav>
+          </aside>
+
+          {/* Right White Content Panel */}
+          <div className="lg:col-span-9 bg-white rounded-2xl border border-stone-200/80 shadow-2xs p-6 sm:p-10 min-h-[540px]">
+            {activeTab === "profile" && renderProfileForm()}
+            {activeTab === "addresses" && renderAddresses()}
+            {activeTab === "wishlist" && renderWishlist()}
+            {activeTab === "orders" && renderOrders()}
+            {activeTab === "gift-orders" && renderOrders()}
+            {activeTab === "monthly-orders" && renderMonthlyOrders()}
+            {activeTab === "wallet" && renderWallet()}
+          </div>
         </div>
       </div>
       <AddressMapSidebar

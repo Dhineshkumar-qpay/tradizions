@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Trash2,
   Plus,
@@ -10,10 +9,8 @@ import {
   AlertCircle,
   X,
   ShoppingBag,
-  ShoppingCart,
   Sparkles,
   Gift,
-  Percent,
   Truck,
   Check,
   Lock,
@@ -331,12 +328,19 @@ export default function CartSidebar() {
 
   const grandTotal = totalAmount;
 
+  const freeShippingThreshold = 999;
+  const remainingForFreeShipping = Math.max(0, freeShippingThreshold - totalAmount);
+  const freeShippingProgress = Math.min(
+    100,
+    Math.round((totalAmount / freeShippingThreshold) * 100),
+  );
+
   return (
     <div>
       {/* Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[80] transition-opacity"
+          className="fixed inset-0 bg-black/45 backdrop-blur-[2px] z-[80] transition-opacity"
           onClick={() => setIsOpen(false)}
         />
       )}
@@ -348,7 +352,7 @@ export default function CartSidebar() {
           onClick={() => setShowMinimumQuantityAlert(false)}
         >
           <div
-            className="w-full max-w-sm rounded-[var(--radius-md)] border border-gray-200 bg-white p-6 shadow-2xl"
+            className="w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl"
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="minimum-quantity-alert-title"
@@ -378,7 +382,7 @@ export default function CartSidebar() {
                 type="button"
                 aria-label="Close alert"
                 onClick={() => setShowMinimumQuantityAlert(false)}
-                className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded border border-gray-200 text-gray-400 transition-colors hover:bg-gray-50 hover:text-gray-900"
+                className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stone-200 text-gray-400 transition-colors hover:bg-stone-50 hover:text-gray-900 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -386,7 +390,7 @@ export default function CartSidebar() {
             <button
               type="button"
               onClick={() => setShowMinimumQuantityAlert(false)}
-              className="btn-standard mt-6 w-full uppercase"
+              className="mt-6 w-full rounded-xl bg-[var(--olive-dark)] py-3 text-xs font-bold uppercase tracking-widest text-white hover:bg-[var(--olive)] transition-colors cursor-pointer"
             >
               Okay
             </button>
@@ -396,58 +400,101 @@ export default function CartSidebar() {
 
       {/* Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-full sm:w-[450px] bg-gray-50 z-[90] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] transform ${isOpen ? "translate-x-0" : "translate-x-full"
-          } flex flex-col border-l border-gray-200`}
+        className={`fixed top-0 right-0 h-full w-full sm:w-[460px] bg-[#FAF8F5] z-[90] shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] transform ${isOpen ? "translate-x-0" : "translate-x-full"
+          } flex flex-col border-l border-stone-200`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-200 bg-white shrink-0 shadow-sm z-10">
-          <div className="flex flex-col">
-            <h2 className="text-xl font-extrabold text-gray-900 tracking-tight uppercase flex items-center gap-2">
-              {t.cart_sidebar?.your_cart || "Your Cart"}
-            </h2>
-            <p className="text-[10px] text-gray-500 font-bold tracking-[0.2em] uppercase mt-1">
-              {cartItems.length} {cartItems.length === 1 ? (t.cart_sidebar?.item || "ITEM") : (t.cart_sidebar?.items_upper || "ITEMS")}{" "}
-              {t.cart_sidebar?.selected || "SELECTED"}
-            </p>
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-stone-200/80 bg-white shrink-0 z-10">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-[var(--olive)]/10 border border-[var(--olive)]/15 text-[var(--olive-dark)] flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-lg sm:text-xl font-bold text-[#1B1917] tracking-tight">
+                  {t.cart_sidebar?.your_cart || "Your Cart"}
+                </h2>
+                <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-[var(--olive-dark)] text-white text-[11px] font-bold">
+                  {cartItems.length}
+                </span>
+              </div>
+              <p className="text-[11px] text-stone-500 font-medium mt-0.5">
+                {cartItems.length}{" "}
+                {cartItems.length === 1
+                  ? t.cart_sidebar?.item || "Item"
+                  : t.cart_sidebar?.items_upper || "Items"}{" "}
+                {t.cart_sidebar?.selected || "Selected"}
+              </p>
+            </div>
           </div>
           <button
+            type="button"
+            aria-label="Close cart"
             onClick={() => setIsOpen(false)}
-            className="w-10 h-10 flex items-center justify-center rounded bg-gray-50 border border-gray-200 text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-xl bg-stone-50 border border-stone-200 text-stone-500 hover:text-[var(--olive-dark)] hover:bg-stone-100 transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
+        {/* Free Shipping Progress Strip */}
+        {cartItems.length > 0 && (
+          <div className="px-5 sm:px-6 py-2.5 bg-[#F4EFE4] border-b border-stone-200/80 shrink-0">
+            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--olive-dark)] mb-1.5">
+              <span className="flex items-center gap-1.5">
+                <Truck className="w-3.5 h-3.5 text-[var(--orange)] shrink-0" />
+                {remainingForFreeShipping <= 0 ? (
+                  <span>You&apos;ve unlocked <strong>FREE Delivery</strong></span>
+                ) : (
+                  <span>
+                    Add <strong>₹{remainingForFreeShipping.toLocaleString("en-IN")}</strong> more for free delivery
+                  </span>
+                )}
+              </span>
+              <span className="text-[10px] font-bold text-[var(--olive)] tabular-nums">
+                {freeShippingProgress}%
+              </span>
+            </div>
+            <div className="h-1.5 w-full rounded-full bg-white overflow-hidden border border-stone-200/60">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[var(--orange)] to-[var(--olive)] transition-all duration-500"
+                style={{ width: `${freeShippingProgress}%` }}
+              />
+            </div>
+          </div>
+        )}
+
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto w-full custom-scrollbar">
-          <div className="p-5 w-full">
+          <div className="p-4 sm:p-5 w-full">
             {isLoading ? (
-              <div className="bg-white rounded-[var(--radius-sm)] border border-gray-200 h-64 flex items-center justify-center shadow-sm">
-                <div className="w-10 h-10 border-4 border-gray-200 border-t-[var(--olive)] rounded-full animate-spin" />
+              <div className="bg-white rounded-2xl border border-stone-200 h-64 flex items-center justify-center shadow-xs">
+                <div className="w-9 h-9 border-[3px] border-stone-200 border-t-[var(--olive)] rounded-full animate-spin" />
               </div>
             ) : cartItems.length === 0 ? (
-              <div className="w-full bg-white border border-gray-200 rounded-[var(--radius-sm)] shadow-sm py-20 flex flex-col items-center justify-center text-center px-8 mt-2">
-                <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-300 mb-6 border border-gray-100">
-                  <ShoppingCart className="w-8 h-8" />
+              <div className="w-full bg-white border border-stone-200/90 rounded-2xl shadow-xs py-16 flex flex-col items-center justify-center text-center px-8 mt-2">
+                <div className="w-16 h-16 bg-[#FAF8F5] rounded-2xl flex items-center justify-center text-[var(--olive)] mb-5 border border-stone-200/80">
+                  <ShoppingBag className="w-7 h-7" />
                 </div>
-                <h3 className="text-xl font-extrabold text-gray-900 uppercase tracking-tight mb-2">
+                <h3 className="text-lg font-bold text-[#1B1917] tracking-tight mb-2">
                   {t.cart_sidebar?.cart_empty || "Your cart is empty"}
                 </h3>
-                <p className="text-gray-500 text-sm font-medium mb-8 max-w-xs leading-relaxed">
+                <p className="text-stone-500 text-xs sm:text-sm font-normal mb-7 max-w-xs leading-relaxed">
                   {t.cart_sidebar?.cart_empty_desc || "Add some items to your cart to see them here."}
                 </p>
                 <Link
                   href="/shop"
-                  className="btn-standard uppercase w-full max-w-[240px]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--olive-dark)] px-7 py-3 text-xs font-bold uppercase tracking-widest text-white hover:bg-[var(--orange)] transition-colors shadow-sm"
                   onClick={() => setIsOpen(false)}
                 >
-                  {t.cart_sidebar?.explore_shop || "Explore Shop"}
+                  <span>{t.cart_sidebar?.explore_shop || "Explore Shop"}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             ) : (
-              <div className="flex flex-col gap-6 items-start w-full">
-                {/* LEFT: Item List */}
-                <div className="flex-1 w-full space-y-4">
+              <div className="flex flex-col gap-3.5 w-full">
+                {/* Item List */}
+                <div className="w-full space-y-3.5">
                   {cartItems.map((item, index) => {
                     const isCustomGift = item.itemtype === "customgift";
                     let itemImage = "/placeholder.png";
@@ -496,66 +543,67 @@ export default function CartSidebar() {
                     return (
                       <div
                         key={`cart-item-${item.cartid || "new"}-${index}`}
-                        className="bg-white border border-gray-200 rounded-[var(--radius-sm)] shadow-sm mb-4 overflow-hidden transition-all group"
+                        className="bg-white border border-stone-200/90 rounded-2xl shadow-[0_2px_10px_rgba(18,48,45,0.03)] hover:border-stone-300 transition-all overflow-hidden group"
                       >
                         <div className="p-4 relative">
-                          <div className="flex gap-4">
+                          <div className="flex gap-3.5">
                             {/* Product Image */}
-                            <div className="relative w-20 h-20 overflow-hidden bg-gray-50 rounded-[var(--radius-sm)] shrink-0 border border-gray-100">
+                            <div className="relative w-20 h-20 overflow-hidden bg-[#FAF8F5] rounded-xl shrink-0 border border-stone-200/70">
                               <img
                                 src={itemImage}
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 alt={itemName}
                               />
                               {item.itemtype === "gift" && (
-                                <div className="absolute top-1 left-1 bg-[var(--olive)] text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-sm uppercase tracking-widest">
+                                <div className="absolute top-1 left-1 bg-[var(--olive-dark)] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs uppercase tracking-wider">
                                   {t.cart_sidebar?.gift || "Gift"}
                                 </div>
                               )}
                             </div>
 
                             {/* Details */}
-                            <div className="flex-1 min-w-0 flex flex-col justify-center">
-                              <div className="flex items-start justify-between gap-3">
+                            <div className="flex-1 min-w-0 flex flex-col justify-between">
+                              <div className="flex items-start justify-between gap-2.5">
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-[10px] text-gray-500 font-bold tracking-widest uppercase mb-1">
-                                    {item.categoryname || "Tradizions"}
-                                  </p>
-                                  <h3 className="text-sm font-bold text-gray-900 leading-tight line-clamp-2">
+                                  <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span className="text-[10px] text-[var(--orange-dark)] font-bold tracking-wider uppercase">
+                                      {item.categoryname || "Tradizions"}
+                                    </span>
+                                    {item.weight != null && item.unit && (
+                                      <span className="px-1.5 py-0.5 rounded bg-stone-100 text-[10px] text-stone-600 font-semibold">
+                                        {item.weight} {item.unit}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <h3 className="text-sm font-bold text-[#1B1917] leading-snug line-clamp-2">
                                     {itemName}
                                   </h3>
-                                  {item.weight != null && item.unit && (
-                                    <p className="text-[10px] text-gray-500 font-medium mt-1">
-                                      {item.weight} {item.unit}
-                                    </p>
-                                  )}
+
                                   {isCustomGift &&
                                     item.products &&
                                     item.products.length > 0 && (
-                                      <div className="mt-3 flex flex-col gap-2 bg-gray-50 p-3 rounded-[var(--radius-sm)] border border-gray-100">
-                                        <div className="flex justify-between items-center border-b border-gray-200 pb-2">
-                                          <p className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">
+                                      <div className="mt-2.5 flex flex-col gap-2 bg-[#FAF8F5] p-3 rounded-xl border border-stone-200/70">
+                                        <div className="flex justify-between items-center border-b border-stone-200/80 pb-1.5">
+                                          <p className="text-[9px] font-bold text-stone-500 uppercase tracking-widest">
                                             {t.cart_sidebar?.included_items || "Included Items:"}
                                           </p>
-                                          <p className="text-[10px] font-bold text-gray-900">
-                                            {t.cart_sidebar?.gift_pack_price || "Pack Price:"} ₹
+                                          <p className="text-[10px] font-bold text-[var(--olive-dark)]">
+                                            {t.cart_sidebar?.gift_pack_price || "Pack:"} ₹
                                             {item.giftpackprice || 0}
                                           </p>
                                         </div>
-                                        <div className="flex flex-col gap-2 pt-1">
+                                        <div className="flex flex-col gap-1.5">
                                           {item.products.map((p, idx) => (
                                             <div
                                               key={`nested-${p.productid}-${idx}`}
-                                              className="flex items-center justify-between gap-3"
+                                              className="flex items-center justify-between gap-2.5"
                                             >
-                                              <div className="flex items-center gap-3 flex-1 min-w-0">
-                                                <div className="w-8 h-8 rounded overflow-hidden border border-gray-200 shrink-0 bg-white">
+                                              <div className="flex items-center gap-2 flex-1 min-w-0">
+                                                <div className="w-7 h-7 rounded-lg overflow-hidden border border-stone-200 shrink-0 bg-white">
                                                   <img
                                                     src={
                                                       p.productimage
-                                                        ? p.productimage.startsWith(
-                                                          "http",
-                                                        )
+                                                        ? p.productimage.startsWith("http")
                                                           ? p.productimage
                                                           : `${IMAGE_URL || ""}${p.productimage}`
                                                         : "/placeholder.png"
@@ -565,25 +613,22 @@ export default function CartSidebar() {
                                                   />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                  <p className="text-[11px] font-bold text-gray-900 truncate">
+                                                  <p className="text-[11px] font-semibold text-gray-900 truncate">
                                                     {p.productname}
                                                   </p>
-                                                  <p className="text-[9px] font-bold text-gray-500">
+                                                  <p className="text-[9px] font-medium text-stone-500">
                                                     {t.cart_sidebar?.qty || "Qty:"} {p.quantity}
                                                   </p>
                                                 </div>
                                               </div>
-                                              <div className="text-right shrink-0">
-                                                <p className="text-[11px] font-bold text-gray-900">
-                                                  ₹
-                                                  {(
-                                                    p.totalprice ||
-                                                    (p.sellingprice ?? 0) *
-                                                    (p.quantity ?? 1) ||
-                                                    0
-                                                  ).toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                                                </p>
-                                              </div>
+                                              <p className="text-[11px] font-bold text-gray-900 shrink-0 tabular-nums">
+                                                ₹
+                                                {(
+                                                  p.totalprice ||
+                                                  (p.sellingprice ?? 0) * (p.quantity ?? 1) ||
+                                                  0
+                                                ).toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                                              </p>
                                             </div>
                                           ))}
                                         </div>
@@ -591,6 +636,7 @@ export default function CartSidebar() {
                                     )}
                                 </div>
                                 <button
+                                  type="button"
                                   onClick={() =>
                                     updateQuantity(
                                       item.cartid || 0,
@@ -598,32 +644,32 @@ export default function CartSidebar() {
                                       -(item.quantity ?? 0),
                                     )
                                   }
-                                  className="shrink-0 w-8 h-8 flex items-center justify-center rounded bg-gray-50 text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors border border-gray-200"
+                                  className="shrink-0 w-7 h-7 flex items-center justify-center rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                                   title="Remove item"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
                               </div>
 
-                              <div className="flex flex-row items-end justify-between mt-4 gap-2">
+                              <div className="flex flex-row items-end justify-between mt-3 pt-2 border-t border-stone-100 gap-2">
                                 <div>
-                                  {totalPrice !==
-                                    totalPrice / (item.quantity ?? 1) && (
-                                      <p className="text-xs font-bold text-[var(--olive)] tracking-tight mb-0.5">
-                                        ₹
-                                        {(totalPrice / (item.quantity ?? 1)).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{" "}
-                                      </p>
-                                    )}
-                                  <p className="text-base font-extrabold text-gray-900 tracking-tight">
+                                  {(item.quantity ?? 1) > 1 && (
+                                    <p className="text-[11px] font-semibold text-[var(--olive)] mb-0.5 tabular-nums">
+                                      ₹
+                                      {(totalPrice / (item.quantity ?? 1)).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{" "}
+                                      &times; {item.quantity}
+                                    </p>
+                                  )}
+                                  <p className="text-sm sm:text-base font-extrabold text-[#1B1917] tracking-tight tabular-nums">
                                     ₹{totalPrice.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                   </p>
                                   {hasDiscount && (
-                                    <div className="flex items-center gap-2 mt-1">
-                                      <p className="text-[10px] text-gray-400 font-bold line-through">
+                                    <div className="flex items-center gap-1.5 mt-0.5">
+                                      <p className="text-[10px] text-stone-400 font-semibold line-through tabular-nums">
                                         ₹
                                         {originalTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                       </p>
-                                      <span className="text-[9px] font-bold text-white bg-[var(--orange)] px-1.5 py-0.5 rounded shadow-sm uppercase tracking-widest">
+                                      <span className="text-[9px] font-bold text-white bg-[var(--orange)] px-1.5 py-0.5 rounded uppercase tracking-wider">
                                         {t.cart_sidebar?.save || "SAVE"} ₹
                                         {(originalTotal - totalPrice).toLocaleString("en-IN", { maximumFractionDigits: 2 })}
                                       </span>
@@ -631,9 +677,10 @@ export default function CartSidebar() {
                                   )}
                                 </div>
 
-                                {/* Quantity stepper */}
-                                <div className="flex items-center bg-gray-50 rounded-[var(--radius-sm)] border border-gray-200 overflow-hidden shrink-0 h-8">
+                                {/* Pill Quantity stepper */}
+                                <div className="flex items-center bg-[#FAF8F5] rounded-full border border-stone-200 overflow-hidden shrink-0 h-8 shadow-2xs">
                                   <button
+                                    type="button"
                                     onClick={() =>
                                       updateQuantity(
                                         item.cartid || 0,
@@ -644,18 +691,19 @@ export default function CartSidebar() {
                                     disabled={
                                       isUpdating || (item.quantity ?? 0) <= 1
                                     }
-                                    className="w-8 h-full flex items-center justify-center bg-white hover:bg-gray-100 transition-colors text-gray-600 disabled:opacity-30 border-r border-gray-200"
+                                    className="w-8 h-full flex items-center justify-center hover:bg-white transition-colors text-[var(--olive-dark)] disabled:opacity-30 cursor-pointer"
                                   >
                                     <Minus className="w-3 h-3" />
                                   </button>
-                                  <div className="w-8 text-center text-xs font-bold text-gray-900 bg-gray-50">
+                                  <div className="w-7 text-center text-xs font-bold text-[#1B1917] tabular-nums">
                                     {isUpdating ? (
-                                      <div className="w-2.5 h-2.5 border-2 border-gray-300 border-t-[var(--olive)] rounded-full animate-spin mx-auto" />
+                                      <div className="w-2.5 h-2.5 border-2 border-stone-300 border-t-[var(--olive)] rounded-full animate-spin mx-auto" />
                                     ) : (
                                       item.quantity
                                     )}
                                   </div>
                                   <button
+                                    type="button"
                                     onClick={() =>
                                       updateQuantity(
                                         item.cartid || 0,
@@ -666,7 +714,7 @@ export default function CartSidebar() {
                                     disabled={
                                       isUpdating || (item.quantity ?? 0) >= 10
                                     }
-                                    className="w-8 h-full flex items-center justify-center bg-white hover:bg-gray-100 transition-colors text-gray-600 disabled:opacity-30 border-l border-gray-200"
+                                    className="w-8 h-full flex items-center justify-center hover:bg-white transition-colors text-[var(--olive-dark)] disabled:opacity-30 cursor-pointer"
                                   >
                                     <Plus className="w-3 h-3" />
                                   </button>
@@ -679,23 +727,24 @@ export default function CartSidebar() {
                         {/* Gift Card Accordion */}
                         {item.itemtype === "gift" &&
                           globalGiftCards.length > 0 && (
-                            <div className="border-t border-gray-100 bg-gray-50">
+                            <div className="border-t border-stone-100 bg-[#FAF8F5]">
                               <button
+                                type="button"
                                 onClick={() =>
                                   toggleGiftExpansion(item.cartid || 0)
                                 }
-                                className="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-100 transition-colors group/gift"
+                                className="w-full px-4 py-3 flex items-center justify-between hover:bg-stone-100/70 transition-colors group/gift cursor-pointer"
                               >
                                 <div className="flex items-center gap-3">
-                                  <div className="w-8 h-8 rounded bg-[var(--olive)] flex items-center justify-center shadow-sm">
-                                    <Gift className="w-4 h-4 text-white" />
+                                  <div className="w-8 h-8 rounded-lg bg-[var(--olive)] text-white flex items-center justify-center shadow-2xs">
+                                    <Gift className="w-4 h-4" />
                                   </div>
                                   <div className="text-left">
-                                    <p className="text-[10px] font-bold text-gray-900 uppercase tracking-widest mb-0.5">
+                                    <p className="text-[10px] font-bold text-[#1B1917] uppercase tracking-widest mb-0.5">
                                       {t.cart_sidebar?.personalize_gift || "Personalize Gift"}
                                     </p>
                                     {item.giftcardid && item.giftcardid > 0 ? (
-                                      <p className="text-[9px] text-[var(--olive)] font-bold flex items-center gap-1">
+                                      <p className="text-[10px] text-[var(--olive)] font-bold flex items-center gap-1">
                                         <Sparkles className="w-3 h-3" />
                                         {globalGiftCards.find(
                                           (gc) =>
@@ -703,34 +752,34 @@ export default function CartSidebar() {
                                         )?.cardname || (t.cart_sidebar?.card_selected || "Card Selected")}
                                       </p>
                                     ) : (
-                                      <p className="text-[9px] text-gray-500 font-bold uppercase">
+                                      <p className="text-[10px] text-stone-500 font-medium">
                                         {t.cart_sidebar?.add_custom_card || "Add custom card & message"}
                                       </p>
                                     )}
                                   </div>
                                 </div>
                                 <div
-                                  className={`w-6 h-6 rounded bg-white border border-gray-200 flex items-center justify-center transition-all duration-300 ${isExpanded ? "rotate-180 border-[var(--olive)] text-[var(--olive)] shadow-sm" : "text-gray-400 group-hover/gift:border-gray-300"}`}
+                                  className={`w-6 h-6 rounded-md bg-white border border-stone-200 flex items-center justify-center transition-all duration-300 ${isExpanded ? "rotate-180 border-[var(--olive)] text-[var(--olive)]" : "text-stone-400 group-hover/gift:border-stone-300"}`}
                                 >
                                   <ChevronDown className="w-3 h-3" />
                                 </div>
                               </button>
 
                               {isExpanded && (
-                                <div className="px-4 pb-4 pt-1 space-y-5 relative border-t border-gray-100">
+                                <div className="px-4 pb-4 pt-2 space-y-4 relative border-t border-stone-200/60">
                                   {isUpdating && (
                                     <div className="absolute inset-0 z-10 bg-white/60 backdrop-blur-sm flex items-center justify-center">
-                                      <div className="w-8 h-8 border-2 border-gray-200 border-t-[var(--olive)] rounded-full animate-spin" />
+                                      <div className="w-8 h-8 border-2 border-stone-200 border-t-[var(--olive)] rounded-full animate-spin" />
                                     </div>
                                   )}
 
                                   {/* Card thumbnails */}
                                   <div>
-                                    <h4 className="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-2 flex items-center gap-2">
-                                      <span className="w-3 h-3 rounded-sm bg-gray-200 text-gray-600 flex items-center justify-center">1</span>
+                                    <h4 className="text-[9px] font-bold text-stone-500 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                      <span className="w-4 h-4 rounded-full bg-[var(--olive)]/15 text-[var(--olive-dark)] flex items-center justify-center text-[9px] font-bold">1</span>
                                       {t.cart_sidebar?.choose_card || "Choose a Card"}
                                     </h4>
-                                    <div className="flex flex-row flex-nowrap gap-3 overflow-x-auto pb-3 w-full snap-x scroll-smooth custom-scrollbar">
+                                    <div className="flex flex-row flex-nowrap gap-3 overflow-x-auto pb-2 w-full snap-x scroll-smooth custom-scrollbar">
                                       <label className="shrink-0 cursor-pointer snap-start">
                                         <input
                                           type="radio"
@@ -744,16 +793,16 @@ export default function CartSidebar() {
                                             updateGiftCard(item.cartid || 0, 0)
                                           }
                                         />
-                                        <div className="w-24 h-16 rounded border border-gray-200 bg-white flex flex-col items-center justify-center gap-1 transition-all peer-checked:border-[var(--olive)] peer-checked:bg-[var(--olive)]/5 peer-checked:shadow-sm hover:border-gray-300">
-                                          <X className="w-4 h-4 text-gray-400" />
-                                          <p className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">
+                                        <div className="w-24 h-16 rounded-lg border border-stone-200 bg-white flex flex-col items-center justify-center gap-1 transition-all peer-checked:border-[var(--olive)] peer-checked:bg-[var(--olive)]/5 peer-checked:shadow-xs hover:border-stone-300">
+                                          <X className="w-4 h-4 text-stone-400" />
+                                          <p className="text-[9px] font-bold text-stone-500 uppercase tracking-wider">
                                             {t.cart_sidebar?.no_card || "No Card"}
                                           </p>
                                         </div>
                                       </label>
 
                                       {/* Upload Your Own */}
-                                      <label className="shrink-0 cursor-pointer snap-start group/upload relative flex flex-col items-center justify-center gap-1 w-24 h-16 rounded border border-dashed border-gray-300 bg-white hover:border-[var(--orange)] hover:bg-[var(--orange)]/5 transition-all text-center">
+                                      <label className="shrink-0 cursor-pointer snap-start group/upload relative flex flex-col items-center justify-center gap-1 w-24 h-16 rounded-lg border border-dashed border-stone-300 bg-white hover:border-[var(--orange)] hover:bg-[var(--orange)]/5 transition-all text-center">
                                         <input
                                           type="file"
                                           accept="image/*"
@@ -771,11 +820,11 @@ export default function CartSidebar() {
                                         />
                                         {uploadingGiftForCartId ===
                                           item.cartid ? (
-                                          <div className="w-4 h-4 border-2 border-gray-300 border-t-[var(--orange)] rounded-full animate-spin" />
+                                          <div className="w-4 h-4 border-2 border-stone-300 border-t-[var(--orange)] rounded-full animate-spin" />
                                         ) : (
-                                          <Upload className="w-4 h-4 text-gray-400 group-hover/upload:text-[var(--orange)] transition-colors" />
+                                          <Upload className="w-4 h-4 text-stone-400 group-hover/upload:text-[var(--orange)] transition-colors" />
                                         )}
-                                        <p className="text-[9px] font-bold text-gray-500 uppercase tracking-widest group-hover/upload:text-[var(--orange)]">
+                                        <p className="text-[9px] font-bold text-stone-500 uppercase tracking-wider group-hover/upload:text-[var(--orange)]">
                                           {t.cart_sidebar?.upload_custom || "Custom"}
                                         </p>
                                       </label>
@@ -801,19 +850,19 @@ export default function CartSidebar() {
                                                 )
                                               }
                                             />
-                                            <div className="w-24 h-16 rounded border border-gray-200 overflow-hidden transition-all peer-checked:border-[var(--olive)] peer-checked:shadow-sm hover:border-gray-300 relative group/card">
+                                            <div className="w-24 h-16 rounded-lg border border-stone-200 overflow-hidden transition-all peer-checked:border-[var(--olive)] peer-checked:shadow-xs hover:border-stone-300 relative group/card">
                                               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/card:opacity-100 peer-checked:opacity-0 transition-opacity flex items-center justify-center z-10">
-                                                <p className="text-white text-[9px] font-bold uppercase tracking-widest">
+                                                <p className="text-white text-[9px] font-bold uppercase tracking-wider">
                                                   {t.cart_sidebar?.select || "Select"}
                                                 </p>
                                               </div>
                                               {item.giftcardid ===
                                                 gc.giftcardid && (
-                                                  <div className="absolute top-1 right-1 z-10 bg-[var(--olive)] rounded-sm p-0.5 shadow-sm">
+                                                  <div className="absolute top-1 right-1 z-10 bg-[var(--olive)] rounded-sm p-0.5 shadow-xs">
                                                     <Check className="w-2.5 h-2.5 text-white" />
                                                   </div>
                                                 )}
-                                              <div className="h-[60%] bg-gray-100 w-full relative border-b border-gray-100">
+                                              <div className="h-[60%] bg-stone-100 w-full relative border-b border-stone-100">
                                                 <img
                                                   src={
                                                     (
@@ -840,11 +889,11 @@ export default function CartSidebar() {
 
                                   {/* Message + Sender fields */}
                                   <div>
-                                    <h4 className="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-2 flex items-center gap-2">
-                                      <span className="w-3 h-3 rounded-sm bg-gray-200 text-gray-600 flex items-center justify-center">2</span>
+                                    <h4 className="text-[9px] font-bold text-stone-500 uppercase tracking-widest mb-2 flex items-center gap-2">
+                                      <span className="w-4 h-4 rounded-full bg-[var(--olive)]/15 text-[var(--olive-dark)] flex items-center justify-center text-[9px] font-bold">2</span>
                                       {t.cart_sidebar?.add_message || "Add Your Message"}
                                     </h4>
-                                    <div className="space-y-3">
+                                    <div className="space-y-2.5">
                                       <textarea
                                         value={
                                           giftMessages[item.cartid || 0]
@@ -857,7 +906,7 @@ export default function CartSidebar() {
                                             e.target.value,
                                           )
                                         }
-                                        className="w-full px-3 py-2 rounded bg-white border border-gray-200 text-xs font-medium focus:border-[var(--olive)] outline-none transition-all resize-none h-16 placeholder:text-gray-400"
+                                        className="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-xs font-medium focus:border-[var(--olive)] outline-none transition-all resize-none h-16 placeholder:text-stone-400"
                                         placeholder={t.cart_sidebar?.message_placeholder || "Write a thoughtful message here..."}
                                       />
                                       <input
@@ -873,7 +922,7 @@ export default function CartSidebar() {
                                             e.target.value,
                                           )
                                         }
-                                        className="w-full px-3 py-2 rounded bg-white border border-gray-200 text-xs font-medium focus:border-[var(--olive)] outline-none transition-all placeholder:text-gray-400"
+                                        className="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-xs font-medium focus:border-[var(--olive)] outline-none transition-all placeholder:text-stone-400"
                                         placeholder={t.cart_sidebar?.sender_name || "Sender Name (From)"}
                                       />
                                     </div>
@@ -886,141 +935,122 @@ export default function CartSidebar() {
                     );
                   })}
                 </div>
-
-                {/* RIGHT: Order Summary */}
-                <div className="w-full shrink-0">
-                  <div className="bg-white border border-gray-200 rounded-[var(--radius-sm)] shadow-sm overflow-hidden relative mt-2">
-                    {/* Header */}
-                    <div className="p-5 border-b border-gray-100 bg-gray-50 flex items-center gap-3">
-                      <div>
-                        <h2 className="text-xs font-black text-gray-900 uppercase tracking-widest">
-                          {t.cart_sidebar?.order_summary || "Order Summary"}
-                        </h2>
-                      </div>
-                    </div>
-
-                    {/* Line items */}
-                    <div className="px-5 py-4 space-y-3">
-                      <div className="flex justify-between items-center text-xs">
-                        <span className="text-gray-500 font-bold uppercase tracking-widest">
-                          {t.cart_sidebar?.subtotal || "Subtotal"} ({cartItems.length} {t.cart_sidebar?.items_lower || "items"})
-                        </span>
-                        <span className="font-bold text-gray-900">
-                          ₹{totalAmount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                        </span>
-                      </div>
-                      {cartItems.filter((i) => i.giftcardid).length > 0 && (
-                        <div className="flex justify-between items-center text-xs">
-                          <span className="text-gray-500 font-bold uppercase tracking-widest">
-                            {t.cart_sidebar?.gift_cards || "Gift Cards"}
-                          </span>
-                          <span className="font-bold text-gray-900">
-                            {t.cart_sidebar?.included || "Included"}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Total panel */}
-                    <div className="px-5 py-4 flex justify-between items-center border-t border-gray-100 bg-gray-50">
-                      <div>
-                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-0.5">
-                          {t.cart_sidebar?.grand_total || "Grand Total"}
-                        </p>
-                      </div>
-                      <p className="text-xl font-extrabold text-gray-900 tracking-tight">
-                        ₹{grandTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                      </p>
-                    </div>
-
-                    {/* Actions */}
-                    <div className="p-5">
-                      <button
-                        disabled={isProceeding}
-                        onClick={async () => {
-                          if (cartItems.length > 0) {
-                            const totalQuantity = cartItems.reduce(
-                              (total, item) => total + (item.quantity ?? 0),
-                              0,
-                            );
-                            if (totalQuantity < 2) {
-                              setShowMinimumQuantityAlert(true);
-                              return;
-                            }
-
-                            setIsProceeding(true);
-                            try {
-                              const updatePromises = cartItems
-                                .filter(
-                                  (item) =>
-                                    item.itemtype === "gift" && item.giftcardid,
-                                )
-                                .map((item) =>
-                                  API.post(API_ROUTES.UPDATEGIFTCARD, {
-                                    cartid: item.cartid,
-                                    giftcardid: item.giftcardid,
-                                    giftmessage:
-                                      giftMessages[item.cartid || 0]?.message ||
-                                      "",
-                                    sendername:
-                                      giftMessages[item.cartid || 0]?.from ||
-                                      "",
-                                  }),
-                                );
-                              if (updatePromises.length > 0)
-                                await Promise.all(updatePromises);
-                              router.push("/checkout");
-                            } catch (err) {
-                              console.error(
-                                "Error updating gift details before checkout:",
-                                err,
-                              );
-                              router.push("/checkout");
-                            } finally {
-                              setIsProceeding(false);
-                              setIsOpen(false);
-                            }
-                          }
-                        }}
-                        className="btn-standard w-full uppercase py-3.5"
-                      >
-                        {isProceeding ? (
-                          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        ) : (
-                          <span className="flex items-center gap-2">
-                            <Lock className="w-3.5 h-3.5" />
-                            {t.cart_sidebar?.proceed_to_checkout || "PROCEED TO CHECKOUT"}
-                          </span>
-                        )}
-                      </button>
-
-                      {/* Trust badges row */}
-                      <div className="flex items-center justify-center gap-3 pt-4">
-                        <div className="flex items-center gap-1.5 text-gray-400">
-                          <span className="text-[8px] font-bold uppercase tracking-widest">
-                            {t.cart_sidebar?.secure || "Secure"}
-                          </span>
-                        </div>
-                        <div className="w-1 h-1 rounded-full bg-gray-200" />
-                        <div className="flex items-center gap-1.5 text-gray-400">
-                          <span className="text-[8px] font-bold uppercase tracking-widest">
-                            {t.cart_sidebar?.best_price || "Best Price"}
-                          </span>
-                        </div>
-                        <div className="w-1 h-1 rounded-full bg-gray-200" />
-                        <div className="flex items-center gap-1.5 text-gray-400">
-                          <span className="text-[8px] font-bold uppercase tracking-widest">
-                            {t.cart_sidebar?.quality || "Quality"}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </div>
             )}
           </div>
         </div>
+
+        {/* Sticky Order Summary & Checkout Footer */}
+        {!isLoading && cartItems.length > 0 && (
+          <div className="shrink-0 border-t border-stone-200 bg-white px-5 sm:px-6 py-4 shadow-[0_-10px_30px_rgba(18,48,45,0.06)] z-10">
+            <div className="space-y-2 mb-3.5">
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-stone-500 font-medium">
+                  {t.cart_sidebar?.subtotal || "Subtotal"} ({cartItems.length}{" "}
+                  {t.cart_sidebar?.items_lower || "items"})
+                </span>
+                <span className="font-semibold text-gray-900 tabular-nums">
+                  ₹{totalAmount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                </span>
+              </div>
+
+              {cartItems.filter((i) => i.giftcardid).length > 0 && (
+                <div className="flex justify-between items-center text-xs">
+                  <span className="text-stone-500 font-medium">
+                    {t.cart_sidebar?.gift_cards || "Gift Cards"}
+                  </span>
+                  <span className="font-semibold text-[var(--olive)]">
+                    {t.cart_sidebar?.included || "Included"}
+                  </span>
+                </div>
+              )}
+
+              <div className="flex justify-between items-center pt-2 border-t border-dashed border-stone-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-stone-700">
+                  {t.cart_sidebar?.grand_total || "Grand Total"}
+                </span>
+                <span className="text-xl font-extrabold text-[var(--olive-dark)] tracking-tight tabular-nums">
+                  ₹{grandTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              disabled={isProceeding}
+              onClick={async () => {
+                if (cartItems.length > 0) {
+                  const totalQuantity = cartItems.reduce(
+                    (total, item) => total + (item.quantity ?? 0),
+                    0,
+                  );
+                  if (totalQuantity < 2) {
+                    setShowMinimumQuantityAlert(true);
+                    return;
+                  }
+
+                  setIsProceeding(true);
+                  try {
+                    const updatePromises = cartItems
+                      .filter(
+                        (item) =>
+                          item.itemtype === "gift" && item.giftcardid,
+                      )
+                      .map((item) =>
+                        API.post(API_ROUTES.UPDATEGIFTCARD, {
+                          cartid: item.cartid,
+                          giftcardid: item.giftcardid,
+                          giftmessage:
+                            giftMessages[item.cartid || 0]?.message || "",
+                          sendername:
+                            giftMessages[item.cartid || 0]?.from || "",
+                        }),
+                      );
+                    if (updatePromises.length > 0)
+                      await Promise.all(updatePromises);
+                    router.push("/checkout");
+                  } catch (err) {
+                    console.error(
+                      "Error updating gift details before checkout:",
+                      err,
+                    );
+                    router.push("/checkout");
+                  } finally {
+                    setIsProceeding(false);
+                    setIsOpen(false);
+                  }
+                }
+              }}
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--olive-dark)] hover:bg-[var(--orange)] text-white py-3.5 text-xs font-bold uppercase tracking-[0.16em] shadow-sm transition-colors cursor-pointer disabled:opacity-50"
+            >
+              {isProceeding ? (
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              ) : (
+                <>
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>
+                    {t.cart_sidebar?.proceed_to_checkout || "PROCEED TO CHECKOUT"}
+                  </span>
+                </>
+              )}
+            </button>
+
+            <div className="flex items-center justify-center gap-4 pt-3 text-[10px] font-semibold text-stone-400">
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--olive)]" />
+                {t.cart_sidebar?.secure || "Secure"}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Truck className="w-3.5 h-3.5 text-[var(--orange)]" />
+                {t.cart_sidebar?.best_price || "Best Price"}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--olive)]" />
+                {t.cart_sidebar?.quality || "Quality"}
+              </span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -216,7 +216,7 @@ export default function CustomGiftBuilder() {
                 <Gift className="w-3.5 h-3.5" />
                 <span>{t.custom_gift?.title || "Custom Gift Hampers"}</span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-bold text-[#1C2520] tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
                 {t.custom_gift?.subtitle || "Build a thoughtfully curated gift hamper in 2 simple steps"}
               </h1>
               <p className="text-xs sm:text-[13px] text-stone-500 leading-relaxed">

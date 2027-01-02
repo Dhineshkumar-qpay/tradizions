@@ -379,17 +379,17 @@ export default function Home() {
 
         {/* Content */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 sm:px-10 md:px-12 lg:px-16">
-          <div className="max-w-xl text-left text-white">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-white">
+          <div className="max-w-2xl mx-auto text-center text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-white text-center">
               {t.banner_title || "Pure Nutrition, Rooted in Tradition"}
             </h2>
 
-            <p className="mt-4 max-w-lg text-sm font-normal leading-7 text-white/85 sm:text-[15px]">
+            <p className="mt-4 mx-auto max-w-lg text-sm font-normal leading-7 text-white/85 sm:text-[15px]">
               {t.banner_subtitle ||
                 "Discover premium natural ingredients carefully sourced to support a healthier lifestyle for you and your family."}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href="/about-us"
                 className="inline-flex items-center justify-center border border-white/85 px-7 py-3 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-white hover:text-[#0B171D] sm:text-[13px]"
@@ -506,84 +506,17 @@ function HeroSection({ t }: { t: any }) {
   }, []);
 
   return (
-    <section className="relative isolate w-full min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden border-b border-stone-200 bg-[#F4EBDC] selection:bg-[var(--olive)] selection:text-white flex items-center">
+    <section className="relative isolate w-full aspect-[21/10] sm:aspect-auto sm:h-[360px] md:h-[460px] lg:h-[560px] overflow-hidden border-b border-stone-200 bg-[#F4EBDC] selection:bg-[var(--olive)] selection:text-white flex items-center">
       {/* Background Banner Image */}
       <Image
-        src="/bg_banner.png"
+        src="/hero_1.jpeg"
         alt="Tradizions Millets, Nuts and Gift Hampers"
         fill
         priority
         sizes="100vw"
-        className={`object-cover object-[72%_center] md:object-right transition-all duration-1000 ease-out ${loaded ? "scale-100 opacity-100" : "scale-105 opacity-0"
+        className={`object-cover object-center md:object-right transition-all duration-1000 ease-out ${loaded ? "scale-100 opacity-100" : "scale-105 opacity-0"
           }`}
       />
-
-      {/* Warm Cream Left Editorial Scrim (Reference Banner Style) */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F4EBDC] via-[#F4EBDC]/85 to-transparent sm:via-[#F4EBDC]/70 md:w-[68%]" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F4EBDC]/75 via-transparent to-transparent md:hidden" />
-
-      {/* Content Area */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 md:px-12 lg:py-20">
-        <div className="max-w-xl text-left">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.05, ease: "easeOut" }}
-            className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--olive-dark)]"
-          >
-            {t.hero_subheadline_new ||
-              "TRADIZIONS - Millets, Traditional Rice, Millet Gifts & Natural Products"}
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.15, ease: "easeOut" }}
-            className="text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] tracking-[-0.02em] text-[#1B1917]"
-          >
-            {t.hero_headline_new || "Traditional Goodness. Natural Living."}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.25, ease: "easeOut" }}
-            className="mt-4 max-w-md text-sm sm:text-base font-normal leading-relaxed text-[#3F3A34]"
-          >
-            {t.hero_supporting_text_new ||
-              "Pure heritage millets crafted for wholesome, everyday family nutrition."}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.35, ease: "easeOut" }}
-            className="mt-7 flex flex-wrap items-center gap-3"
-          >
-            <Link
-              href="/shop"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--olive)] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--olive-dark)]"
-            >
-              <span>{t.hero_btn_shop_home_new || "SHOP FOR HOME"}</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-
-            <Link
-              href="/gifts"
-              className="inline-flex items-center rounded-full border border-[#1B1917]/25 bg-white/75 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1B1917] backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--olive)] hover:bg-white"
-            >
-              {t.hero_btn_explore_gifts_new || "EXPLORE GIFTS"}
-            </Link>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Bottom Indicator Bars */}
-      <div className="pointer-events-none absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
-        <span className="h-[3px] w-6 rounded-full bg-white" />
-        <span className="h-[3px] w-6 rounded-full bg-white/45" />
-        <span className="h-[3px] w-6 rounded-full bg-white/45" />
-      </div>
     </section>
   );
 }
@@ -678,13 +611,13 @@ function FeaturedSection({ t, products }: { t: any; products?: any[] }) {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div
-          className={`flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6 transition-all duration-500 opacity-100 translate-y-0`}
+          className={`flex flex-col items-center justify-center text-center mb-12 gap-4 transition-all duration-500 opacity-100 translate-y-0`}
         >
-          <div className="space-y-3 text-left">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+          <div className="space-y-3 text-center">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] text-center">
               {t.featured_products}
             </h2>
-            <p className="text-sm font-medium text-[var(--dark-grey)] max-w-md">
+            <p className="text-sm font-medium text-[var(--dark-grey)] max-w-xl mx-auto">
               {t.featured_desc}
             </p>
           </div>
@@ -780,9 +713,9 @@ function GiftingSection({
           <div
             className={`space-y-10 transition-all duration-500 opacity-100 translate-x-0`}
           >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-100 pb-6">
-              <div className="text-left">
-                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+            <div className="flex flex-col items-center justify-center text-center gap-4 border-b border-stone-100 pb-6">
+              <div className="text-center">
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] text-center">
                   {t.gift}
                 </h2>
               </div>
@@ -916,38 +849,43 @@ function WhyChooseUsSection({ t }: { t: any }) {
   const { ref } = useInView();
 
   return (
-    <section ref={ref} className="py-12 md:py-16 bg-white">
+    <section ref={ref} className="py-12 md:py-16 bg-[var(--site-bg)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-2xl border border-[var(--olive)]/15 shadow-sm">
           {/* Left Side: Full-Bleed Image */}
-          <div className="relative min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] w-full overflow-hidden">
+          <div className="relative min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] w-full overflow-hidden bg-[var(--olive-dark)]">
             <img
-              src="/why_us.jpeg"
+              src="https://www.croptrust.org/fileadmin/uploads/croptrust/Photos/Crops/Small_foxtail_millet.jpeg"
               alt="Quality organic products"
               className="h-full w-full object-cover"
             />
           </div>
 
-          {/* Right Side: Soft Green Panel with Bold Title & Features */}
-          <div className="flex flex-col justify-center items-start bg-[#EDFCEB] px-8 py-12 text-left sm:px-12 sm:py-16 lg:px-16">
-            <h2 className="mb-7 text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+          {/* Right Side: Corporate Olive Panel with App Color Tokens */}
+          <div className="flex flex-col justify-center items-center bg-[var(--olive)] px-8 py-12 text-left sm:px-12 sm:py-16 lg:px-16">
+            <span className="mb-4 mx-auto block h-[3px] w-10 bg-[var(--orange)]" />
+
+            <h2 className="mb-7 w-full text-center text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-white">
               {t.why_choose || "Why Choose Us"}
             </h2>
 
-            <div className="mb-9 space-y-4 text-sm leading-relaxed text-[#374151] sm:text-[15px]">
+            <div className="mb-9 w-full space-y-4 text-sm leading-relaxed text-[var(--cream)]/85 sm:text-[15px]">
               {whyChooseUs.map((item, idx) => (
-                <p key={idx}>
-                  <strong className="font-bold text-[#111827]">
-                    {t.features?.[idx * 2] || item.title}:
-                  </strong>{" "}
-                  {t.features?.[idx * 2 + 1] || item.desc}
+                <p key={idx} className="flex items-start gap-2.5">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--orange)]" />
+                  <span>
+                    <strong className="font-bold text-white">
+                      {t.features?.[idx * 2] || item.title}:
+                    </strong>{" "}
+                    {t.features?.[idx * 2 + 1] || item.desc}
+                  </span>
                 </p>
               ))}
             </div>
 
             <Link
               href="/contact-us"
-              className="inline-flex items-center justify-center bg-[#111312] px-7 py-3.5 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[var(--olive-dark)] sm:text-sm"
+              className="inline-flex items-center justify-center rounded-md bg-[var(--orange)] px-7 py-3.5 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[var(--orange-dark)] sm:text-sm"
             >
               {t.contactUs || "Contact us"}
             </Link>
@@ -1215,16 +1153,16 @@ function KuralTrustRow({
   const dotCount = Math.min(3, Math.max(1, slides.length));
 
   return (
-    <section className="py-12 md:py-16 bg-white">
+    <section className="py-12 md:py-16 bg-[var(--site-bg)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-stone-200/80 bg-[#F6F5F2] shadow-sm">
-          {/* Right Warm Tan Split Panel (Reference Image Style) */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[50%] bg-[#CFA072] lg:block">
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--olive)]/15 bg-[var(--cream)] shadow-sm">
+          {/* Right Brand Olive Split Panel */}
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[50%] bg-[var(--olive-dark)] lg:block">
             {/* Organic Torn-Edge Divider */}
             <svg
               viewBox="0 0 40 400"
               preserveAspectRatio="none"
-              className="absolute -left-7 top-0 h-full w-8 text-[#CFA072]"
+              className="absolute -left-7 top-0 h-full w-8 text-[var(--olive-dark)]"
               fill="currentColor"
             >
               <path d="M40,0 L40,400 L14,400 C24,375 8,350 20,320 C30,295 10,270 22,240 C32,215 12,185 24,155 C34,128 10,95 22,65 C30,42 14,20 22,0 Z" />
@@ -1232,16 +1170,16 @@ function KuralTrustRow({
           </div>
 
           {/* Decorative Corner Arcs & Dot Grids */}
-          <div className="pointer-events-none absolute -left-8 -top-8 h-24 w-24 rounded-full border-2 border-[#CFA072]/60" />
-          <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full border-2 border-white/40 z-10" />
-          <div className="pointer-events-none absolute left-10 bottom-6 hidden grid-cols-6 gap-1.5 sm:grid opacity-35">
+          <div className="pointer-events-none absolute -left-8 -top-8 h-24 w-24 rounded-full border-2 border-[var(--orange)]/45" />
+          <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full border-2 border-[var(--orange)]/35 z-10" />
+          <div className="pointer-events-none absolute left-10 bottom-6 hidden grid-cols-6 gap-1.5 sm:grid opacity-30">
             {Array.from({ length: 12 }).map((_, i) => (
-              <span key={i} className="h-1 w-1 rounded-full bg-stone-500" />
+              <span key={i} className="h-1 w-1 rounded-full bg-[var(--olive)]" />
             ))}
           </div>
-          <div className="pointer-events-none absolute right-14 top-6 hidden grid-cols-6 gap-1.5 lg:grid opacity-35 z-10">
+          <div className="pointer-events-none absolute right-14 top-6 hidden grid-cols-6 gap-1.5 lg:grid opacity-30 z-10">
             {Array.from({ length: 12 }).map((_, i) => (
-              <span key={i} className="h-1 w-1 rounded-full bg-stone-800" />
+              <span key={i} className="h-1 w-1 rounded-full bg-[var(--orange)]" />
             ))}
           </div>
 
@@ -1252,7 +1190,7 @@ function KuralTrustRow({
                 type="button"
                 aria-label="Previous Kural"
                 onClick={handlePrev}
-                className="absolute left-2 sm:left-3 top-1/2 z-30 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-stone-700 shadow-xs hover:bg-white hover:text-[var(--olive-dark)] transition-colors cursor-pointer"
+                className="absolute left-2 sm:left-3 top-1/2 z-30 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[var(--olive-dark)] border border-[var(--olive)]/15 shadow-xs hover:bg-[var(--orange)] hover:text-white hover:border-[var(--orange)] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -1260,7 +1198,7 @@ function KuralTrustRow({
                 type="button"
                 aria-label="Next Kural"
                 onClick={handleNext}
-                className="absolute right-2 sm:right-3 top-1/2 z-30 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-stone-700 shadow-xs hover:bg-white hover:text-[var(--olive-dark)] transition-colors cursor-pointer"
+                className="absolute right-2 sm:right-3 top-1/2 z-30 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[var(--olive-dark)] border border-[var(--olive)]/15 shadow-xs hover:bg-[var(--orange)] hover:text-white hover:border-[var(--orange)] transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -1270,17 +1208,17 @@ function KuralTrustRow({
           {/* Main Split Content */}
           <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 px-8 py-12 sm:px-14 lg:py-14">
             {/* Left Side: Kural Verse & CTA */}
-            <div className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
-              <span className="italic text-lg sm:text-xl font-semibold text-[var(--olive)] mb-1">
+            <div className="lg:col-span-6 text-center flex flex-col items-center">
+              <span className="italic text-lg sm:text-xl font-bold text-[var(--orange)] mb-1">
                 {t.kural_title || "Thinam Oru Kural"}
               </span>
 
-              <h3 className="text-lg sm:text-2xl md:text-[26px] font-black leading-snug tracking-tight text-[#A67546] mb-3">
+              <h3 className="text-lg sm:text-2xl md:text-[26px] font-black leading-snug tracking-tight text-[var(--olive-dark)] mb-3">
                 {formatKural(activeKural.kural)}
               </h3>
 
               {activeKural.meaning && (
-                <p className="text-xs sm:text-sm font-medium text-stone-600 leading-relaxed max-w-md mb-6">
+                <p className="text-xs sm:text-sm font-medium text-[var(--dark-grey)] leading-relaxed max-w-md mb-6">
                   {activeKural.meaning}
                 </p>
               )}
@@ -1288,17 +1226,17 @@ function KuralTrustRow({
               <div className="flex items-center gap-3">
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--olive-dark)] px-6 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-sm transition-all duration-200 hover:bg-[var(--olive)] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--olive)] px-6 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-sm transition-all duration-200 hover:bg-[var(--orange)] hover:-translate-y-0.5"
                 >
                   <span>THIRUKKURAL • {activeKural.kuralid || ""}</span>
                 </Link>
-                <ArrowRight className="hidden sm:block h-5 w-5 text-[#A67546]" />
+                <ArrowRight className="hidden sm:block h-5 w-5 text-[var(--orange)]" />
               </div>
             </div>
 
             {/* Right Side: Showcase Image */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-md aspect-[16/10] overflow-hidden rounded-2xl border-4 border-white/85 shadow-xl bg-white">
+              <div className="relative w-full max-w-md aspect-[16/10] overflow-hidden rounded-2xl border-4 border-[var(--cream)] shadow-xl bg-[var(--white)]">
                 <img
                   src={slideImages[activeIdx % slideImages.length]}
                   alt="Tradizions heritage grains"
@@ -1318,7 +1256,9 @@ function KuralTrustRow({
                   type="button"
                   aria-label={`Kural slide ${idx + 1}`}
                   onClick={() => setActiveIdx(idx % slides.length)}
-                  className={`h-2.5 w-2.5 rounded-full transition-colors cursor-pointer ${isCurrent ? "bg-stone-900" : "bg-stone-400/70 hover:bg-stone-600"
+                  className={`h-2.5 w-2.5 rounded-full transition-colors cursor-pointer ${isCurrent
+                    ? "bg-[var(--orange)]"
+                    : "bg-[var(--olive)]/35 hover:bg-[var(--orange)]/70"
                     }`}
                 />
               );
@@ -1343,13 +1283,13 @@ function HealthGoalsSection({ t, goals }: { t: any; goals: any[] }) {
       className="py-16 md:py-20 bg-[#F3FAF3] relative border-t border-stone-200/70"
     >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Clean Left-Aligned Header (Reference Image 1 Style) */}
-        <div className="mb-10 text-left">
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+        {/* Centered Header */}
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] text-center">
             {t.health_goals_title || "Shop by Health Goals"}
           </h2>
           {t.health_goals_desc && (
-            <p className="mt-2 text-sm text-stone-600 max-w-xl">
+            <p className="mt-2 mx-auto text-sm text-stone-600 max-w-xl">
               {t.health_goals_desc}
             </p>
           )}
@@ -2191,13 +2131,13 @@ function NewArrivalsSection({ t, products }: { t: any; products?: any[] }) {
     <section ref={ref} className="py-16 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div
-          className={`flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6 transition-all duration-500 opacity-100 translate-y-0`}
+          className={`flex flex-col items-center justify-center text-center mb-12 gap-4 transition-all duration-500 opacity-100 translate-y-0`}
         >
-          <div className="space-y-3 text-left">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+          <div className="space-y-3 text-center">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] text-center">
               {t.new_arrivals}
             </h2>
-            <p className="text-[var(--dark-grey)] text-sm max-w-md font-medium">
+            <p className="text-[var(--dark-grey)] text-sm max-w-xl mx-auto font-medium">
               {t.new_arrivals_desc}
             </p>
           </div>

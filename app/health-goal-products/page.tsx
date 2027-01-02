@@ -183,7 +183,7 @@ function HealthGoalProductsContent() {
 
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div className="space-y-2">
-              <h1 className="text-xl md:text-2xl font-extrabold text-[var(--dark-brown)] leading-tight tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
                 {t.health_goal_products || "Health Goal Products"}
               </h1>
               <p className="text-sm text-stone-500 max-w-lg font-medium leading-relaxed">

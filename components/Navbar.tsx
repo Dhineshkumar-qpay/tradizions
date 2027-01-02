@@ -328,12 +328,12 @@ export default function Navbar() {
   const quickLinks = [
     { name: t.home || "Home", href: "/" },
     { name: t.shop || "Shop", href: "/shop" },
-    { name: "Featured", href: "/featured" },
-    { name: "New Arrivals", href: "/new-arrivals" },
+    { name: t.featured || "Featured", href: "/featured" },
+    { name: t.new_arrivals || "New Arrivals", href: "/new-arrivals" },
     { name: t.custom_gift?.title || "Custom Hamper", href: "/custom-hamper" },
     { name: t.gifting || "Gifting", href: "/gifts" },
     { name: t.corporate || "Corporate Gifts", href: "/corporate-orders" },
-    { name: "Blog", href: "/blog" },
+    { name: t.blog || "Blog", href: "/blog" },
     { name: t.aboutUs || "About Us", href: "/about-us" },
     { name: t.contactUs || "Contact Us", href: "/contact-us" },
   ];
@@ -346,70 +346,75 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 left-0 w-full z-50 bg-[#FAF8F5] shadow-xs">
-        {/* 1. Top Brand Announcement Bar */}
-        <div className="w-full bg-[var(--olive-dark)] text-white">
-          <div className="max-w-7xl mx-auto px-4 lg:px-8 h-8 flex items-center justify-between gap-4 text-[11px] font-medium tracking-wide">
-            <div className="flex items-center gap-2 min-w-0">
-              <button
-                type="button"
-                aria-label="Previous announcement"
-                onClick={() =>
-                  setAnnouncementIdx(
-                    (prev) =>
-                      (prev - 1 + announcements.length) % announcements.length,
-                  )
-                }
-                className="p-0.5 text-white/75 hover:text-white transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next announcement"
-                onClick={() =>
-                  setAnnouncementIdx((prev) => (prev + 1) % announcements.length)
-                }
-                className="p-0.5 text-white/75 hover:text-white transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-              <span className="truncate">{announcements[announcementIdx]}</span>
-            </div>
-
-            <Link
-              href="/policies/shipping-policy"
-              className="hidden sm:inline-block text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0"
+      {/* 1. Top Brand Announcement Bar (scrolls away cleanly when page is scrolled) */}
+      <div className="w-full bg-[var(--olive-dark)] text-white relative z-50">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 h-8 flex items-center justify-between gap-4 text-[11px] font-medium tracking-wide">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              aria-label="Previous announcement"
+              onClick={() =>
+                setAnnouncementIdx(
+                  (prev) =>
+                    (prev - 1 + announcements.length) % announcements.length,
+                )
+              }
+              className="p-0.5 text-white/75 hover:text-white transition-colors cursor-pointer"
             >
-              Enjoy FREE Delivery on Orders Above ₹999
-            </Link>
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next announcement"
+              onClick={() =>
+                setAnnouncementIdx((prev) => (prev + 1) % announcements.length)
+              }
+              className="p-0.5 text-white/75 hover:text-white transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+            <span className="truncate">{announcements[announcementIdx]}</span>
           </div>
-        </div>
 
-        {/* 2. Main Header Row: Logo, Clean White Search Box, Right Utility Actions */}
-        <div className="w-full bg-[#FAF8F5] border-b border-stone-200/60">
-          <div className="max-w-7xl mx-auto px-4 lg:px-8 py-3 flex items-center justify-between gap-4 lg:gap-8">
-            {/* Left: Mobile Menu Toggle + Logo */}
-            <div className="flex items-center gap-3 shrink-0">
+          <Link
+            href="/policies/shipping-policy"
+            className="hidden sm:inline-block text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0"
+          >
+            Enjoy FREE Delivery on Orders Above ₹999
+          </Link>
+        </div>
+      </div>
+
+      <header className="sticky top-0 left-0 w-full z-50 bg-[#F3EDE2] shadow-sm">
+
+        {/* 2. Main Header Row: Warm Heritage Canvas, Clean White Search Box, Utility Actions */}
+        <div className="w-full bg-gradient-to-b from-[#F5EFE4] to-[#EEE6D6] border-b border-[var(--olive)]/15">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+            {/* Left: Mobile Menu Toggle + Enlarged Logo & Tagline */}
+            <div className="flex items-center gap-2 sm:gap-3.5 shrink-0 min-w-0">
               <button
                 type="button"
                 aria-label="Toggle menu"
                 onClick={() => setOpen(!open)}
-                className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg border border-stone-200/80 bg-white text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                className="lg:hidden flex items-center justify-center w-11 h-11 min-w-[44px] rounded-lg border border-[var(--olive)]/20 bg-white/95 text-[var(--olive-dark)] hover:bg-white transition-colors cursor-pointer shadow-2xs shrink-0"
               >
                 {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
 
-              <Link href="/" className="group block shrink-0">
-                <div className="relative h-9 w-32 sm:h-11 sm:w-36 flex items-center">
+              <Link href="/" className="group flex flex-col items-start shrink-0">
+                <div className="w-[164px] h-[58px] sm:w-[215px] sm:h-[74px] lg:w-[260px] lg:h-[88px] overflow-hidden flex items-center">
                   <Image
                     src="/app-logo.png"
                     alt="Tradizions Logo"
-                    width={144}
-                    height={45}
-                    className="object-contain object-left transition-transform duration-500 group-hover:scale-[1.03]"
+                    width={498}
+                    height={332}
+                    priority
+                    className="w-full h-auto max-w-none object-contain object-left transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
+                <span className="-mt-1 text-[9px] sm:text-[10.5px] lg:text-[11px] font-semibold tracking-wide text-[var(--olive-dark)] leading-tight whitespace-nowrap">
+                  Rooted in Tradition. Curated for Today
+                </span>
               </Link>
             </div>
 
@@ -419,7 +424,7 @@ export default function Navbar() {
                 e.preventDefault();
                 setIsSearchOpen(true);
               }}
-              className="hidden md:flex flex-1 max-w-lg items-center gap-2.5 border border-stone-200/90 bg-white rounded-lg px-3.5 h-10 shadow-2xs transition-colors"
+              className="hidden md:flex flex-1 min-w-0 max-w-md xl:max-w-lg items-center gap-2.5 border border-[var(--olive)]/20 hover:border-[var(--olive)]/35 bg-white rounded-xl px-4 h-11 shadow-xs transition-colors"
             >
               <Search className="w-4 h-4 text-stone-400 shrink-0" />
               <input
@@ -437,15 +442,15 @@ export default function Navbar() {
             </form>
 
             {/* Right: Enhanced Action Controls */}
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-              {/* Mobile Search Trigger */}
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              {/* Mobile Search Trigger (44x44 easy tap target) */}
               <button
                 type="button"
                 aria-label="Search"
                 onClick={() => setIsSearchOpen(true)}
-                className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg border border-stone-200/90 bg-white text-stone-700 hover:text-[var(--olive-dark)] transition-colors cursor-pointer shadow-2xs"
+                className="md:hidden flex items-center justify-center w-11 h-11 min-w-[44px] rounded-lg border border-[var(--olive)]/20 bg-white/95 text-[var(--olive-dark)] hover:bg-white transition-colors cursor-pointer shadow-2xs"
               >
-                <Search className="w-4 h-4" />
+                <Search className="w-5 h-5" />
               </button>
 
               {/* Language Selector */}
@@ -453,7 +458,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setIsLangOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-stone-200/90 bg-white hover:border-stone-300 text-stone-700 hover:text-[var(--olive-dark)] transition-all cursor-pointer shadow-2xs"
+                  className="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border border-[var(--olive)]/20 bg-white/95 hover:bg-white hover:border-[var(--olive)]/35 text-[var(--olive-dark)] transition-all cursor-pointer shadow-2xs"
                 >
                   <Globe className="w-3.5 h-3.5 stroke-[1.8]" />
                   <span className="text-xs font-semibold tracking-wide">
@@ -462,37 +467,47 @@ export default function Navbar() {
                   <ChevronDown className="w-3 h-3 text-stone-400" />
                 </button>
                 <div
-                  className={`absolute top-full right-0 pt-2 transition-all duration-200 z-50 ${
-                    isLangOpen
-                      ? "opacity-100 translate-y-0 pointer-events-auto"
-                      : "opacity-0 translate-y-1 pointer-events-none group-hover/langdrop:opacity-100 group-hover/langdrop:translate-y-0 group-hover/langdrop:pointer-events-auto"
-                  }`}
+                  className={`absolute top-full right-0 pt-2.5 transition-all duration-200 z-50 ${isLangOpen
+                    ? "opacity-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 translate-y-1 pointer-events-none group-hover/langdrop:opacity-100 group-hover/langdrop:translate-y-0 group-hover/langdrop:pointer-events-auto"
+                    }`}
                 >
-                  <div className="w-36 bg-white border border-stone-200 shadow-xl rounded-xl p-1.5 text-stone-800">
-                    {languages.map((lang) => {
-                      const isActive = selectedLang === lang.code;
-                      return (
-                        <button
-                          key={lang.code}
-                          type="button"
-                          onClick={() => handleLangChange(lang.code)}
-                          className={`w-full flex items-center justify-between px-3 py-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer ${
-                            isActive
-                              ? "bg-[var(--olive)] text-white"
-                              : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
-                          }`}
-                        >
-                          <span>{lang.name}</span>
-                          {isActive && <Check className="w-3.5 h-3.5" />}
-                        </button>
-                      );
-                    })}
+                  <div className="w-44 bg-white border border-stone-200/90 shadow-[0_18px_40px_rgba(18,48,45,0.14)] rounded-2xl p-2 text-stone-800">
+                    <p className="px-2.5 pb-1.5 pt-0.5 text-[10px] font-bold uppercase tracking-widest text-stone-400">
+                      Language
+                    </p>
+                    <div className="space-y-1">
+                      {languages.map((lang) => {
+                        const isActive = selectedLang === lang.code;
+                        return (
+                          <button
+                            key={lang.code}
+                            type="button"
+                            onClick={() => handleLangChange(lang.code)}
+                            className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-xl transition-colors cursor-pointer ${isActive
+                              ? "bg-[var(--olive-dark)] text-white"
+                              : "text-stone-700 hover:bg-[#FAF8F4] hover:text-[var(--olive-dark)]"
+                              }`}
+                          >
+                            <span>{lang.name}</span>
+                            <span
+                              className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${isActive
+                                ? "bg-white/20 text-white"
+                                : "bg-stone-100 text-stone-500"
+                                }`}
+                            >
+                              {lang.code}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Login / Account */}
-              <div className="relative">
+              {/* Login / Account (Desktop & Tablet; Mobile uses Menu Drawer so Logo stays full width) */}
+              <div className="hidden sm:block relative">
                 <button
                   type="button"
                   onClick={() => {
@@ -503,7 +518,7 @@ export default function Navbar() {
                       setIsDrawerOpen(true);
                     }
                   }}
-                  className="inline-flex items-center gap-2 h-9 px-3 sm:px-3.5 rounded-lg border border-stone-200/90 bg-white hover:border-stone-300 text-stone-800 hover:text-[var(--olive-dark)] transition-all cursor-pointer shadow-2xs"
+                  className="inline-flex items-center gap-2 h-10 px-3 sm:px-3.5 rounded-lg border border-[var(--olive)]/20 bg-white/95 hover:bg-white hover:border-[var(--olive)]/35 text-[var(--olive-dark)] transition-all cursor-pointer shadow-2xs"
                 >
                   <User className="w-3.5 h-3.5 stroke-[1.8]" />
                   <span className="hidden sm:inline text-xs font-semibold">
@@ -536,10 +551,11 @@ export default function Navbar() {
               {/* Cart Action Button */}
               <button
                 type="button"
+                aria-label="Cart"
                 onClick={() => window.dispatchEvent(new Event("openCartSidebar"))}
-                className="relative inline-flex items-center gap-2 h-9 px-3.5 sm:px-4 rounded-lg bg-[var(--olive-dark)] hover:bg-[var(--olive)] text-white transition-all cursor-pointer shadow-xs"
+                className="relative inline-flex items-center justify-center gap-2 h-11 min-w-[44px] sm:h-10 px-3 sm:px-4 rounded-lg bg-[var(--olive-dark)] hover:bg-[var(--olive)] text-white transition-all cursor-pointer shadow-xs"
               >
-                <ShoppingCart className="w-3.5 h-3.5 stroke-[1.9]" />
+                <ShoppingCart className="w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[1.9]" />
                 <span className="hidden sm:inline text-xs font-semibold">
                   Cart
                 </span>
@@ -553,125 +569,188 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* 3. Centered Uppercase Home, Categories (Hover Dropdown) & Nav Row */}
+        {/* 3. Centered Corporate Olive Navigation Bar */}
         <nav
           aria-label="Main Navigation"
-          className="hidden lg:block w-full bg-[#FAF8F5] border-b border-stone-200/80"
+          className="hidden lg:block w-full bg-[var(--olive)] border-b border-[var(--olive-dark)]/40 shadow-xs"
         >
-          <div className="max-w-7xl mx-auto px-8 h-11 flex items-center justify-center gap-6 xl:gap-8">
+          <div className="max-w-7xl mx-auto px-8 h-12 flex items-center justify-center gap-3 xl:gap-5">
             <Link
               href="/"
-              className={`text-[12px] uppercase tracking-[0.08em] transition-colors whitespace-nowrap ${
-                pathname === "/"
-                  ? "font-bold text-[var(--olive)]"
-                  : "font-medium text-stone-800 hover:text-[var(--olive)]"
-              }`}
+              className={`relative px-3.5 py-1.5 rounded-lg text-[12px] uppercase tracking-[0.08em] transition-all whitespace-nowrap ${pathname === "/"
+                ? "font-bold text-white bg-white/20 ring-1 ring-white/25"
+                : "font-medium text-white/90 hover:text-white hover:bg-white/12"
+                }`}
             >
               {t.home || "HOME"}
             </Link>
 
             <Link
+              href="/about-us"
+              className={`relative px-3.5 py-1.5 rounded-lg text-[12px] uppercase tracking-[0.08em] transition-all whitespace-nowrap ${pathname === "/about-us"
+                ? "font-bold text-white bg-white/20 ring-1 ring-white/25"
+                : "font-medium text-white/90 hover:text-white hover:bg-white/12"
+                }`}
+            >
+              {t.aboutUs || "ABOUT US"}
+            </Link>
+
+            <Link
               href="/shop"
-              className={`text-[12px] uppercase tracking-[0.08em] transition-colors whitespace-nowrap ${
-                pathname === "/shop"
-                  ? "font-bold text-[var(--olive)]"
-                  : "font-medium text-stone-800 hover:text-[var(--olive)]"
-              }`}
+              className={`relative px-3.5 py-1.5 rounded-lg text-[12px] uppercase tracking-[0.08em] transition-all whitespace-nowrap ${pathname === "/shop"
+                ? "font-bold text-white bg-white/20 ring-1 ring-white/25"
+                : "font-medium text-white/90 hover:text-white hover:bg-white/12"
+                }`}
             >
               {t.shop || "SHOP"}
             </Link>
 
-            {/* Category Hover Dropdown Menu */}
+            {/* Category Hover Mega-Card Dropdown */}
             <div className="relative group/catdrop h-full flex items-center">
               <button
                 type="button"
-                className="flex items-center gap-1 text-[12px] font-medium uppercase tracking-[0.08em] text-stone-800 hover:text-[var(--olive)] transition-colors whitespace-nowrap cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[12px] font-medium uppercase tracking-[0.08em] text-white/90 group-hover/catdrop:text-white group-hover/catdrop:bg-white/12 transition-all whitespace-nowrap cursor-pointer"
               >
                 <span>{t.categories || "CATEGORIES"}</span>
                 <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover/catdrop:rotate-180" />
               </button>
 
-              <div className="absolute top-full left-0 pt-1 opacity-0 translate-y-1 pointer-events-none group-hover/catdrop:opacity-100 group-hover/catdrop:translate-y-0 group-hover/catdrop:pointer-events-auto transition-all duration-200 z-50">
-                <div className="min-w-[220px] bg-white border border-stone-200 shadow-xl rounded-xl py-1.5">
-                  {displayCategories.length > 0 ? (
-                    displayCategories.map((cat) => (
-                      <Link
-                        key={cat.href}
-                        href={cat.href}
-                        className="block px-4 py-2.5 text-xs font-medium text-stone-700 hover:bg-[#FAF8F5] hover:text-[var(--olive)] transition-colors whitespace-nowrap"
-                      >
-                        {cat.name}
-                      </Link>
-                    ))
-                  ) : (
+              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 translate-y-1.5 pointer-events-none group-hover/catdrop:opacity-100 group-hover/catdrop:translate-y-0 group-hover/catdrop:pointer-events-auto transition-all duration-200 z-50">
+                <div className="w-[520px] bg-white border border-stone-200/90 shadow-[0_24px_55px_rgba(18,48,45,0.14)] rounded-2xl overflow-hidden">
+                  <div className="px-5 py-3 bg-[#FAF8F4] border-b border-stone-200/70 flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-stone-500">
+                      {t.categories || "Shop by Category"}
+                    </span>
                     <Link
                       href="/shop"
-                      className="block px-4 py-2.5 text-xs font-medium text-stone-700 hover:bg-[#FAF8F5] hover:text-[var(--olive)] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--olive-dark)] hover:text-[var(--orange-dark)] transition-colors"
                     >
-                      {t.shop || "All Products"}
+                      <span>{t.view_all || "View All"}</span>
+                      <ArrowRight className="w-3 h-3" />
                     </Link>
-                  )}
+                  </div>
+
+                  <div className="p-3 grid grid-cols-2 gap-1.5 max-h-[340px] overflow-y-auto">
+                    {displayCategories.length > 0 ? (
+                      displayCategories.map((cat) => {
+                        const catImg = cat.image
+                          ? cat.image.startsWith("http")
+                            ? cat.image
+                            : `${IMAGE_URL}${cat.image}`
+                          : null;
+
+                        return (
+                          <Link
+                            key={cat.href}
+                            href={cat.href}
+                            className="group/catitem flex items-center gap-3 p-2.5 rounded-xl border border-transparent hover:border-stone-200/80 hover:bg-[#FAF8F4] transition-all"
+                          >
+                            <div className="w-10 h-10 rounded-lg bg-[#F2F7F6] border border-stone-200/60 overflow-hidden flex items-center justify-center text-[var(--olive)] shrink-0">
+                              {catImg ? (
+                                <img
+                                  src={catImg}
+                                  alt={cat.name}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                cat.icon
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-semibold text-[#1C2520] group-hover/catitem:text-[var(--olive-dark)] truncate">
+                                {cat.name}
+                              </p>
+                              <p className="text-[10.5px] text-stone-500 truncate mt-0.5">
+                                {cat.desc}
+                              </p>
+                            </div>
+                            <ChevronRight className="w-3.5 h-3.5 text-stone-300 group-hover/catitem:text-[var(--olive-dark)] transition-colors shrink-0" />
+                          </Link>
+                        );
+                      })
+                    ) : (
+                      <Link
+                        href="/shop"
+                        className="col-span-2 flex items-center justify-between px-4 py-3 text-xs font-semibold text-stone-700 hover:bg-[#FAF8F4] hover:text-[var(--olive)] rounded-xl transition-colors"
+                      >
+                        <span>{t.shop || "All Products"}</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
 
             <Link
               href="/gifts"
-              className={`text-[12px] uppercase tracking-[0.08em] transition-colors whitespace-nowrap ${
-                pathname === "/gifts"
-                  ? "font-bold text-[var(--olive)]"
-                  : "font-medium text-stone-800 hover:text-[var(--olive)]"
-              }`}
+              className={`relative px-3.5 py-1.5 rounded-lg text-[12px] uppercase tracking-[0.08em] transition-all whitespace-nowrap ${pathname === "/gifts"
+                ? "font-bold text-white bg-white/20 ring-1 ring-white/25"
+                : "font-medium text-white/90 hover:text-white hover:bg-white/12"
+                }`}
             >
               {t.gifting || "GIFTING"}
             </Link>
 
             <Link
               href="/custom-hamper"
-              className={`text-[12px] uppercase tracking-[0.08em] transition-colors whitespace-nowrap ${
-                pathname === "/custom-hamper"
-                  ? "font-bold text-[var(--olive)]"
-                  : "font-medium text-stone-800 hover:text-[var(--olive)]"
-              }`}
+              className={`relative px-3.5 py-1.5 rounded-lg text-[12px] uppercase tracking-[0.08em] transition-all whitespace-nowrap ${pathname === "/custom-hamper"
+                ? "font-bold text-white bg-white/20 ring-1 ring-white/25"
+                : "font-medium text-white/90 hover:text-white hover:bg-white/12"
+                }`}
             >
               {t.custom_gift?.title || "BUILD YOUR GIFT"}
             </Link>
 
             <Link
               href="/corporate-orders"
-              className={`text-[12px] uppercase tracking-[0.08em] transition-colors whitespace-nowrap ${
-                pathname === "/corporate-orders"
-                  ? "font-bold text-[var(--olive)]"
-                  : "font-medium text-stone-800 hover:text-[var(--olive)]"
-              }`}
+              className={`relative px-3.5 py-1.5 rounded-lg text-[12px] uppercase tracking-[0.08em] transition-all whitespace-nowrap ${pathname === "/corporate-orders"
+                ? "font-bold text-white bg-white/20 ring-1 ring-white/25"
+                : "font-medium text-white/90 hover:text-white hover:bg-white/12"
+                }`}
             >
               {t.corporate || "CORPORATE ORDERS"}
             </Link>
 
-            {/* MORE Dropdown */}
+            {/* MORE Enhanced 2-Column Hover Card */}
             <div className="relative group/moredrop h-full flex items-center">
               <button
                 type="button"
-                className="flex items-center gap-1 text-[12px] font-medium uppercase tracking-[0.08em] text-stone-800 hover:text-[var(--olive)] transition-colors whitespace-nowrap cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[12px] font-medium uppercase tracking-[0.08em] text-white/90 group-hover/moredrop:text-white group-hover/moredrop:bg-white/12 transition-all whitespace-nowrap cursor-pointer"
               >
-                <span>MORE</span>
+                <span>{t.more || "MORE"}</span>
                 <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover/moredrop:rotate-180" />
               </button>
-              <div className="absolute top-full right-0 pt-1 opacity-0 translate-y-1 pointer-events-none group-hover/moredrop:opacity-100 group-hover/moredrop:translate-y-0 group-hover/moredrop:pointer-events-auto transition-all duration-200 z-50">
-                <div className="w-48 bg-white border border-stone-200 shadow-xl rounded-xl py-1.5">
-                  {quickLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`block px-4 py-2 text-xs transition-colors ${
-                        pathname === item.href
-                          ? "font-bold text-[var(--olive)] bg-stone-50"
-                          : "font-medium text-stone-700 hover:bg-stone-50 hover:text-[var(--olive)]"
-                      }`}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+              <div className="absolute top-full right-0 pt-2 opacity-0 translate-y-1.5 pointer-events-none group-hover/moredrop:opacity-100 group-hover/moredrop:translate-y-0 group-hover/moredrop:pointer-events-auto transition-all duration-200 z-50">
+                <div className="w-[410px] bg-white border border-stone-200/90 shadow-[0_22px_50px_rgba(18,48,45,0.14)] rounded-2xl overflow-hidden">
+                  <div className="px-4 py-2.5 bg-[#FAF8F4] border-b border-stone-200/70">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-stone-500">
+                      {t.explore_tradizions || "Explore Tradizions"}
+                    </span>
+                  </div>
+                  <div className="p-2.5 grid grid-cols-2 gap-1.5">
+                    {quickLinks.map((item) => {
+                      const isActive = pathname === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className={`group/moreitem flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-all ${isActive
+                            ? "font-bold text-[var(--olive-dark)] bg-[#F7F3E9]"
+                            : "font-medium text-stone-700 hover:bg-[#FAF8F4] hover:text-[var(--olive-dark)]"
+                            }`}
+                        >
+                          <span className="truncate">{item.name}</span>
+                          <ChevronRight
+                            className={`w-3.5 h-3.5 shrink-0 transition-transform ${isActive
+                              ? "text-[var(--olive-dark)]"
+                              : "text-stone-300 group-hover/moreitem:text-[var(--olive-dark)] group-hover/moreitem:translate-x-0.5"
+                              }`}
+                          />
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
@@ -690,6 +769,13 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
               >
                 {t.home}
+              </Link>
+              <Link
+                href="/about-us"
+                className="text-md font-semibold text-gray-900 border-b border-gray-50 pb-4"
+                onClick={() => setOpen(false)}
+              >
+                {t.aboutUs || "About Us"}
               </Link>
               <Link
                 href="/shop"
@@ -741,8 +827,8 @@ export default function Navbar() {
                       key={lang.code}
                       onClick={() => handleLangChange(lang.code)}
                       className={`flex-1 py-3 rounded-xl border text-[11px] font-bold tracking-widest transition-all ${selectedLang === lang.code
-                          ? "bg-[var(--olive)] text-white border-[var(--olive)] shadow-lg shadow-[var(--olive)]/20"
-                          : "bg-white text-gray-500 border-[#e0d4b7] hover:bg-gray-50"
+                        ? "bg-[var(--olive)] text-white border-[var(--olive)] shadow-lg shadow-[var(--olive)]/20"
+                        : "bg-white text-gray-500 border-[#e0d4b7] hover:bg-gray-50"
                         }`}
                     >
                       {lang.name}

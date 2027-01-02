@@ -115,7 +115,7 @@ export default function BlogPageClient() {
               {t.blog?.journal || "The Journal"}
             </span>
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--foreground)] leading-[1.15] mb-6 animate-fade-in-up delay-100 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] mb-6 animate-fade-in-up delay-100">
             Stories of <span className="text-[var(--olive)] italic">Tradition</span> & <span className="text-[var(--orange)] italic">Wellness</span>
           </h1>
           <p className="text-[var(--dark-grey)] text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-200">

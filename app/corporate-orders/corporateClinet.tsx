@@ -187,9 +187,8 @@ export default function CorporateOrdersPageClient() {
       <section ref={heroRef.ref} className="bg-white pt-10 md:pt-14 pb-8">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-8 md:mb-10">
           <h1
-            className={`max-w-2xl text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.12] tracking-tight text-[#111827] transition-all duration-700 ${
-              loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            className={`max-w-2xl text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917] transition-all duration-700 ${loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
           >
             {t.corporate_orders.elevate || "Elevate Your"}{" "}
             {t.corporate_orders.relationships || "Business Relationships"}
@@ -200,7 +199,7 @@ export default function CorporateOrdersPageClient() {
           {/* Left Full-Bleed Image */}
           <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] w-full overflow-hidden bg-stone-100">
             <img
-              src="/corporate-bg.jpeg"
+              src="https://kraftedmillets.com/cdn/shop/files/2_accd1402-ddea-45b9-b642-b499a11eff1b.png?v=1791701345&width=1445"
               alt="Corporate Gifting"
               className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
             />
@@ -353,33 +352,73 @@ export default function CorporateOrdersPageClient() {
         </div>
       </section>
 
-      {/* ── THE TRADIZIONS ADVANTAGE (Redesigned Clean Corporate Layout) ── */}
-      <section className="py-16 md:py-24 bg-[#FAF8F5] border-t border-stone-200/80">
+      {/* ── THE TRADIZIONS ADVANTAGE (Clean Editorial Corporate Redesign) ── */}
+      <section className="py-16 md:py-24 bg-[#FAF8F5] border-y border-stone-200/80">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.2em] uppercase text-[var(--olive)] mb-3">
-                <span className="w-6 h-[2px] bg-[var(--orange)]" />
-                <span>The Tradizions Advantage</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Framed Showcase Card (Unobstructed Image + Clean Footer Bar) */}
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_16px_44px_rgba(18,48,45,0.08)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
+                  <img
+                    src="https://www.woofern.com/public/uploads/all/s9VpZvP9WBN8si4LLTMPu4LOst819jfpfYVySYrB.jpg"
+                    alt="Tradizions Corporate Gifting"
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-stone-100 bg-white px-6 py-5">
+                  <div className="space-y-1">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--orange)]">
+                      Enterprise Gifting Partner
+                    </span>
+                    <p className="text-sm font-semibold text-[#111827] leading-snug">
+                      Crafted for executive impressions &amp; employee milestones.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      document
+                        .getElementById("corporate-form")
+                        ?.scrollIntoView({ behavior: "smooth" })
+                    }
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--olive-dark)] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[var(--orange)] cursor-pointer"
+                  >
+                    <span>{t.corporate_orders.get_quote || "Request Quote"}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Header + 4 Advantage Cards */}
+            <div className="lg:col-span-6 space-y-7">
+              <div>
+                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--olive)] mb-3">
+                  <span className="h-[2px] w-6 bg-[var(--orange)]" />
+                  <span>The Tradizions Advantage</span>
+                </div>
+
+                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1917]">
+                  {t.corporate_orders.prof_title || "Corporate Gifting,"}{" "}
+                  <span className="text-[var(--olive)]">
+                    {t.corporate_orders.prof_subtitle || "Done Professionally."}
+                  </span>
+                </h2>
+
+                <p className="mt-3.5 text-sm sm:text-[15px] leading-relaxed text-[#4B5563] max-w-xl">
+                  {t.corporate_orders.prof_desc ||
+                    "We go beyond just sending a gift. We deliver a meticulously crafted experience that reflects your company's values and commitment to wellness."}
+                </p>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-bold leading-[1.15] tracking-tight text-[#111827]">
-                {t.corporate_orders.prof_title || "Corporate Gifting,"}{" "}
-                <span className="text-[var(--olive)]">
-                  {t.corporate_orders.prof_subtitle || "Done Professionally."}
-                </span>
-              </h2>
-
-              <p className="mt-4 text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-xl">
-                {t.corporate_orders.prof_desc ||
-                  "We go beyond just sending a gift. We deliver a meticulously crafted experience that reflects your company's values and commitment to wellness."}
-              </p>
-
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-3">
                 {[
                   {
                     index: "01",
-                    icon: "https://cdn-icons-png.flaticon.com/128/166/166258.png",
+                    icon: Users,
                     title:
                       t.corporate_orders.prof_feature1_title ||
                       "Dedicated Manager",
@@ -389,7 +428,7 @@ export default function CorporateOrdersPageClient() {
                   },
                   {
                     index: "02",
-                    icon: "https://cdn-icons-png.flaticon.com/128/3112/3112946.png",
+                    icon: Award,
                     title:
                       t.corporate_orders.prof_feature2_title ||
                       "Bespoke Curation",
@@ -399,7 +438,7 @@ export default function CorporateOrdersPageClient() {
                   },
                   {
                     index: "03",
-                    icon: "https://cdn-icons-png.flaticon.com/128/726/726455.png",
+                    icon: Truck,
                     title:
                       t.corporate_orders.prof_feature3_title ||
                       "White-Glove Delivery",
@@ -409,58 +448,40 @@ export default function CorporateOrdersPageClient() {
                   },
                   {
                     index: "04",
-                    icon: "https://cdn-icons-png.flaticon.com/128/5517/5517030.png",
+                    icon: CheckCircle2,
                     title:
                       t.corporate_orders.prof_feature4_title || "Tax Compliant",
                     desc:
                       t.corporate_orders.prof_feature4_desc ||
                       "GST-ready billing for hassle-free accounting.",
                   },
-                ].map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="group rounded-xl border border-stone-200 bg-white p-5 transition-all duration-200 hover:border-[var(--olive)] hover:shadow-md"
-                  >
-                    <div className="mb-4 flex items-center justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-stone-200 bg-[#FAF8F5]">
-                        <img
-                          src={item.icon}
-                          alt={item.title}
-                          height={22}
-                          width={22}
-                          className="object-contain"
-                        />
+                ].map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="group flex items-start gap-4 rounded-xl border border-stone-200/90 bg-white px-5 py-4 transition-all duration-200 hover:border-[var(--olive)] hover:shadow-md"
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--olive)]/10 text-[var(--olive-dark)] transition-colors duration-200 group-hover:bg-[var(--olive-dark)] group-hover:text-white">
+                        <Icon className="h-5 w-5" />
                       </div>
-                      <span className="text-[11px] font-bold tracking-[0.18em] text-[var(--orange)] tabular-nums">
-                        {item.index}
-                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-sm sm:text-[15px] font-bold text-[#111827] group-hover:text-[var(--olive-dark)] transition-colors">
+                            {item.title}
+                          </h3>
+                          <span className="text-[11px] font-bold tracking-[0.18em] text-[var(--orange)] tabular-nums">
+                            {item.index}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-[#4B5563]">
+                          {item.desc}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="text-sm font-bold text-[#111827] mb-1.5 group-hover:text-[var(--olive)] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-[#4B5563]">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 relative hidden lg:block">
-              <div className="relative h-[540px] rounded-2xl overflow-hidden border border-stone-200 shadow-lg bg-white">
-                <img
-                  src="https://m.media-amazon.com/images/I/81UClRmEqML._AC_UF894,1000_QL80_.jpg"
-                  alt="Professional Business"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-
-                <div className="absolute bottom-6 left-6 right-6 rounded-xl border-t-2 border-[var(--orange)] bg-white/95 backdrop-blur-sm p-5 shadow-md">
-                  <p className="text-sm font-medium text-[#111827] leading-relaxed">
-                    &ldquo;Elevate your corporate relationships with premium
-                    wellness gifting tailored for excellence.&rdquo;
-                  </p>
-                </div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -496,11 +517,10 @@ export default function CorporateOrdersPageClient() {
               return (
                 <div
                   key={item.productid || i}
-                  className={`group w-[68vw] sm:w-[calc(50%-0.625rem)] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(20%-1rem)] shrink-0 snap-start transition-all duration-500 ${
-                    productsRef.isVisible
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 translate-y-6"
-                  }`}
+                  className={`group w-[68vw] sm:w-[calc(50%-0.625rem)] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(20%-1rem)] shrink-0 snap-start transition-all duration-500 ${productsRef.isVisible
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-6"
+                    }`}
                 >
                   <Link href={`/gift-detail/${item.productid}`} className="block">
                     {/* Square Clean Product Box */}
@@ -547,19 +567,18 @@ export default function CorporateOrdersPageClient() {
         </div>
       </section>
 
-      {/* ── INQUIRY FORM (Centered Card on Teal-Olive Gradient) ── */}
+      {/* ── INQUIRY FORM (Centered Card on Light Cream Background) ── */}
       <section
         id="corporate-form"
-        className="py-16 md:py-24 bg-gradient-to-br from-[var(--olive)] via-[#1A5A53] to-[var(--olive-dark)]"
+        className="py-16 md:py-24 bg-[#FAF8F5] border-t border-stone-200/80"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             ref={formRef.ref}
-            className={`mx-auto max-w-lg rounded-xl bg-white p-8 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.2)] transition-all duration-700 ${
-              formRef.isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-8"
-            }`}
+            className={`mx-auto max-w-lg rounded-2xl bg-white border border-stone-200/90 p-8 sm:p-10 shadow-[0_18px_48px_rgba(18,48,45,0.08)] transition-all duration-700 ${formRef.isVisible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-8"
+              }`}
           >
             <h2 className="text-center text-2xl sm:text-3xl font-extrabold text-[#111827] mb-7">
               {t.corporate_orders.get_quote || "Corporate Inquiry Form"}

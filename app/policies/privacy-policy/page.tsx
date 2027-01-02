@@ -257,7 +257,7 @@ export default function PrivacyPolicyPage() {
     <main className="min-h-screen bg-white py-10 text-gray-800">
       <div className="max-w-4xl mx-auto px-6">
         {/* Simple Professional Header */}
-        <h1 className="text-3xl md:text-4xl font-bold mb-2 text-gray-900">
+        <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.02em] mb-2 text-[#1B1917]">
           {t.title}
         </h1>
         <p className="text-sm text-gray-500 mb-8 font-light">

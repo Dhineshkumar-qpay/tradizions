@@ -100,19 +100,24 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-[var(--olive-dark)] text-white border-t-2 border-[var(--orange)]">
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 items-start">
-          {/* 1. Brand Logo */}
+          {/* 1. Brand Logo & Tagline */}
           <div className="lg:col-span-3 flex flex-col items-start gap-4">
             <Link
               href="/"
-              className="group inline-block rounded-md bg-white px-3 py-2 shadow-sm"
+              className="group inline-flex flex-col items-start rounded-md bg-white px-3.5 py-2 shadow-sm"
             >
-              <Image
-                src="/app-logo.png"
-                alt="Tradizions Logo"
-                width={144}
-                height={44}
-                className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-              />
+              <div className="w-[180px] h-[64px] overflow-hidden flex items-center">
+                <Image
+                  src="/app-logo.png"
+                  alt="Tradizions Logo"
+                  width={498}
+                  height={332}
+                  className="w-full h-auto max-w-none object-contain object-left transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <span className="-mt-1 text-[10px] font-semibold tracking-wide text-[var(--olive-dark)]">
+                Rooted in Tradition. Curated for Today
+              </span>
             </Link>
             <p className="text-xs leading-relaxed text-white/75 max-w-xs">
               {t.footer_description}
